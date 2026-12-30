@@ -55,19 +55,10 @@ def buoc_lat(k):
     t = np.arange(n//H+3)*H/SR; y += to_mau(r.standard_normal(n), dai(900*p*2**(np.clip((t-m-.03)/.12, 0, 1)*1.1), .5)*(chuong(t, m+.075, .026)*.40)[None], False)*1.3+hat(n, r, g+.01, m+.12, r.integers(12, 22), 1500, 7000, .24, .0028)
     return y+giap_theo_buoc(n, r, g, .80)
 def song_cau():
-    """Nước vỗ quanh cọc gỗ: sóng nhỏ, ọc ạch dưới sàn, thỉnh thoảng cọc kẽo kẹt."""
-    T_ = 32.; n = giay(T_); K = n//H; r = rg('song_cau'); t = np.arange(K)*H/SR; chung = r.standard_normal(n); y = np.zeros((2, n)); so = 15; luc = np.cumsum(r.uniform(1.4, 2.9, so)); luc = luc/luc[-1]*T_; suc = r.uniform(.4, 1, so); pan = r.uniform(-.7, .7, so); nen = 1+.2*cham(r, K, .05, .4, H)
-    for c in (0, 1):
-        G = (.20*dai([120.], 1.)+.16*dai([480.], 1.1)+.040*dai([2100.], 1.2))*nen[None]; b_ = 1+.35*cham(r, K, 6, 26, H).clip(-2, 2)
-        for tw, s, p in zip(luc, suc, pan): d = T.vong_quanh(t, tw, T_); q = np.maximum(d, 0); g = s*np.sqrt(.5*(1+(p if c else -p)))*1.41; G = G+.55*g*dai(520*2**(-.8*np.minimum(q, 1.5)), 1.)*np.where(d < 0, np.exp(-(d/.10)**2), np.exp(-q/.32))+.17*g*dai([3300.], .9)*(np.where(d < 0, 0, (1-np.exp(-q/.10))*np.exp(-q/.7))*b_)[None]
-        y[c] = to_mau(.55*chung+.83*r.standard_normal(n), G, True)
-    m = y.std()
-    for tw, s, p in zip(luc, suc, pan):
-        for _ in range(r.integers(4, 10)): L = giay(.16); q = bot(L, r, .002, r.uniform(210, 720), m*1.7*s*r.uniform(.3, 1))*np.clip((L-np.arange(L))/giay(.02), 0, 1); w = np.clip(p+r.normal(0, .3), -.9, .9); T.rac(y, giay((tw+r.uniform(.05, .7)) % T_), q, np.sqrt(.5*(1-w)), np.sqrt(.5*(1+w)))
-    for tk in (5.3, 13.9, 24.2):
-        L = giay(.8); w = np.zeros(L); t_ = .02
-        while t_ < .55: w[giay(t_)] = np.sin(np.pi*t_/.57)*r.uniform(.5, 1); t_ += 1/r.uniform(28, 52)
-        q = np.convolve(w, mode(giay(.08), 0, np.array([190, 340, 610, 980])*r.uniform(.9, 1.1), [.022, .016, .010, .006], [1, .8, .5, .3], r, 5e-4))[:L]; q *= np.clip((L-np.arange(L))/giay(.03), 0, 1); T.rac(y, giay(tk), q/np.abs(q).max()*m*1.5, .8, .5)
+    """Sóng nhỏ vỗ bờ, bản thu CC0 (NGUON.md): cắt ù gió dưới 75 Hz, nối vòng 32 giây bằng đoạn chồng 2 giây."""
+    import wave
+    with wave.open(D+'/nguon/Vistula_97s.wav') as w: x = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, 2).T/32768.
+    x = np.stack([loc(c, 75, 16000, 4) for c in x])[:, giay(.2):]; n = giay(32.); k = giay(2.); u = np.linspace(0, np.pi/2, k); y = x[:, :n].copy(); y[:, :k] = y[:, :k]*np.sin(u)+x[:, n:n+k]*np.cos(u)
     return y
 def gio_nha():
     """Gió lùa nhà trống: khe cửa hú trầm, xà gỗ rung khẽ."""
@@ -92,7 +83,7 @@ def kiem():
     X, A, loi, bt = {}, [], [], {}; BC = os.path.dirname(GOC)+'/kit/reports/LANG/L10'; os.makedirs(BC, exist_ok=True)
     for ten, nhom, lap, _, mt in ds():
         x, tt = Q.doc('lang/'+ten); X[ten] = x; m = dict(ten=ten, tep='lang/%s.wav' % ten, nhom=nhom, mo_ta=mt, lap=lap, kenh=tt[2], hz=tt[0], bit=tt[1], thoi_luong_s=round(x.shape[1]/SR, 4), dinh_that_dbtp=round(Q.db(T.dinh_that(x)), 2), lufs=round(Q.lufs(x), 2) if lap else None, do_to_100ms=round(Q.to100(x), 2), dc=float('%.2e' % np.abs(x.mean(1)).max()), pho=Q.pho(x))
-        g = 10**((DICH[nhom]-(m['lufs'] if lap else m['do_to_100ms']))/20)*Q.BU['nen' if lap else 'dong']; m['am_luong_goi_y'] = round(float(min(g, 2.5)), 3); m['nguon'] = 'tự tổng hợp'; m['nguon_chi_tiet'] = 'audio/lang/tao_am_lang.py, numpy và scipy; không dùng bản thu hay âm tải về'; m['sha256'] = hashlib.sha256(open('%s/%s.wav' % (D, ten), 'rb').read()).hexdigest()
+        g = 10**((DICH[nhom]-(m['lufs'] if lap else m['do_to_100ms']))/20)*Q.BU['nen' if lap else 'dong']; m['am_luong_goi_y'] = round(float(min(g, 2.5)), 3); m['nguon'], m['nguon_chi_tiet'] = ('bản thu CC0', 'https://opengameart.org/content/sea-and-river-wave-sounds; cắt và nối vòng bằng audio/lang/tao_am_lang.py') if nhom == 'nen_cau_tau' else ('tự tổng hợp', 'audio/lang/tao_am_lang.py, numpy và scipy; không dùng bản thu hay âm tải về'); m['sha256'] = hashlib.sha256(open('%s/%s.wav' % (D, ten), 'rb').read()).hexdigest()
         if tt != (48000, 16, 2 if lap and nhom != 'bien_hieu_lap' else 1): loi.append(ten+': định dạng')
         if m['dinh_that_dbtp'] > -1: loi.append(ten+': đỉnh')
         if m['dc'] > 3e-4: loi.append(ten+': DC')
@@ -103,7 +94,7 @@ def kiem():
     for nhom in dict.fromkeys(m['nhom'] for m in A):
         t = [m['ten'] for m in A if m['nhom'] == nhom]; dai_ = min(X[a].shape[1] for a in t)
         if len(t) > 1: k = [Q.khac(X[a][:, :min(X[a].shape[1], SR)], X[b][:, :min(X[b].shape[1], SR)]) for a, b in itertools.combinations(t, 2)]; bt[nhom] = dict(tuong_quan=round(max(q[0] for q in k), 3), chenh_db=round(min(q[1] for q in k), 2)); (bt[nhom]['tuong_quan'] > .85 or bt[nhom]['chenh_db'] < 2) and loi.append('biến thể quá giống: '+nhom)
-    json.dump(dict(_doc='Cùng cấu trúc với audio/audio.json. tep tính từ thư mục audio. Chưa ai nghe và chốt.', am=A, bien_the=bt, do_to_muc_tieu=DICH, loi=loi), open(D+'/am_lang.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(bt); print('LOI', loi)
+    json.dump(dict(_doc='Cùng cấu trúc với audio/audio.json. tep tính từ thư mục audio. Chủ dự án đã nghe ngày 31-12-2026: đạt, trừ bản sóng cầu tàu cũ, nay thay bằng bản thu.', am=A, bien_the=bt, do_to_muc_tieu=DICH, loi=loi), open(D+'/am_lang.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(bt); print('LOI', loi)
     chu = lambda s, d=False: ImageFont.truetype('C:/Windows/Fonts/%s.ttf' % ('segoeuib' if d else 'segoeui'), s); M = Q.bang_mau()
     for nhom in dict.fromkeys(m['nhom'] for m in A):      # mỗi loại tiếng một ảnh: dạng sóng trên, phổ dưới
         ms = [m for m in A if m['nhom'] == nhom]; W, h = 1400, 190; im = Image.new('RGB', (W, 70+h*len(ms)), (247, 248, 246)); d = ImageDraw.Draw(im); d.text((30, 16), ms[0]['mo_ta'], fill=(28, 34, 38), font=chu(28, True)); dm = max(m['thoi_luong_s'] for m in ms)

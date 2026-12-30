@@ -1,5 +1,5 @@
 {
- "_doc": "Cùng cấu trúc với audio/audio.json. tep tính từ thư mục audio. Chưa ai nghe và chốt.",
+ "_doc": "Cùng cấu trúc với audio/audio.json. tep tính từ thư mục audio. Chủ dự án đã nghe ngày 31-12-2026: đạt, trừ bản sóng cầu tàu cũ, nay thay bằng bản thu.",
  "am": [
   {
    "ten": "SFX_Lang_Qua_Keu_01",
@@ -849,26 +849,26 @@
    "bit": 16,
    "thoi_luong_s": 32.0,
    "dinh_that_dbtp": -4.0,
-   "lufs": -19.79,
-   "do_to_100ms": -13.36,
-   "dc": 8.38e-09,
+   "lufs": -18.99,
+   "do_to_100ms": -11.4,
+   "dc": 1.63e-08,
    "pho": {
-    "trong_tam_hz": 1538,
-    "moc_85_hz": 3140,
-    "pct_duoi_250": 11.1,
-    "pct_250_2000": 64.3,
-    "pct_2000_8000": 23.4,
-    "pct_tren_8000": 1.2
+    "trong_tam_hz": 1001,
+    "moc_85_hz": 1595,
+    "pct_duoi_250": 5.6,
+    "pct_250_2000": 85.7,
+    "pct_2000_8000": 8.7,
+    "pct_tren_8000": 0.1
    },
-   "am_luong_goi_y": 0.555,
-   "nguon": "tự tổng hợp",
-   "nguon_chi_tiet": "audio/lang/tao_am_lang.py, numpy và scipy; không dùng bản thu hay âm tải về",
-   "sha256": "298749e0564b37e10d034c03d0c52096dbadb27efea97dffeeede7e5206a3842",
+   "am_luong_goi_y": 0.506,
+   "nguon": "bản thu CC0",
+   "nguon_chi_tiet": "https://opengameart.org/content/sea-and-river-wave-sounds; cắt và nối vòng bằng audio/lang/tao_am_lang.py",
+   "sha256": "6a98a2077b64e82c943ff1244fd99919191d32242e2442cec6dd1924dfa59f2b",
    "mep_noi": {
-    "sai_so_du_bao": 2.47,
-    "bach_phan_vi": 54.57,
-    "nguong_p99_5": 4.11,
-    "chenh_rms50_db": 1.0
+    "sai_so_du_bao": 1.72,
+    "bach_phan_vi": 10.43,
+    "nguong_p99_5": 4.38,
+    "chenh_rms50_db": 1.25
    }
   },
   {
