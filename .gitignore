@@ -32,3 +32,4 @@ graphify-out/*
 !graphify-out/GRAPH_REPORT.md
 pipeline/a12/log/
 pipeline/a12/fps/log/
+pipeline/**/sao_luu/

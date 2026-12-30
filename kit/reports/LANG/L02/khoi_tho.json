@@ -1,0 +1,123 @@
+{
+ "SM_Lang_HiepHoi": {
+  "khoi": 296,
+  "ucx": 259,
+  "cao": 12.0
+ },
+ "SM_Lang_NhaNguyen": {
+  "khoi": 65,
+  "ucx": 50,
+  "cao": 13.0
+ },
+ "SM_Lang_LoRen": {
+  "khoi": 56,
+  "ucx": 45,
+  "cao": 9.0
+ },
+ "SM_Lang_QuanRuou": {
+  "khoi": 292,
+  "ucx": 244,
+  "cao": 12.2
+ },
+ "SM_Lang_KhoHang": {
+  "khoi": 119,
+  "ucx": 115,
+  "cao": 7.2
+ },
+ "SM_Lang_NhaDan1": {
+  "khoi": 57,
+  "ucx": 57,
+  "cao": 6.2
+ },
+ "SM_Lang_NhaDan2": {
+  "khoi": 43,
+  "ucx": 29,
+  "cao": 5.0
+ },
+ "SM_Lang_QuanAn": {
+  "khoi": 234,
+  "ucx": 186,
+  "cao": 9.8
+ },
+ "SM_Lang_LoBanh": {
+  "khoi": 76,
+  "ucx": 70,
+  "cao": 7.6
+ },
+ "SM_Lang_TiemDuoc": {
+  "khoi": 119,
+  "ucx": 108,
+  "cao": 8.3
+ },
+ "SM_Lang_NhaDan3": {
+  "khoi": 88,
+  "ucx": 80,
+  "cao": 7.4
+ },
+ "SM_Lang_NhaDan4": {
+  "khoi": 49,
+  "ucx": 27,
+  "cao": 4.8
+ },
+ "SM_Lang_ChuongNgua": {
+  "khoi": 79,
+  "ucx": 59,
+  "cao": 4.32
+ },
+ "SM_Lang_NhaGacCong": {
+  "khoi": 65,
+  "ucx": 65,
+  "cao": 6.6
+ },
+ "SM_Lang_ThapCanh": {
+  "khoi": 144,
+  "ucx": 58,
+  "cao": 11.0
+ },
+ "SM_Lang_Sap": {
+  "khoi": 7,
+  "ucx": 2,
+  "cao": 2.46
+ },
+ "sap": 9,
+ "SM_Lang_Gieng": {
+  "khoi": 14,
+  "ucx": 13,
+  "cao": 2.9
+ },
+ "SM_Lang_CongLang": {
+  "khoi": 3,
+  "ucx": 2,
+  "cao": 2.6
+ },
+ "SM_Lang_CauTau": {
+  "khoi": 92,
+  "ucx": 19,
+  "cao": 0.9
+ },
+ "SM_Lang_Thuyen": {
+  "khoi": 12,
+  "ucx": 12,
+  "cao": 1.45
+ },
+ "SM_Lang_Chong": {
+  "khoi": 7,
+  "ucx": 1,
+  "cao": 1.7
+ },
+ "SM_Lang_RaoChan": {
+  "khoi": 2,
+  "ucx": 1,
+  "cao": 1.44
+ },
+ "SM_Lang_Xe": {
+  "khoi": 4,
+  "ucx": 2,
+  "cao": 1.15
+ },
+ "SM_Lang_CoTran": {
+  "khoi": 2,
+  "ucx": 0,
+  "cao": 2.74
+ }
+}

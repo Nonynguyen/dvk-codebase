@@ -1,0 +1,29 @@
+{
+ "tong": 110,
+ "theo_noi": {
+  "tran": 110
+ },
+ "loai": {
+  "SM_Lang_Thuyen": 3,
+  "SM_Lang_Chong": 10,
+  "SM_Lang_RaoChan": 5,
+  "SM_Lang_Xe": 3,
+  "SM_Lang_CoTran": 5,
+  "SM_LangDo_Khien": 14,
+  "SM_LangDo_KhienVo": 6,
+  "SM_FieldSword_A": 12,
+  "SM_FieldSword_B": 6,
+  "SM_FieldSpear_B": 9,
+  "SM_FieldSpear_A": 9,
+  "SM_LangDo_Giap": 14,
+  "SM_LangDo_CumTen": 14
+ },
+ "va_cham": 21,
+ "tam_giac": 229872,
+ "ho_mm": {
+  "nho_nhat": -249.8,
+  "trung_vi": -156.7,
+  "lon_nhat": -49.4
+ },
+ "loi": {}
+}

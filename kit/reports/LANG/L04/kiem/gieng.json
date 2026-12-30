@@ -1,0 +1,58 @@
+{
+ "ma": "gieng",
+ "ten": "SM_Lang_Gieng",
+ "tam_giac": 5654,
+ "manh": 186,
+ "manh_bo_vi_lo_lung": 0,
+ "bo_theo_loai": {},
+ "bo": [],
+ "don_o_diem_ngam": 0,
+ "tam_giac_theo_loai": {
+  "gieng": 2772,
+  "lop": 972,
+  "rui": 720,
+  "day": 266,
+  "cheo": 176,
+  "cot": 152,
+  "don_tay": 152,
+  "truc": 136,
+  "me": 96,
+  "noc": 92,
+  "nuoc": 64,
+  "xa": 56
+ },
+ "ucx": 13,
+ "slot": [
+  "Da",
+  "GoDam",
+  "VanGo",
+  "GoChay",
+  "Rom",
+  "Sat",
+  "BunTro"
+ ],
+ "hop_bao": [
+  [
+   -1.311,
+   -1.766,
+   -0.396
+  ],
+  [
+   1.344,
+   1.444,
+   3.677
+  ]
+ ],
+ "hop_bao_ucx": [
+  [
+   -1.277,
+   -1.342,
+   -0.4
+  ],
+  [
+   1.277,
+   1.342,
+   2.8
+  ]
+ ]
+}

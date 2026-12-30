@@ -1,0 +1,96 @@
+{
+ "ma": "kho",
+ "ten": "SM_Lang_KhoHang",
+ "tam_giac": 44158,
+ "manh": 1260,
+ "manh_bo_vi_lo_lung": 1,
+ "bo_theo_loai": {
+  "vun": 1
+ },
+ "bo": [
+  [
+   "vun",
+   [
+    6.15,
+    0.08,
+    -4.42
+   ],
+   0.13
+  ]
+ ],
+ "don_o_diem_ngam": 0,
+ "tam_giac_theo_loai": {
+  "tuong": 8078,
+  "vun": 6820,
+  "nen": 6452,
+  "vien": 3256,
+  "cot": 2220,
+  "lop": 1680,
+  "khuon": 1456,
+  "rui": 1424,
+  "vom": 1260,
+  "goc": 1144,
+  "canh": 1136,
+  "banh": 1080,
+  "go_do": 960,
+  "xa": 912,
+  "van": 748,
+  "giang": 700,
+  "ban_le": 672,
+  "go_tro": 656,
+  "xa_do": 552,
+  "mu": 528,
+  "loi": 522,
+  "bau": 440,
+  "cheo": 264,
+  "song": 252,
+  "me": 180,
+  "xa_doc": 176,
+  "don_tay": 152,
+  "cot_mai": 132,
+  "can_cau": 120,
+  "noc": 92,
+  "xich": 54,
+  "rong_roc": 40
+ },
+ "di": {
+  "diem": 192,
+  "chan": {},
+  "hep_nhat_so_voi_va_cham": 9.0,
+  "hep_o": null
+ },
+ "ucx": 115,
+ "slot": [
+  "Da",
+  "Gach",
+  "GoDam",
+  "VanGo",
+  "GoChay",
+  "Sat",
+  "BunTro"
+ ],
+ "hop_bao": [
+  [
+   -5.554,
+   -8.276,
+   -1.3
+  ],
+  [
+   7.312,
+   8.275,
+   8.853
+  ]
+ ],
+ "hop_bao_ucx": [
+  [
+   -5.2,
+   -8.2,
+   -1.3
+  ],
+  [
+   6.0,
+   8.2,
+   7.023
+  ]
+ ]
+}
