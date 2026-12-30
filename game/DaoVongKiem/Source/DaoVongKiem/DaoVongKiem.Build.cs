@@ -6,7 +6,7 @@ public class DaoVongKiem : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new[] {
-			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "AnimGraphRuntime", "Slate", "SlateCore", "PhysicsCore", "RHI", "ApplicationCore", "ProceduralMeshComponent", "DVKFXCore", "DVKFire", "RenderCore"
+			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "AnimGraphRuntime", "Slate", "SlateCore", "PhysicsCore", "RHI", "ApplicationCore", "ProceduralMeshComponent", "DVKFXCore", "DVKFire", "DVKWeather", "RenderCore"
 		});
 	}
 }

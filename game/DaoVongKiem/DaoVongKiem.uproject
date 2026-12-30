@@ -6,6 +6,7 @@
 	"Modules": [
 		{ "Name": "DVKFXCore", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
 		{ "Name": "DVKFire", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
+		{ "Name": "DVKWeather", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
 		{ "Name": "DaoVongKiem", "Type": "Runtime", "LoadingPhase": "Default" }
 	],
 	"Plugins": [

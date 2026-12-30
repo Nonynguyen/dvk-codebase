@@ -5,6 +5,7 @@
 #include "DVKHeavyFX.h"
 #include "DVKWeaponFX.h"
 #include "DVKLegend.h"
+#include "DVKWeather.h"
 #include "Engine/GameViewportClient.h"
 #include "Misc/App.h"
 #include "DaoVongKiem.h"
@@ -285,6 +286,7 @@ void ADVKKnight::BuildInput()
 	IA_Fire  = MakeIA(TEXT("IA_Fire"), EInputActionValueType::Boolean);
 	IA_Slow  = MakeIA(TEXT("IA_Slow"), EInputActionValueType::Boolean);
 	IA_Legend = MakeIA(TEXT("IA_Legend"), EInputActionValueType::Boolean);
+	IA_Weather = MakeIA(TEXT("IA_Weather"), EInputActionValueType::Boolean);
 	IA_Slow->bTriggerWhenPaused = IA_Legend->bTriggerWhenPaused = true;
 	IA_Quit  = MakeIA(TEXT("IA_Quit"), EInputActionValueType::Boolean);
 
@@ -308,6 +310,7 @@ void ADVKKnight::BuildInput()
 	IMC->MapKey(IA_Slow, EKeys::T);
 	IMC->MapKey(IA_Fire, EKeys::CapsLock);
 	IMC->MapKey(IA_Legend, EKeys::H);
+	IMC->MapKey(IA_Weather, EKeys::R);
 	// Tay cầm kiểu Xbox
 	auto Dead = [this] { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(IMC); Z->LowerThreshold = 0.2f; Z->UpperThreshold = 0.95f; Z->Type = EDeadZoneType::Radial; return Z; };
 	IMC->MapKey(IA_Move, EKeys::Gamepad_Left2D).Modifiers.Add(Dead());
@@ -321,6 +324,7 @@ void ADVKKnight::BuildInput()
 	IMC->MapKey(IA_Plant, EKeys::Gamepad_DPad_Down);
 	IMC->MapKey(IA_Slow, EKeys::Gamepad_Special_Left);
 	IMC->MapKey(IA_Legend, EKeys::Gamepad_Special_Right);
+	IMC->MapKey(IA_Weather, EKeys::Gamepad_DPad_Left);
 }
 
 void ADVKKnight::PawnClientRestart()
@@ -361,6 +365,7 @@ void ADVKKnight::SetupPlayerInputComponent(UInputComponent* PIC)
 		E->BindAction(IA_Fire, ETriggerEvent::Started, this, &ADVKKnight::OnFire);
 		E->BindAction(IA_Slow, ETriggerEvent::Started, this, &ADVKKnight::OnSlow);
 		E->BindAction(IA_Legend, ETriggerEvent::Started, this, &ADVKKnight::OnLegend);
+		E->BindAction(IA_Weather, ETriggerEvent::Started, this, &ADVKKnight::OnWeather);
 		E->BindAction(IA_Dash, ETriggerEvent::Started, this, &ADVKKnight::OnDash);
 		E->BindAction(IA_Jump, ETriggerEvent::Started, this, &ADVKKnight::OnJump);
 		E->BindAction(IA_Move, ETriggerEvent::Completed, this, &ADVKKnight::OnMoveStop);
@@ -414,6 +419,8 @@ void ADVKKnight::OnSlow()
 	SlowStep = (SlowStep + 1) % 3;
 	UGameplayStatics::SetGlobalTimeDilation(this, S[SlowStep]);
 }
+
+void ADVKKnight::OnWeather() { if (UDVKWeather* W = GetWorld()->GetSubsystem<UDVKWeather>()) { W->Next(); } }
 
 void ADVKKnight::OnLegend() { bHelp = !bHelp; ShowTestHelp(); }
 

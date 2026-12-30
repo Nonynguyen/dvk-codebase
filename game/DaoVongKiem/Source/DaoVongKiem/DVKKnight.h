@@ -78,6 +78,7 @@ private:
 	void OnSlow();
 	void OnFire();
 	void OnLegend();
+	void OnWeather();
 	void LoadOptions();
 	void SaveOptions() const;
 	/** Bảng phím đang ẩn thì lần bấm đầu chỉ mở bảng, để không đổi cài đặt mà không biết. */
@@ -154,6 +155,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Slow;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Fire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Legend;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Weather;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Dash;
 	UPROPERTY(Transient) TArray<FDVKMove> DashMoves; // 0 tới, mỗi bước +45 độ sang phải
 	UPROPERTY(Transient) TArray<TObjectPtr<USoundBase>> DashSounds;
