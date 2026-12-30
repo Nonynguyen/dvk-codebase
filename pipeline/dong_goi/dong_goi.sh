@@ -10,7 +10,7 @@ export MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1
 source $DVK/pipeline/dong_goi/hang_doi.sh; cd $G; DG=$DVK/pipeline/dong_goi; W=$DVK
 CH=${1:-Development}; ID=${2:-dvk_$(date +%Y%m%d_%H%M)_$(echo $CH | cut -c1-4 | tr A-Z a-z)}; B=$G/Build/$ID; PJ=$W/game/DaoVongKiem
 [ -e $B ] && { echo "DA CO $B, khong ghi de"; exit 2; }
-T=$(df -BG --output=avail /k | tail -1 | tr -dc 0-9); [ "$T" -ge 12 ] || { echo "O K CON $T GB, DUNG"; exit 8; }
+T=$(df -BG --output=avail "$G" | tail -1 | tr -dc 0-9); [ "$T" -ge 12 ] || { echo "O DIA CON $T GB, DUNG"; exit 8; }
 [ "$LUOT" = 1 ] || [ "$KHO" = 1 ] || [ -e $G/pipeline/dong_goi/DUOC_COOK ] || { echo "CHUA DUOC COOK: cho tep pipeline/dong_goi/DUOC_COOK"; exit 4; }
 mkdir -p $B/log; L=$B/log; CO=""; tra() { [ -n "$CO" ] && bash $KHOA nha dong_goi; CO=""; }; trap "tra; rmdir $L $B 2>/dev/null" EXIT   # thu muc rong thi don
 lay() { xep_hang dong_goi ${CHO:-3600} 1 && CO=1 || { echo "KHONG LAY DUOC KHOA"; exit 9; }; }
