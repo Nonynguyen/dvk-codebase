@@ -1,0 +1,171 @@
+{
+ "ma": "quanruou",
+ "ten": "SM_Lang_QuanRuou",
+ "tam_giac": 78956,
+ "manh": 2935,
+ "manh_bo_vi_lo_lung": 6,
+ "bo_theo_loai": {
+  "vun": 1,
+  "nan": 4,
+  "me": 1
+ },
+ "bo": [
+  [
+   "nan",
+   [
+    -2.96,
+    5.79,
+    -4.2
+   ],
+   0.07
+  ],
+  [
+   "nan",
+   [
+    -1.83,
+    5.8,
+    -4.2
+   ],
+   0.06
+  ],
+  [
+   "nan",
+   [
+    -0.1,
+    5.79,
+    -4.2
+   ],
+   0.05
+  ],
+  [
+   "nan",
+   [
+    -6.7,
+    5.8,
+    2.73
+   ],
+   0.06
+  ],
+  [
+   "me",
+   [
+    1.98,
+    7.21,
+    -0.42
+   ],
+   0.37
+  ],
+  [
+   "vun",
+   [
+    1.3,
+    0.16,
+    1.84
+   ],
+   0.08
+  ]
+ ],
+ "don_o_diem_ngam": 7,
+ "tam_giac_theo_loai": {
+  "lop": 8688,
+  "vua": 8008,
+  "tuong": 5292,
+  "nen": 5030,
+  "giang": 5028,
+  "vun": 4268,
+  "tru": 3960,
+  "cot": 3944,
+  "nan": 3872,
+  "khuon": 3512,
+  "vom": 2916,
+  "san": 2784,
+  "rui": 2688,
+  "canh": 2600,
+  "goc": 2024,
+  "vien": 1804,
+  "ban_le": 1456,
+  "dam": 1348,
+  "xa": 1160,
+  "bau": 836,
+  "go_do": 800,
+  "cheo": 756,
+  "me": 744,
+  "bac": 680,
+  "con_tien": 652,
+  "song": 616,
+  "loi": 612,
+  "go_tro": 410,
+  "xa_do": 368,
+  "tay_vin": 336,
+  "xa_doc": 320,
+  "don_tay": 304,
+  "con_son": 264,
+  "noc": 216,
+  "cot_mai": 176,
+  "bien": 144,
+  "lanh_to": 132,
+  "con": 120,
+  "mu": 88
+ },
+ "di": {
+  "diem": 232,
+  "chan": {},
+  "hep_nhat_so_voi_va_cham": -0.036,
+  "hep_o": [
+   "san",
+   -2.62,
+   1.29,
+   -4.01
+  ],
+  "ngam": {
+   "may": [
+    -3.56,
+    5.19,
+    4.98
+   ],
+   "tay_may_m": 2.13,
+   "vat_gan_may_m": 0.11,
+   "tia_giua_bi_chan": null,
+   "khung_bi_che_pt": 4,
+   "che_boi": {
+    "tay_vin": 5
+   }
+  }
+ },
+ "ucx": 244,
+ "slot": [
+  "Da",
+  "Gach",
+  "Vach",
+  "GoDam",
+  "VanGo",
+  "GoChay",
+  "Ngoi",
+  "Sat",
+  "BunTro"
+ ],
+ "hop_bao": [
+  [
+   -5.277,
+   -7.465,
+   -1.3
+  ],
+  [
+   6.21,
+   7.393,
+   12.166
+  ]
+ ],
+ "hop_bao_ucx": [
+  [
+   -5.2,
+   -7.2,
+   -1.3
+  ],
+  [
+   6.2,
+   7.2,
+   12.2
+  ]
+ ]
+}

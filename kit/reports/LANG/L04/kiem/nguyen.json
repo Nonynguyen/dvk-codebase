@@ -1,0 +1,76 @@
+{
+ "ma": "nguyen",
+ "ten": "SM_Lang_NhaNguyen",
+ "tam_giac": 45194,
+ "manh": 1267,
+ "manh_bo_vi_lo_lung": 0,
+ "bo_theo_loai": {},
+ "bo": [],
+ "don_o_diem_ngam": 0,
+ "tam_giac_theo_loai": {
+  "tuong": 9474,
+  "tru": 7348,
+  "nen": 6146,
+  "vun": 4048,
+  "vom": 3186,
+  "vien": 2288,
+  "goc": 2288,
+  "loi": 1728,
+  "rui": 1640,
+  "lop": 1296,
+  "chop": 1152,
+  "go_do": 880,
+  "gio": 846,
+  "song": 516,
+  "bau": 484,
+  "go_tro": 410,
+  "cot_mai": 308,
+  "xa": 304,
+  "me": 204,
+  "xa_do": 184,
+  "don_tay": 152,
+  "noc": 124,
+  "mu": 88,
+  "thap_gia": 56,
+  "xa_doc": 44
+ },
+ "di": {
+  "diem": 101,
+  "chan": {},
+  "hep_nhat_so_voi_va_cham": 9.0,
+  "hep_o": null
+ },
+ "ucx": 50,
+ "slot": [
+  "Da",
+  "GoDam",
+  "GoChay",
+  "NgoiDa",
+  "Sat",
+  "BunTro"
+ ],
+ "hop_bao": [
+  [
+   -7.277,
+   -4.773,
+   -1.3
+  ],
+  [
+   7.994,
+   4.777,
+   15.75
+  ]
+ ],
+ "hop_bao_ucx": [
+  [
+   -7.2,
+   -4.7,
+   -1.3
+  ],
+  [
+   8.0,
+   4.7,
+   13.0
+  ]
+ ]
+}

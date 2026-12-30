@@ -41,15 +41,16 @@ def chinh():
         elif n in I and abs(a.get_play_length()-I[n]['dai_s']) > B.CH['nhan_vat']['lech_giay_clip']: sai.append('%s: %.3f s khác anim_info' % (n, a.get_play_length()))
         elif sk and a.get_editor_property('skeleton') != sk.get_editor_property('skeleton'): sai.append(n+': khác skeleton')
     d('nhân vật và clip', len(NV['clip'])+1-len(sai), len(NV['clip'])+1, sai)
-    p = '%s/Maps/%s' % (B.UE, B.CH['ten_map']); sai = []; can = Counter(x['asset'] for ds in B.ds_dat().values() for x in ds); co = Counter()
+    p = '%s/Maps/%s' % (B.UE, B.CH['ten_map']); sai = []; fb = B.BO_TRI+'/lang_bo.json'; bo = {(q['asset'], q['x'], q['y']) for q in B.doc_json(fb)} if os.path.exists(fb) else set(); can = Counter(x['asset'] for ds in B.ds_dat().values() for x in ds if (x['asset'], x['x'], x['y']) not in bo); co = Counter()
     if not EAL.does_asset_exist(p) or not unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(p): sai.append('thiếu map '+p)
     else:
         for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors():
+            if a.get_actor_label() == 'INST_tan_tro': continue      # tàn tro: l10_khong_khi_ue.py, không thuộc placements
             if isinstance(a, unreal.DVKInstances):
                 c = a.get_editor_property('instances'); co[c.get_editor_property('static_mesh').get_name()] += c.get_instance_count()
             elif isinstance(a, unreal.StaticMeshActor):
                 s = a.static_mesh_component.get_editor_property('static_mesh')
-                if s and str(a.get_folder_path()).startswith('Castle'): co[s.get_name()] += 1
+                if s and str(a.get_folder_path()).startswith(('Castle', 'Village')): co[s.get_name()] += 1
         sai += ['%s: trong map %d, placements %d' % (k, co[k], can[k]) for k in sorted(set(can) | set(co)) if co[k] != can[k]]
     d('số vật trong map', sum(co.values()), sum(can.values()), sai)
     # tài nguyên V2 còn trỏ về mock?

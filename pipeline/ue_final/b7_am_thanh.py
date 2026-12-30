@@ -14,7 +14,7 @@ N = Nhom('b7_am_thanh'); NGUON, DICH = B.GOC+'/audio', B.UE+'/Audio'
 # Nghe rõ trong 6 m quanh nhân vật (camera cách 3 m), tắt dần thêm 25 m
 SUY_GIAM = dict(trong_cm=600., tat_cm=2500.)
 # nhóm -> (tài nguyên giới hạn, số tiếng cùng lúc). Chặn tiếng chồng khi khung hình giật; tiếng cũ nhất bị ngắt trong 0,03 s
-GIOI_HAN = {'SC_Buoc': (('buoc_dat', 'buoc_da', 'buoc_co'), 3), 'SC_Kiem': (('kiem_vut_nhe', 'kiem_vut_manh', 'kiem_chong', 'kiem_nhac'), 2), 'SC_Giap': (('giap_xich', 'vay'), 5), 'SC_Nhay': (('nhay_len', 'cham_dat'), 2)}
+GIOI_HAN = {'SC_Buoc': (('buoc_dat', 'buoc_da', 'buoc_co', 'buoc_go', 'buoc_lat'), 3), 'SC_Kiem': (('kiem_vut_nhe', 'kiem_vut_manh', 'kiem_chong', 'kiem_nhac'), 2), 'SC_Giap': (('giap_xich', 'vay'), 5), 'SC_Nhay': (('nhay_len', 'cham_dat'), 2)}
 
 def tao(ten, lop, nha_may):
     p = DICH+'/'+ten; a = nap(p) or AT.create_asset(ten, DICH, lop, nha_may)
@@ -58,7 +58,7 @@ def nhap_wav(m, sa, sc):
     EAL.set_metadata_tag(w, 'DVKNguon', m['nguon']+'; '+m['nguon_chi_tiet']); dong_dau(w, dau); N.bc['moi'].append(p); N.log('âm', ten, m['nhom'], 'lặp' if m['lap'] else '', 'vol', m['am_luong_goi_y'])
 
 def chinh():
-    A = B.doc_json(NGUON+'/audio.json')['am']; sa, sc = suy_giam(), gioi_han()
+    A = B.doc_json(NGUON+'/audio.json')['am']+B.doc_json(NGUON+'/lang/am_lang.json')['am']; sa, sc = suy_giam(), gioi_han()
     for m in A: nhap_wav(m, sa, sc)
     co = {m['tep'] for m in A}; la = [f for f in sorted(os.listdir(NGUON)) if f.lower().endswith('.wav') and f not in co]
     if la: N.canh('WAV không có trong audio.json, không nhập:', la)

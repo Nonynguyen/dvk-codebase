@@ -1,5 +1,15 @@
 // Sinh bởi Export/Audio/_nguon/tao_su_kien.py từ events.json và audio.json. Đừng sửa tay.
 #define DVK_AUDIO_NAMES \
+	{ TEXT("buoc_go"), TEXT("SFX_Lang_Buoc_Go_01") }, \
+	{ TEXT("buoc_go"), TEXT("SFX_Lang_Buoc_Go_02") }, \
+	{ TEXT("buoc_go"), TEXT("SFX_Lang_Buoc_Go_03") }, \
+	{ TEXT("buoc_go"), TEXT("SFX_Lang_Buoc_Go_04") }, \
+	{ TEXT("buoc_go"), TEXT("SFX_Lang_Buoc_Go_05") }, \
+	{ TEXT("buoc_lat"), TEXT("SFX_Lang_Buoc_Lat_01") }, \
+	{ TEXT("buoc_lat"), TEXT("SFX_Lang_Buoc_Lat_02") }, \
+	{ TEXT("buoc_lat"), TEXT("SFX_Lang_Buoc_Lat_03") }, \
+	{ TEXT("buoc_lat"), TEXT("SFX_Lang_Buoc_Lat_04") }, \
+	{ TEXT("buoc_lat"), TEXT("SFX_Lang_Buoc_Lat_05") }, \
 	{ TEXT("nen_song"), TEXT("AMB_SongBo_Loop") }, \
 	{ TEXT("nen_gio"), TEXT("AMB_GioDong_Loop") }, \
 	{ TEXT("nen_la"), TEXT("AMB_LaRung_Loop") }, \

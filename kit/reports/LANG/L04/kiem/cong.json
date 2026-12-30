@@ -1,0 +1,61 @@
+{
+ "ma": "cong",
+ "ten": "SM_Lang_CongLang",
+ "tam_giac": 1744,
+ "manh": 43,
+ "manh_bo_vi_lo_lung": 1,
+ "bo_theo_loai": {
+  "ban_le": 1
+ },
+ "bo": [
+  [
+   "ban_le",
+   [
+    2.75,
+    1.35,
+    0.32
+   ],
+   0.19
+  ]
+ ],
+ "don_o_diem_ngam": 0,
+ "tam_giac_theo_loai": {
+  "tru": 1188,
+  "canh": 184,
+  "mu": 176,
+  "xa": 112,
+  "ban_le": 84
+ },
+ "ucx": 2,
+ "slot": [
+  "Da",
+  "GoDam",
+  "VanGo",
+  "GoChay",
+  "Sat"
+ ],
+ "hop_bao": [
+  [
+   -0.708,
+   -4.723,
+   -0.611
+  ],
+  [
+   2.659,
+   4.102,
+   3.15
+  ]
+ ],
+ "hop_bao_ucx": [
+  [
+   -0.6,
+   -4.0,
+   -0.6
+  ],
+  [
+   0.6,
+   4.0,
+   2.6
+  ]
+ ]
+}

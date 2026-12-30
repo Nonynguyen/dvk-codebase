@@ -8,6 +8,7 @@ for _m in ('dvk_bang', 'dvk_ue', 'dvk_sang'): sys.modules.pop(_m, None)
 sys.dont_write_bytecode = True
 import unreal, dvk_sang, dvk_bang as B
 from dvk_ue import *
+import l09_vat_lieu_ue as L9, l10_khong_khi_ue as L10
 
 N = Nhom('b5_canh'); C = B.CH['canh']; MAP = '%s/Maps/%s' % (B.UE, B.CH['ten_map'])
 LES, EAS, UES = (unreal.get_editor_subsystem(x) for x in (unreal.LevelEditorSubsystem, unreal.EditorActorSubsystem, unreal.UnrealEditorSubsystem))
@@ -48,15 +49,17 @@ def dia_hinh():
     b = sm_actor(EAL.load_asset('/Engine/BasicShapes/Plane'), (0, 0, 0), None, (30000, 30000, 1), 'Sea', 'Sea', False, nap_mi('M_Water')); b.static_mesh_component.set_cast_shadow(False); N.log('địa hình', ok, '/', len(ds))
 
 def dat_vat():
+    f = B.BO_TRI+'/lang_bo.json'; bo = {(q['asset'], q['x'], q['y']) for q in B.doc_json(f)} if os.path.exists(f) else set(); so_bo = 0      # cây có tán đâm vào nhà
     thieu, dem, inst, rieng, ho = Counter(), Counter(), defaultdict(list), 0, []
     for trk, ds in B.ds_dat().items():
         for i, p in enumerate(ds):
+            if (p['asset'], p['x'], p['y']) in bo: so_bo += 1; continue
             sm = luoi(p['asset'])
             if not sm: thieu[p['asset']] += 1; continue
             z = p.get('z'); z = H(p['x'], p['y'])+(p.get('z_offset') or 0) if z is None else z      # z có sẵn đã gồm độ hạ thêm (Weapons/READY.txt)
             s = B.bo_ba(p.get('scale', 1)); r = rot(p.get('pitch', 0), p.get('yaw', 0), p.get('roll', 0)); cham = bool(p.get('collide', True)); dem[trk] += 1
-            if trk != 'castle' and z-H(p['x'], p['y']) > C['nguong_ho_dat_cm']: ho.append((p['asset'], round(p['x']), round(p['y']), round(z-H(p['x'], p['y']))))
-            if trk in C['actor_rieng']: sm_actor(sm, (p['x'], p['y'], z), r, s, '%s_%s_%03d' % (p['asset'], p.get('group', ''), i), 'Castle/'+p.get('group', ''), cham); rieng += 1
+            if not trk.startswith('lang') and trk not in C['actor_rieng'] and z-H(p['x'], p['y']) > C['nguong_ho_dat_cm']: ho.append((p['asset'], round(p['x']), round(p['y']), round(z-H(p['x'], p['y']))))
+            if trk in C['actor_rieng']: sm_actor(sm, (p['x'], p['y'], z), r, s, '%s_%s_%03d' % (p['asset'], p.get('group', ''), i), dict(castle='Castle', lang='Village', lang_pho='Village').get(trk, trk)+'/'+p.get('group', ''), cham); rieng += 1
             else: inst[(trk, p['asset'], cham)].append(unreal.Transform(V(p['x'], p['y'], z), r, V(*s)))
     for (trk, n, cham), xs in inst.items():
         a = sinh(unreal.DVKInstances, ten='INST_%s_%s%s' % (trk, n, '' if cham else '_nocol'), tm='Instances/'+trk); c = a.get_editor_property('instances'); c.set_static_mesh(luoi(n)); c.set_collision_profile_name('BlockAll' if cham else 'NoCollision')
@@ -69,17 +72,33 @@ def dat_vat():
         if n.startswith(tuple(C.get('bong_cung', []))): dat(c, shadow_cache_invalidation_behavior=unreal.ShadowCacheInvalidationBehavior.RIGID)      # U1: gió không làm mới bóng cây
         c.add_instances(xs, False, True)
         if c.get_instance_count() != len(xs): N.loi(n, 'có', c.get_instance_count(), 'instance, cần', len(xs))
+    if so_bo != len(bo): N.loi('lang_bo.json có', len(bo), 'vật, chỉ khớp', so_bo)
     if thieu: N.loi('placements dùng mesh chưa nhập:', dict(thieu))
     if ho: N.canh(len(ho), 'vật có gốc cao hơn mặt đất quá', C['nguong_ho_dat_cm'], 'cm:', ho[:20])
     N.bc['dat'] = dict(dem); N.bc['ho_dat'] = ho; N.log('đặt', dict(dem), 'actor thành', rieng, 'nhóm instance', len(inst))
 
+def om_cau(ps):
+    """Bỏ điểm tường nằm trên trục cầu, chèn bốn góc ôm mặt cầu. Hộp tường dày 80 cm nên lùi 40 cm để mép trong trùng mép cầu."""
+    f = B.BO_TRI+'/lang_ben.json'
+    if not os.path.exists(f): return ps
+    c = B.doc_json(f); (gx, gy), (dx, dy) = c['goc'], c['dau']; d = math.hypot(dx-gx, dy-gy); ux, uy = (dx-gx)/d, (dy-gy)/d; r = c['rong']/2+40
+    st = lambda p: ((p[0]-gx)*ux+(p[1]-gy)*uy, -(p[0]-gx)*uy+(p[1]-gy)*ux); vt = lambda s, t: (gx+ux*s-uy*t, gy+uy*s+ux*t)
+    bo = [k for k, p in enumerate(ps) if st(p)[0] > -2000 and abs(st(p)[1]) < r+40]; con = [k for k in range(len(ps)) if k not in bo]
+    # đoạn bờ cắt trục cầu: hai điểm còn lại liền nhau nằm hai bên trục
+    for i, k in enumerate(con):
+        q = con[(i+1) % len(con)]; (s0, t0), (s1, t1) = st(ps[k]), st(ps[q])
+        if t0*t1 < 0 and min(s0, s1) > -2000 and max(abs(t0), abs(t1)) < 4000:
+            h = 1 if t0 > 0 else -1; bien = lambda t: next((s for s in range(0, int(d), 20) if H(*vt(s, t)) < 45), 0); return [ps[j] for j in con[:i+1]]+[vt(bien(h*r), h*r), vt(d+40, h*r), vt(d+40, -h*r), vt(bien(-h*r), -h*r)]+[ps[j] for j in con[i+1:]]
+    raise RuntimeError('không tìm được chỗ tường biển cắt cầu tàu')
+
 def tuong_bien():
-    """160 đoạn hộp vô hình quanh bờ, tại cao độ 45 cm, như mock."""
+    """160 đoạn hộp vô hình quanh bờ, tại cao độ 45 cm, như mock. Chỗ có cầu tàu (lang_ben.json) thì vòng ra ôm mặt cầu."""
     n = 160; ps = []
     for k in range(n):
         a = 2*math.pi*k/n; r = 29800.0
         while r > 5000 and H(r*math.cos(a), r*math.sin(a)) < 45: r -= 50
         ps.append((r*math.cos(a), r*math.sin(a)))
+    ps = om_cau(ps); n = len(ps)
     for k in range(n):
         (x0, y0), (x1, y1) = ps[k], ps[(k+1) % n]; d = math.hypot(x1-x0, y1-y0)
         w = sinh(unreal.DVKInvisibleWall, ((x0+x1)/2, (y0+y1)/2, 400), rot(0, math.degrees(math.atan2(y1-y0, x1-x0))), 'Wall_%03d' % k, 'CoastWall'); w.get_editor_property('box').set_box_extent(V(d/2+60, 40, 700), True)
@@ -109,7 +128,7 @@ def anh_sang():
     c = sinh(unreal.CameraActor, (0, 0, 3000), ten='CamChup', tm='Test'); c.get_component_by_class(unreal.CameraComponent).set_mobility(mv)      # máy ảnh cho trong_game.py, không tự kích hoạt
 
 def chinh():
-    w = mo_map(); dia_hinh(); dat_vat(); tuong_bien(); anh_sang()
+    w = mo_map(); dia_hinh(); dat_vat(); L9.dat_fauna(sinh, luoi); tuong_bien(); anh_sang(); L10.dat_khong_khi(sinh, N, B)
     _, x, y, z = R[0]; sinh(unreal.PlayerStart, (x, y, max(z, H(x, y))+102), rot(0, math.degrees(math.atan2(R[1][2]-y, R[1][1]-x))), 'PlayerStart_P01', 'Gameplay')
     for n, x, y, z in R: sinh(unreal.TargetPoint, (x, y, z), ten=n, tm='Route')
     dat(w.get_world_settings(), default_game_mode=unreal.load_class(None, '/Script/DaoVongKiem.DVKGameMode'), kill_z=-3000.0)

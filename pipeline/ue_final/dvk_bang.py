@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Bảng dữ liệu dùng chung cho kiem_truoc.py (Python thường) và b*.py (trong UE). Không import unreal ở đây.
 Mọi danh sách tệp được quét từ models/ và anims/ mỗi lần gọi."""
-import os, re, json, glob, hashlib
+import os, re, sys, json, glob, hashlib
 
 THU_MUC = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/')
 GOC = os.path.dirname(os.path.dirname(THU_MUC)).replace('\\', '/')
@@ -74,6 +74,8 @@ MI = {
  'MI_Leaves':     ('M_Foliage', _bo('T_Leaves'), dict(D=5), {}),
  'MI_LeavesBG':   ('M_Foliage', _bo('T_LeavesBG'), dict(D=5), {}),
  'MI_Grass':      ('M_Foliage', _bo('T_Grass'), dict(D=8), {}),
+ # khối thô của làng (L02): màu phẳng, thay dần bằng vật liệu cháy ở L03
+ **{'MI_Tho_'+n: ('M_Surface', {}, dict(Tint=c, Metallic=0, Roughness=.9, XuyenSang=0), dict(khong_texture=True)) for n, c in dict(Da=(.21, .19, .16), Gach=(.17, .08, .055), Go=(.055, .035, .022), Vach=(.27, .23, .17), Mai=(.02, .017, .015), San=(.11, .075, .045)).items()},
  'MI_FieldWeapons': ('M_FieldWeapon', _bo('T_FieldWeapons'), {}, {}),
 }
 # slot trong FBX -> MI, theo nhóm (tên slot trùng nhau giữa các nhóm nhưng nghĩa khác)
@@ -81,11 +83,19 @@ SLOT = {
  'Castle': {'M_Masonry': 'MI_Masonry', 'M_CastleTrim': 'MI_CastleTrim', 'M_Rock': 'MI_CastleRock', 'M_Ivy': 'MI_Ivy'},
  'Island': {'M_Ground': 'MI_Ground', 'M_Stone': 'MI_Rock', 'M_Bark': 'MI_Bark', 'M_Leaf': 'MI_Leaves', 'M_LeafBG': 'MI_LeavesBG', 'M_Grass': 'MI_Grass'},
  'Weapons': {'FieldWeapons': 'MI_FieldWeapons'},
+ 'Village': {'M_Tho_'+n: 'MI_Tho_'+n for n in ('Da', 'Gach', 'Go', 'Vach', 'Mai', 'San')},
  'Sword': {'Sword': 'MI_Sword'},
  'Hair': {'M_Hair': 'MI_Hair'},
  'Character': {k: 'MI_'+k for k in ('ArmorUpper', 'ArmorLower', 'Cloth', 'PK', 'Head', 'Body', 'Eye')},
 }
-SLOT_RIENG = {('SM_Gate', 'M_Masonry'): 'MI_CastleGate_Masonry', ('SM_Gate', 'M_CastleTrim'): 'MI_CastleGate_Trim'}
+SLOT_RIENG = {('SM_Lang_QuanAn', 'M_LangVach'): 'MI_LangVach_QuanAn', ('SM_Lang_TiemDuoc', 'M_LangVach'): 'MI_LangVach_TiemDuoc', ('SM_Gate', 'M_Masonry'): 'MI_CastleGate_Masonry', ('SM_Gate', 'M_CastleTrim'): 'MI_CastleGate_Trim'}
+
+sys.path.append(MT+'/script')
+import l03_vat_lieu_ue as L3
+MI.update(L3.mi_lang()); SLOT['Village'].update(L3.SLOT_LANG)
+for _n, _m in (('QuanAn', (1.12, .95, .68)), ('TiemDuoc', (.80, .97, .95))): MI['MI_LangVach_'+_n] = (*MI['MI_LangVach'][:2], dict(MI['MI_LangVach'][2], Tint=_m), {})      # vữa vàng đất, xanh xám
+MI['MI_LangDo'] = ('M_Lang', dict(MI['MI_LangSat'][1], **_bo('T_LangDo')), dict(ThanHinh=0, SootAmount=.8, VarAmount=.12), {}); SLOT['Village']['M_LangDo'] = 'MI_LangDo'
+MI['MI_Fauna'] = ('M_Fauna', _bo('T_Fauna'), {}, {}); SLOT['Fauna'] = {'M_Fauna': 'MI_Fauna'}
 
 def srgb(h): return tuple(((c/12.92) if c <= .04045 else ((c+.055)/1.055)**2.4) for c in (int(h[i:i+2], 16)/255 for i in (1, 3, 5)))
 def phu_kien():
@@ -112,8 +122,10 @@ def mi_cho_slot(nhom, mesh, slot):
 def ds_luoi():
     """[{ten, nhom, lod: [tệp LOD0, LOD1, ...], dich, nanite, dia_hinh, lod_m}]"""
     ra = []
-    for g, dich in (('Castle', 'Environment/Castle'), ('Island', 'Environment/Island'), ('Weapons', 'Environment/Weapons'), ('Sword', 'Character'), ('Hair', 'Character')):
+    for g, dich in (('Castle', 'Environment/Castle'), ('Island', 'Environment/Island'), ('Weapons', 'Environment/Weapons'), ('Village', 'Environment/Village'), ('Fauna', 'Environment/Fauna'), ('Sword', 'Character'), ('Hair', 'Character')):
         tep = {os.path.splitext(os.path.basename(f))[0]: f.replace('\\', '/') for f in glob.glob(thu_fbx(g)+'/SM_*.fbx')}
+        if g == 'Village':      # bản chi tiết trùng tên thay khối thô
+            for h in ('VillageProps', 'VillageHouse'): tep.update({os.path.splitext(os.path.basename(f))[0]: f.replace('\\', '/') for f in glob.glob(MT+'/fbx/'+h+'/SM_*.fbx')})
         for n in sorted(tep):
             if re.search(r'_LOD\d+$', n): continue
             l = [tep[n]]
@@ -147,7 +159,8 @@ def blend(ten):
 # ------------------------------------------------------------------ cảnh
 def ds_dat():
     """{track: [vật]} từ models/moi-truong/bo-tri/placements_*.json"""
-    return {os.path.basename(f)[11:-5]: doc_json(f) for f in sorted(glob.glob(BO_TRI+'/placements_*.json'))}
+    d = {os.path.basename(f)[11:-5]: f for t in ('', '/de-xuat') for f in sorted(glob.glob(BO_TRI+t+'/placements_*.json'))}      # de-xuat: bản của làng, đè lên tệp gốc trùng tên
+    return {k: doc_json(f) for k, f in d.items()}
 def tuyen():
     import csv
     with open(GOC+'/kit/reference/route.csv', encoding='utf-8-sig') as f: return [(r['id'], float(r['ue_x_cm']), float(r['ue_y_cm']), float(r['ground_z_cm'])) for r in csv.DictReader(f)]
