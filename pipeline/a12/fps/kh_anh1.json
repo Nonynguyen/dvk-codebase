@@ -1,0 +1,141 @@
+{
+ "ten": "anh1",
+ "ra": "kit/reports/U1/01/so_do",
+ "bien": [
+  "r.Shadow.Virtual.ResolutionLodBiasDirectional",
+  "r.Shadow.RadiusThreshold",
+  "r.Shadow.Virtual.NonNanite.IncludeInCoarsePages",
+  "r.Shadow.Virtual.SMRT.RayCountDirectional",
+  "r.Shadow.Virtual.MaxPhysicalPages",
+  "r.Shadow.Virtual.Clipmap.WPODisableDistance.LodBias",
+  "r.VolumetricFog.GridPixelSize",
+  "r.Lumen.ScreenProbeGather.DownsampleFactor",
+  "r.Lumen.TraceMeshSDFs.Allow",
+  "r.TSR.History.ScreenPercentage",
+  "r.ScreenPercentage",
+  "r.ForceLODShadow",
+  "foliage.LODDistanceScale",
+  "r.Lumen.Reflections.DownsampleFactor",
+  "r.VolumetricCloud",
+  "r.Lumen.HardwareRayTracing",
+  "r.RayTracing",
+  "r.ShadowQuality"
+ ],
+ "tu": [
+  "P03",
+  0
+ ],
+ "toi_da_s": 185,
+ "buoc": [
+  {
+   "ten": "goc",
+   "on": 3,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/goc_P03.png",
+    "P06": "kit/reports/U1/01/anh/goc_P06.png",
+    "P10": "kit/reports/U1/01/anh/goc_P10.png"
+   }
+  },
+  {
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "wpo": 4000
+     }
+    ]
+   ],
+   "lenh": [
+    "r.Shadow.Virtual.ResolutionLodBiasDirectional -0.5"
+   ],
+   "ten": "gio40_bias05",
+   "on": 3,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/gio40_bias05_P03.png",
+    "P06": "kit/reports/U1/01/anh/gio40_bias05_P06.png",
+    "P10": "kit/reports/U1/01/anh/gio40_bias05_P10.png"
+   }
+  },
+  {
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "wpo": 4000
+     }
+    ]
+   ],
+   "lenh": [
+    "r.Shadow.Virtual.ResolutionLodBiasDirectional 0"
+   ],
+   "ten": "gio40_bias0",
+   "on": 3,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/gio40_bias0_P03.png",
+    "P06": "kit/reports/U1/01/anh/gio40_bias0_P06.png",
+    "P10": "kit/reports/U1/01/anh/gio40_bias0_P10.png"
+   }
+  },
+  {
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "bong": "RIGID"
+     }
+    ]
+   ],
+   "lenh": [
+    "r.Shadow.Virtual.ResolutionLodBiasDirectional -0.5"
+   ],
+   "ten": "cung_bias05",
+   "on": 3,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/cung_bias05_P03.png",
+    "P06": "kit/reports/U1/01/anh/cung_bias05_P06.png",
+    "P10": "kit/reports/U1/01/anh/cung_bias05_P10.png"
+   }
+  },
+  {
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "wpo": 2500
+     }
+    ]
+   ],
+   "lenh": [
+    "r.Shadow.Virtual.ResolutionLodBiasDirectional -0.5"
+   ],
+   "ten": "gio25_bias05",
+   "on": 3,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/gio25_bias05_P03.png",
+    "P06": "kit/reports/U1/01/anh/gio25_bias05_P06.png",
+    "P10": "kit/reports/U1/01/anh/gio25_bias05_P10.png"
+   }
+  },
+  {
+   "ten": "goc_lai",
+   "on": 3,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/goc_lai_P03.png",
+    "P06": "kit/reports/U1/01/anh/goc_lai_P06.png",
+    "P10": "kit/reports/U1/01/anh/goc_lai_P10.png"
+   }
+  }
+ ]
+}

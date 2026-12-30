@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đảo Vọng Kiếm, tiến trình</title>
+<style>
+:root{--bg:#17191d;--panel:#1f2227;--line:#32363d;--tx:#e6e4df;--mut:#9a9ea6;--gold:#c7af81;--blue:#7fa3cf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI",sans-serif}
+header{padding:20px 24px 16px;border-bottom:1px solid var(--line)}h1{font:600 24px/1.2 Cambria,"Segoe UI",serif;margin:0 0 4px}
+#note{color:var(--mut);max-width:75ch;margin:0}#live{color:var(--mut);font-size:13px;margin-top:6px}
+#tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.t{background:var(--panel);border:0;color:inherit;font:inherit;text-align:left;padding:12px 16px;cursor:pointer}
+.t:hover{background:#272b31}.t[aria-pressed=true]{background:#2c3038;box-shadow:inset 0 -3px var(--gold)}
+.t b{display:block;font-weight:600}.t span{color:var(--mut);font-size:13px;display:block}.t i{font-style:normal;font-size:13px}
+.done{color:var(--gold)}.run{color:var(--blue)}.wait{color:var(--mut)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+main{padding:20px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.c{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:zoom-in;min-width:0}
+.c img{width:100%;height:210px;object-fit:cover;object-position:top;display:block;background:#0f1114;border-radius:4px}
+.c.big{grid-column:span 2}.c.big img{height:440px}
+.c div{display:flex;justify-content:space-between;gap:10px;padding-top:6px;font-size:13px}.c div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c div span:last-child{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}.new img{box-shadow:0 0 0 3px var(--gold)}
+dialog{border:0;padding:0;background:#0c0d10;color:var(--tx);width:100vw;height:100vh;max-width:none;max-height:none}
+[hidden]{display:none!important}dialog img,dialog video{width:100%;height:calc(100vh - 48px);object-fit:contain;display:block}
+#bar{height:48px;display:flex;align-items:center;gap:12px;padding:0 16px}#bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar button{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:4px;font:inherit;padding:5px 12px;cursor:pointer}
+@media(max-width:700px){.c.big{grid-column:auto}.c.big img{height:240px}}
+</style>
+<header><h1>Đảo Vọng Kiếm</h1><p id="note"></p><div id="live" role="status"></div></header>
+<nav id="tracks"></nav><main id="g"></main>
+<dialog id="d"><div id="bar"><span id="cap"></span><button id="pv">Trước</button><button id="nx">Sau</button><button id="x">Đóng</button></div><img id="im" alt=""><video id="vd" controls loop autoplay muted hidden></video></dialog>
+<script>
+const $=i=>document.getElementById(i),S={done:'Xong',run:'Đang làm',wait:'Đang chờ'};let D,F='',L=[],cur=0,sig='',first=null;const seen=new Map();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const src=(k,i)=>`/${k}?p=${encodeURIComponent(i.p)}&t=${i.t}`,tm=t=>new Date(t*1000).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+const mv=i=>i.p.toLowerCase().endsWith('.mp4');const nm=k=>(D.tracks.find(t=>t.id==k)||{name:k}).name;
+function draw(){
+ $('note').textContent=D.note;const n=$('tracks');n.replaceChildren();
+ const add=(id,name,st,tx)=>{const b=el('button','t');b.setAttribute('aria-pressed',F==id);b.append(el('b','',name));if(st)b.append(el('i',st,S[st]));b.append(el('span','',tx));const z=D.images.find(i=>!id||i.k==id);if(z)b.append(el('span','','Ảnh mới nhất '+tm(z.t)));b.onclick=()=>{F=id;draw()};n.append(b)};
+ add('','Tất cả','',D.images.length+' ảnh và video, mới nhất trước');D.tracks.forEach(t=>add(t.id,t.name,t.state,t.text));
+ L=D.images.filter(i=>!F||i.k==F);const g=$('g');g.replaceChildren();
+ if(!L.length)g.append(el('p','','Track này chưa có ảnh.'));
+ L.forEach((i,x)=>{const b=el('button','c'+(x<2?' big':'')+(seen.get(i.p)>Date.now()-6e5?' new':''));const m=el('img');m.loading='lazy';m.alt=i.n;m.src=src(x<2&&!mv(i)?'img':'thumb',i);const r=el('div');r.append(el('span','',(mv(i)?'▶ Video, ':'')+nm(i.k)+': '+i.n),el('span','',tm(i.t)));b.append(m,r);b.onclick=()=>show(x);g.append(b)})}
+function show(x){cur=(x+L.length)%L.length;const i=L[cur];const v=mv(i);$('im').hidden=v;$('vd').hidden=!v;if(v){$('vd').src=src('img',i);$('vd').play().catch(()=>{})}else{$('vd').pause();$('vd').removeAttribute('src');$('im').src=src('img',i)}$('im').alt=i.n;$('cap').textContent=`${nm(i.k)}: ${i.n}, ${tm(i.t)}`;if(!$('d').open)$('d').showModal()}
+$('pv').onclick=()=>show(cur-1);$('nx').onclick=()=>show(cur+1);$('x').onclick=()=>$('d').close();$('d').addEventListener('close',()=>$('vd').pause());
+addEventListener('keydown',e=>{if($('d').open){if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)}});
+async function tick(){try{const r=await fetch('/data');if(!r.ok)throw 0;D=await r.json();const s=JSON.stringify(D);
+ if(!first)first=new Map(D.images.map(i=>[i.p,i.t]));else D.images.forEach(i=>{if(first.get(i.p)!=i.t){first.set(i.p,i.t);seen.set(i.p,Date.now())}});
+ if(s!=sig&&!$('d').open){sig=s;draw()}
+ $('live').textContent='Tự cập nhật mỗi 5 giây. Lần cuối '+new Date().toLocaleTimeString('vi-VN')}catch(e){$('live').textContent='Mất kết nối. Mở lại Xem_Tien_Trinh.bat để xem tiếp.'}}
+tick();setInterval(tick,5000);
+</script></html>

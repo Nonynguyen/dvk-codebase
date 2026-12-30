@@ -1,0 +1,170 @@
+{
+ "ten": "anh2",
+ "ra": "kit/reports/U1/01/so_do",
+ "bien": [
+  "r.Shadow.Virtual.ResolutionLodBiasDirectional",
+  "r.Shadow.RadiusThreshold",
+  "r.Shadow.Virtual.NonNanite.IncludeInCoarsePages",
+  "r.Shadow.Virtual.SMRT.RayCountDirectional",
+  "r.Shadow.Virtual.MaxPhysicalPages",
+  "r.Shadow.Virtual.Clipmap.WPODisableDistance.LodBias",
+  "r.VolumetricFog.GridPixelSize",
+  "r.Lumen.ScreenProbeGather.DownsampleFactor",
+  "r.Lumen.TraceMeshSDFs.Allow",
+  "r.TSR.History.ScreenPercentage",
+  "r.ScreenPercentage",
+  "r.ForceLODShadow",
+  "foliage.LODDistanceScale",
+  "r.Lumen.Reflections.DownsampleFactor",
+  "r.VolumetricCloud",
+  "r.Lumen.HardwareRayTracing",
+  "r.RayTracing",
+  "r.ShadowQuality"
+ ],
+ "tu": [
+  "P03",
+  0
+ ],
+ "toi_da_s": 185,
+ "buoc": [
+  {
+   "ten": "a2_goc",
+   "on": 4,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/a2_goc_P03.png",
+    "P03#1": "kit/reports/U1/01/anh/chuoi/a2_goc_P03_1.png",
+    "P03#2": "kit/reports/U1/01/anh/chuoi/a2_goc_P03_2.png",
+    "P03#3": "kit/reports/U1/01/anh/chuoi/a2_goc_P03_3.png",
+    "P03#4": "kit/reports/U1/01/anh/chuoi/a2_goc_P03_4.png",
+    "P06": "kit/reports/U1/01/anh/a2_goc_P06.png",
+    "P06#1": "kit/reports/U1/01/anh/chuoi/a2_goc_P06_1.png",
+    "P06#2": "kit/reports/U1/01/anh/chuoi/a2_goc_P06_2.png",
+    "P06#3": "kit/reports/U1/01/anh/chuoi/a2_goc_P06_3.png",
+    "P06#4": "kit/reports/U1/01/anh/chuoi/a2_goc_P06_4.png"
+   }
+  },
+  {
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "bong": "RIGID"
+     }
+    ]
+   ],
+   "lenh": [],
+   "ten": "a2_cung",
+   "on": 4,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/a2_cung_P03.png",
+    "P03#1": "kit/reports/U1/01/anh/chuoi/a2_cung_P03_1.png",
+    "P03#2": "kit/reports/U1/01/anh/chuoi/a2_cung_P03_2.png",
+    "P03#3": "kit/reports/U1/01/anh/chuoi/a2_cung_P03_3.png",
+    "P03#4": "kit/reports/U1/01/anh/chuoi/a2_cung_P03_4.png",
+    "P06": "kit/reports/U1/01/anh/a2_cung_P06.png",
+    "P06#1": "kit/reports/U1/01/anh/chuoi/a2_cung_P06_1.png",
+    "P06#2": "kit/reports/U1/01/anh/chuoi/a2_cung_P06_2.png",
+    "P06#3": "kit/reports/U1/01/anh/chuoi/a2_cung_P06_3.png",
+    "P06#4": "kit/reports/U1/01/anh/chuoi/a2_cung_P06_4.png"
+   }
+  },
+  {
+   "lenh": [
+    "r.Shadow.Virtual.ResolutionLodBiasDirectional -0.5"
+   ],
+   "ten": "a2_bias05",
+   "on": 4,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/a2_bias05_P03.png",
+    "P03#1": "kit/reports/U1/01/anh/chuoi/a2_bias05_P03_1.png",
+    "P03#2": "kit/reports/U1/01/anh/chuoi/a2_bias05_P03_2.png",
+    "P03#3": "kit/reports/U1/01/anh/chuoi/a2_bias05_P03_3.png",
+    "P03#4": "kit/reports/U1/01/anh/chuoi/a2_bias05_P03_4.png",
+    "P06": "kit/reports/U1/01/anh/a2_bias05_P06.png",
+    "P06#1": "kit/reports/U1/01/anh/chuoi/a2_bias05_P06_1.png",
+    "P06#2": "kit/reports/U1/01/anh/chuoi/a2_bias05_P06_2.png",
+    "P06#3": "kit/reports/U1/01/anh/chuoi/a2_bias05_P06_3.png",
+    "P06#4": "kit/reports/U1/01/anh/chuoi/a2_bias05_P06_4.png"
+   }
+  },
+  {
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "bong": "RIGID"
+     }
+    ]
+   ],
+   "lenh": [
+    "r.Shadow.Virtual.ResolutionLodBiasDirectional -1"
+   ],
+   "ten": "a2_cung_bias1",
+   "on": 4,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/a2_cung_bias1_P03.png",
+    "P03#1": "kit/reports/U1/01/anh/chuoi/a2_cung_bias1_P03_1.png",
+    "P03#2": "kit/reports/U1/01/anh/chuoi/a2_cung_bias1_P03_2.png",
+    "P03#3": "kit/reports/U1/01/anh/chuoi/a2_cung_bias1_P03_3.png",
+    "P03#4": "kit/reports/U1/01/anh/chuoi/a2_cung_bias1_P03_4.png",
+    "P06": "kit/reports/U1/01/anh/a2_cung_bias1_P06.png",
+    "P06#1": "kit/reports/U1/01/anh/chuoi/a2_cung_bias1_P06_1.png",
+    "P06#2": "kit/reports/U1/01/anh/chuoi/a2_cung_bias1_P06_2.png",
+    "P06#3": "kit/reports/U1/01/anh/chuoi/a2_cung_bias1_P06_3.png",
+    "P06#4": "kit/reports/U1/01/anh/chuoi/a2_cung_bias1_P06_4.png"
+   }
+  },
+  {
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "bong": "RIGID"
+     }
+    ]
+   ],
+   "lenh": [
+    "r.Shadow.Virtual.ResolutionLodBiasDirectional -0.5"
+   ],
+   "ten": "a2_cung_bias05",
+   "on": 4,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/a2_cung_bias05_P03.png",
+    "P03#1": "kit/reports/U1/01/anh/chuoi/a2_cung_bias05_P03_1.png",
+    "P03#2": "kit/reports/U1/01/anh/chuoi/a2_cung_bias05_P03_2.png",
+    "P03#3": "kit/reports/U1/01/anh/chuoi/a2_cung_bias05_P03_3.png",
+    "P03#4": "kit/reports/U1/01/anh/chuoi/a2_cung_bias05_P03_4.png",
+    "P06": "kit/reports/U1/01/anh/a2_cung_bias05_P06.png",
+    "P06#1": "kit/reports/U1/01/anh/chuoi/a2_cung_bias05_P06_1.png",
+    "P06#2": "kit/reports/U1/01/anh/chuoi/a2_cung_bias05_P06_2.png",
+    "P06#3": "kit/reports/U1/01/anh/chuoi/a2_cung_bias05_P06_3.png",
+    "P06#4": "kit/reports/U1/01/anh/chuoi/a2_cung_bias05_P06_4.png"
+   }
+  },
+  {
+   "ten": "a2_goc_lai",
+   "on": 4,
+   "anh": {
+    "P03": "kit/reports/U1/01/anh/a2_goc_lai_P03.png",
+    "P03#1": "kit/reports/U1/01/anh/chuoi/a2_goc_lai_P03_1.png",
+    "P03#2": "kit/reports/U1/01/anh/chuoi/a2_goc_lai_P03_2.png",
+    "P03#3": "kit/reports/U1/01/anh/chuoi/a2_goc_lai_P03_3.png",
+    "P03#4": "kit/reports/U1/01/anh/chuoi/a2_goc_lai_P03_4.png",
+    "P06": "kit/reports/U1/01/anh/a2_goc_lai_P06.png",
+    "P06#1": "kit/reports/U1/01/anh/chuoi/a2_goc_lai_P06_1.png",
+    "P06#2": "kit/reports/U1/01/anh/chuoi/a2_goc_lai_P06_2.png",
+    "P06#3": "kit/reports/U1/01/anh/chuoi/a2_goc_lai_P06_3.png",
+    "P06#4": "kit/reports/U1/01/anh/chuoi/a2_goc_lai_P06_4.png"
+   }
+  }
+ ]
+}

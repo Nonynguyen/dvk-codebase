@@ -1,0 +1,42 @@
+{
+ "_doc": "Chỉ chứa lựa chọn. Số liệu của clip, mesh, texture, vị trí đều đọc từ models/ và anims/ lúc chạy.",
+ "goc_ue": "/Game/DVK/V2",
+ "goc_mock": "/Game/DVK",
+ "ten_map": "LV_DaoVongKiem_V2",
+ "nhan_vat": {
+  "_doc": "thu_muc: nơi có SK_NuHiepSi.fbx và Anim/. Bản đã giao là models/nhan-vat/fbx; bản thử là models/nhan-vat/fbx/Hair_xuong. Ghi đè tạm bằng biến môi trường DVK_NHAN_VAT.",
+  "thu_muc": "models/nhan-vat/fbx/V3",
+  "clip": "anims/kiem/fbx/V3",
+  "anim_info": "anims/kiem/fbx/V3/anim_info.json",
+  "xuong_retarget_animation": ["root", "pelvis", "Sword_R", "chain_back_l_01", "chain_back_r_01"],
+  "phu_kien": "models/nhan-vat/fbx/PhuKien/attach.json",
+  "cao_cm": [194, 200],
+  "lech_giay_clip": 0.02
+ },
+ "toc_do_cm_s": {"_doc": "Quyết định của chủ dự án 23-12-2026 (PHASE2_ENV_CONTRACT.md)", "di": 180, "chay": 320},
+ "anim": {"di": "AS_Walk", "chay": "AS_Run", "dung": "AS_Idle", "chem": "AS_Slash", "chem_khi_di": "AS_SlashMove", "chem_manh": "AS_SlashHeavy", "luc": {"AS_Combo2": 1.0}, "blend_noi": {"AS_Combo1": 0.067, "AS_Combo2": 0.067, "AS_Combo3": 0.05, "AS_Combo4": 0.033, "AS_Light1": 0.05, "AS_Light2": 0.05, "AS_Light3": 0.05, "AS_Light4": 0.15}, "nhay": "AS_Jump", "chuoi": ["AS_Light1", "AS_Light2", "AS_Light3", "AS_Light4"], "dung_buoc": "AS_WalkToIdle"},
+ "texture": {
+  "nhom": ["Castle", "Island", "Knight", "Skin", "Hair", "Sword", "Weapons"],
+  "co_mac_dinh": 2048,
+  "co_rieng": {"T_Head": 4096, "T_Body": 4096, "T_Eye": 1024, "T_Skin": 2048, "T_Ivy": 1024, "T_LeavesBG": 1024},
+  "_co_rieng_doc": "T_Head, T_Body, T_Eye, T_Skin: Skin/READY.txt. T_Ivy, T_LeavesBG: READY không ghi cỡ, lấy theo tệp ngày 23-12-2026.",
+  "giu_do_phu_alpha": {"T_Leaves": 0.33, "T_LeavesBG": 0.33, "T_Grass": 0.33, "T_Ivy": 0.4, "T_Hair": 0.33},
+  "bc7": ["T_Head", "T_Body", "T_Hair"],
+  "gioi_han_px": {}
+ },
+ "lod_m": {
+  "_doc": "Khoảng cách bắt đầu LOD1, LOD2 (m) ở FOV 75, 16:9, scale 1. Cây, rễ, cỏ: Island/READY.txt mục 7. TreeBG: a16_check.py (110 m). Vũ khí, kiếm, tóc: chưa có số trong READY, đang đặt tạm.",
+  "SM_TreeBG_": [110], "SM_Tree_": [28, 70], "SM_Root_": [28, 70],
+  "SM_Grass_": [18, 45], "SM_Fern_": [18, 45], "SM_Bush_": [18, 45],
+  "SM_Field": [15, 40], "SM_KiemVong": [8, 20], "SM_Hair": [6, 14]
+ },
+ "nanite": {"_doc": "Theo READY: bật cho đá, tường, địa hình; tắt cho cây, cỏ, dây leo, vũ khí", "bat_nhom": {"Castle": true, "Island": true, "Weapons": false, "Character": false}, "tat_ten": ["SM_Ivy", "SM_Tree", "SM_Grass", "SM_Fern", "SM_Bush", "SM_Root"]},
+ "canh": {
+  "cull_cm": {"_doc": "bắt đầu mờ, mất hẳn. READY Island: cỏ, bụi, dương xỉ 90-110 m", "SM_Grass_": [9000, 11000], "SM_Fern_": [9000, 11000], "SM_Bush_": [9000, 11000]},
+  "khong_do_bong": ["SM_Grass_", "SM_Fern_", "SM_Bush_"],
+  "wpo_tat_xa_cm": {"SM_Grass_": 5000, "SM_Fern_": 5000, "SM_Bush_": 5000, "SM_Tree": 12000, "SM_Field": 6000},
+  "bong_cung": ["SM_Tree"],
+  "actor_rieng": ["castle"],
+  "nguong_ho_dat_cm": 25
+ }
+}

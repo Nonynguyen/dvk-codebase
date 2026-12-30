@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "Dao Vong Kiem demo",
+	"Modules": [
+		{ "Name": "DVKFXCore", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
+		{ "Name": "DVKFire", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
+		{ "Name": "DaoVongKiem", "Type": "Runtime", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "Fab", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "AIAssistant", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "AllToolsets", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "RemoteControl", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "IKRig", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "ProceduralMeshComponent", "Enabled": true }
+	]
+}

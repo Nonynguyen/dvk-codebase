@@ -1,0 +1,156 @@
+{
+ "ten": "thu1",
+ "ra": "kit/reports/U1/01/so_do",
+ "bien": [
+  "r.Shadow.Virtual.ResolutionLodBiasDirectional",
+  "r.Shadow.RadiusThreshold",
+  "r.Shadow.Virtual.NonNanite.IncludeInCoarsePages",
+  "r.Shadow.Virtual.SMRT.RayCountDirectional",
+  "r.Shadow.Virtual.MaxPhysicalPages",
+  "r.Shadow.Virtual.Clipmap.WPODisableDistance.LodBias",
+  "r.VolumetricFog.GridPixelSize",
+  "r.Lumen.ScreenProbeGather.DownsampleFactor",
+  "r.Lumen.TraceMeshSDFs.Allow",
+  "r.TSR.History.ScreenPercentage",
+  "r.ScreenPercentage",
+  "r.ForceLODShadow",
+  "foliage.LODDistanceScale",
+  "r.Lumen.Reflections.DownsampleFactor",
+  "r.VolumetricCloud",
+  "r.Lumen.HardwareRayTracing",
+  "r.RayTracing",
+  "r.ShadowQuality"
+ ],
+ "tu": [
+  "P07",
+  1000
+ ],
+ "toi_da_s": 180,
+ "buoc": [
+  {
+   "ten": "p06",
+   "tu": [
+    "P06",
+    0
+   ],
+   "dung": 3,
+   "profile": true
+  },
+  {
+   "ten": "goc_1",
+   "dung": 2.5,
+   "di": 7,
+   "profile": true
+  },
+  {
+   "ten": "cay_bong_cung",
+   "dung": 2.5,
+   "di": 7,
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "bong": "RIGID"
+     }
+    ]
+   ]
+  },
+  {
+   "ten": "cay_gio_40m",
+   "dung": 2.5,
+   "di": 7,
+   "nhom": [
+    [
+     [
+      "SM_Tree_",
+      "SM_TreeBG"
+     ],
+     {
+      "wpo": 4000
+     }
+    ]
+   ]
+  },
+  {
+   "ten": "co_gio_25m",
+   "dung": 2.5,
+   "di": 7,
+   "nhom": [
+    [
+     [
+      "SM_Grass",
+      "SM_Fern",
+      "SM_Bush"
+     ],
+     {
+      "wpo": 2500
+     }
+    ]
+   ]
+  },
+  {
+   "ten": "goc_2",
+   "dung": 2.5,
+   "di": 7
+  },
+  {
+   "ten": "co_ve_70m",
+   "dung": 2.5,
+   "di": 7,
+   "nhom": [
+    [
+     [
+      "SM_Grass",
+      "SM_Fern",
+      "SM_Bush"
+     ],
+     {
+      "cull": [
+       5500,
+       7000
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "ten": "cay_xa_khong_bong",
+   "dung": 2.5,
+   "di": 7,
+   "nhom": [
+    [
+     [
+      "SM_TreeBG"
+     ],
+     {
+      "do_bong": false
+     }
+    ]
+   ]
+  },
+  {
+   "ten": "bong_bias_0",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.Shadow.Virtual.ResolutionLodBiasDirectional 0"
+   ]
+  },
+  {
+   "ten": "bong_nho_004",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.Shadow.RadiusThreshold 0.04"
+   ]
+  },
+  {
+   "ten": "goc_3",
+   "dung": 2.5,
+   "di": 7
+  }
+ ]
+}

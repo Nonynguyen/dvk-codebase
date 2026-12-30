@@ -1,0 +1,11 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nghe thử tiếng kiếm lửa</title>
+<style>body{margin:0;background:#17110f;color:#f3e9e4;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:1400px;margin:auto;padding:28px 24px}h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:26px 0 10px}p{margin:0;color:#c9b8b0}.h{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}label{display:block;background:#241a17;border:2px solid #3b2b26;border-radius:6px;overflow:hidden;cursor:pointer}label:has(input:checked){border-color:#ff5a2a}video{width:100%;display:block}label div{padding:10px 14px}b{display:block}#o{margin-top:26px;font-size:18px;color:#f3e9e4}button{margin-top:8px;font:inherit;font-weight:600;padding:10px 20px;border:0;border-radius:6px;background:#ff5a2a;color:#240c04;cursor:pointer}</style>
+<main><h1>Nghe thử tiếng kiếm lửa</h1><p>Bấm phát từng ô, chọn ô bạn thích rồi chép dòng chữ ở cuối gửi lại. Đã bỏ tiếng keng ở đầu. Tôi sẽ đưa A vào game trước. Nên đeo tai nghe. Tiếng chém đã chốt kiểu A.</p>
+<h2>Bật kiếm lửa, kiểu dark fantasy</h2><div class="h" id="phep"></div><p id="o"></p><button id="c">Chép lựa chọn</button></main>
+<script>
+const T={phep:[['A','Kiếm phép bén lửa','Dập trầm mềm, lửa củi rực, nốt trầm rung trong lửa, vang đá'],['B','Nghi lễ','Hợp xướng trầm mờ phía sau lửa, vang rất dài'],['C','Hung bạo','Cú dập nặng, củi cháy dữ, vang ngắn hơn']]};
+for(const h in T)for(const[k,t,m]of T[h])document.getElementById(h).insertAdjacentHTML('beforeend',`<label><video src="${h}_${k}.mp4?v=4" poster="bat.jpg" controls preload="auto"></video><div><b><input type="radio" name="${h}" value="${k}" ${k=='A'?'checked':''}> ${k}. ${t}</b><p>${m}</p></div></label>`);
+const o=document.getElementById('o'),v=n=>document.querySelector(`[name=${n}]:checked`).value,s=()=>o.textContent=`Tiếng bật dark fantasy: ${v('phep')}`;s();onchange=s;
+document.addEventListener('play',e=>document.querySelectorAll('video').forEach(x=>x!=e.target&&x.pause()),true);
+document.getElementById('c').onclick=async e=>{try{await navigator.clipboard.writeText(o.textContent);e.target.textContent='Đã chép'}catch{getSelection().selectAllChildren(o)}};
+</script></html>

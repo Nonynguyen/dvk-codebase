@@ -1,0 +1,88 @@
+# Knowledge-base: làm game 3D bằng agent, từ concept tới bản đóng gói
+
+Chưng cất từ dự án "Đảo Vọng Kiếm" và hai dự án vũ khí đi kèm, rìu và giáo (UE 5.9, Blender 5.2, Substance Painter 9.1.1; tháng 12-2026). Viết cho **agent ở phiên khác hoặc dự án khác**, chưa biết gì về dự án này.
+
+- **Bắt đầu một dự án hoặc một mảng việc:** đọc [HARNESS.md](HARNESS.md), rồi tệp của mảng đó.
+- **Làm tiếp dự án kiếm:** đọc `../docs/README.md` trước. Rìu: `docs/riu/README.md`. Giáo: `docs/giao/README.md`.
+
+Mỗi tệp có cùng khung: tóm tắt, quy trình, mã dùng lại, **đã thử và bỏ**, bẫy, cổng kiểm bằng số, điều chưa giải quyết, nguồn.
+
+## Chọn tệp theo việc
+
+| Đang cần | Đọc |
+|---|---|
+| Chia việc cho nhiều agent, khóa tài nguyên, dừng cho sạch | [dieu-phoi-nhieu-agent.md](dieu-phoi-nhieu-agent.md) |
+| Quyết đã đạt hay chưa; nghi ngờ một con số | [kiem-chung-va-bang-chung.md](kiem-chung-va-bang-chung.md) |
+| Giảm lưới, UV, bake normal và AO | [luoi-uv-bake.md](luoi-uv-bake.md) |
+| Điều khiển Substance Painter bằng script | [son-mau-painter-tu-dong.md](son-mau-painter-tu-dong.md) |
+| Sơn màu theo concept: giáp, vải, da, mắt | [mau-va-vat-lieu-nhan-vat.md](mau-va-vat-lieu-nhan-vat.md) |
+| Dựng xương, trọng số, xuất FBX | [rig-va-trong-so.md](rig-va-trong-so.md) |
+| Ghép clip, chuỗi đòn, lướt né, duỗi tay, chống trượt chân, váy | [ghep-animation.md](ghep-animation.md) |
+| Chỉ có video mẫu: đọc xương, dựng đòn, vũ khí hai tay; combo nhiều đòn từ clip nhiều góc máy (phần 2) | [anim-tu-video-mau.md](anim-tu-video-mau.md) |
+| Váy, khăn bay theo đòn, bớt ăn vào tay chân | [vai-mo-phong-tren-xuong.md](vai-mo-phong-tren-xuong.md) |
+| Đưa thêm một bộ vũ khí vào game đã có | [ue-gameplay-cpp.md](ue-gameplay-cpp.md), [ue-nhap-va-dung-map.md](ue-nhap-va-dung-map.md), mục có chữ "giáo" |
+| Hiệu ứng chém, lửa, kiếm nung, mockup cho người dùng chọn | Thư mục riêng: [vfx/README](../vfx/README.md) |
+| Tóc hair card, bím tết | [toc-hair-card.md](toc-hair-card.md) |
+| Vũ khí, phụ kiện từ ảnh concept | [dao-cu-tu-concept.md](dao-cu-tu-concept.md) |
+| Đảo, rừng, phế thành, rải vật | [moi-truong-theo-script.md](moi-truong-theo-script.md) |
+| Nhập tài nguyên và dựng map UE bằng Python | [ue-nhap-va-dung-map.md](ue-nhap-va-dung-map.md) |
+| Nhân vật, camera, tay cầm bằng C++ | [ue-gameplay-cpp.md](ue-gameplay-cpp.md) |
+| Ánh sáng, FPS, hình mờ, tự chỉnh theo máy | [ue-anh-sang-va-hieu-nang.md](ue-anh-sang-va-hieu-nang.md) |
+| Đóng gói, gửi máy khác | [ue-dong-goi.md](ue-dong-goi.md) |
+| Âm thanh tự tổng hợp | [am-thanh-tong-hop.md](am-thanh-tong-hop.md) |
+
+## Tra theo dấu hiệu
+
+| Thấy | Khả năng cao là | Tệp |
+|---|---|---|
+| Vũ khí lăn ngược giữa nhát chém | Nội suy quaternion giữa khóa thưa | anim-tu-video-mau |
+| Tay giật dù đường đi mượt | Khuỷu chọn từng khung, chiều nắm đổi giữa đòn | anim-tu-video-mau |
+| Dáng chân bành, hông thấp hơn gối | Chỉnh tay cộng dồn; so lại với clip, ẩn váy | anim-tu-video-mau |
+| Người cứng dù tay chân đúng | Vai, đầu đứng im; các đốt lưng quay cùng lúc | anim-tu-video-mau |
+| Tay sai mãi không sửa được | Ngực đang xoay ngược | anim-tu-video-mau |
+| Bàn chân vặn so với gối | Hướng bàn chân lấy thẳng từ video | anim-tu-video-mau |
+| Vải nhăn cụm, giật, không bay | Mỗi dải một kiểu; thiếu độ trễ từ gốc ra ngọn | vai-mo-phong-tren-xuong |
+| Hai Painter tranh nhau cổng | Cờ remote luôn mở 60041 | son-mau-painter-tu-dong |
+| Sửa script mà lần chạy sau mất | Đang sửa tệp sinh ra; sửa tệp sinh ra nó | anim-tu-video-mau |
+| UV hết khớp bake sau khi sửa lưới | Đóng gói lại UV; phải khóa bố cục | dao-cu-tu-concept |
+| Chân trượt khi đi, chạy | Khai sai tốc độ clip; đo lại từ chân trụ | ghep-animation |
+| Số đo clip sai hết ngay từ khung 0 | FBX chỉ có clip không mang tư thế nghỉ | rig-va-trong-so |
+| Vai, khuỷu xoắn hoặc xẹp | Thiếu xương xoắn, xương nửa góc | rig-va-trong-so |
+| AO đen cả mesh, normal vẫn đẹp | Lưới high quay mặt vào trong | luoi-uv-bake |
+| Bake nhiều món, chỉ món cuối đúng | `use_clear` đang bật | dao-cu-tu-concept |
+| Da đỏ gắt ở mép bóng | SSS quá mạnh | mau-va-vat-lieu-nhan-vat |
+| Kim loại trông nâu | Phản chiếu mặt đất; đo trước khi sửa | mau-va-vat-lieu-nhan-vat |
+| Sửa AO mà UE không đổi | `r.AllowStaticLighting` đang bật | mau-va-vat-lieu-nhan-vat |
+| Painter không có lệnh tạo layer | Đúng, API 9.1.1 không có; xem cách vượt | son-mau-painter-tu-dong |
+| Tóc biến mất ở vài tư thế | Khung bao của tóc theo Leader Pose | toc-hair-card |
+| Vật hở hoặc chìm mặt đất | Đặt theo heightfield thay vì ray cast | moi-truong-theo-script |
+| Texture báo cỡ 32, nhân vật trắng đen | Texture đang biên dịch ngầm | ue-nhap-va-dung-map |
+| Script UE thiếu subsystem | Đang chạy commandlet | ue-nhap-va-dung-map |
+| Rừng tụt FPS | Gió làm bóng vẽ lại mỗi khung | ue-anh-sang-va-hieu-nang |
+| Game mờ, ảnh chụp lại nét | Windows phóng tỉ lệ DPI | ue-anh-sang-va-hieu-nang |
+| Bản gói thiếu nhân vật, editor đủ | Nạp bằng chuỗi, cook không thấy | ue-dong-goi |
+| Quay phim trong game không có tiếng | `-benchmark` tắt âm | am-thanh-tong-hop |
+| Lửa hoặc vệt chém lệch kiếm lúc vung nhanh | Ảnh trễ một khung so với log | vfx/chung |
+| Lửa trông giả | Vẽ bằng nhiễu; dùng flipbook và bộ đệm nhiệt | vfx/fire |
+| Cú chém đầu không có hiệu ứng | Chưa nạp trước vật liệu, khung bao rỗng | vfx/chung |
+| Tay đâm vẫn cong dù đã kéo dài | Mới vươn 88–91%; đích IK là chuôi kiếm | ghep-animation |
+| Clip mới mà quãng tiến cũ, chân trượt | Quên chép mục trong `anim_info.json` | ghep-animation |
+| Chân trượt lúc khựng đòn | Chỉ giảm tốc montage, chưa giảm capsule | ue-gameplay-cpp |
+| Biên dịch không ghi được DLL | Cửa sổ game đang mở | dieu-phoi-nhieu-agent |
+| Phim 60 hình/giây lệch tiếng | Ghi âm tất định chỉ đúng ở 30 | am-thanh-tong-hop |
+| Đã bảo dừng mà map vẫn bị ghi | Còn chỗ xếp hàng khóa | dieu-phoi-nhieu-agent |
+
+## Độ tin cậy
+
+- Mã mẫu chép từ script đã chạy trong dự án; đã đối chiếu tự động với tệp nguồn. Ngoại lệ là vài dòng công thức rút gọn, lệnh có chỗ điền `<...>` và mẫu lời giao việc. Chúng **không được chạy lại** khi viết bộ này.
+- **(chưa kiểm)**: chưa có bằng chứng. **(suy ra)**: suy từ số đo hoặc mã. **(kiến thức chung)**: không đến từ dự án.
+- Số FPS chỉ đúng với RTX 3080. Phần mềm đổi phiên bản thì kiểm lại, nhất là API Painter và UE.
+- Mã mẫu dùng `DVK` (gốc repo), `DVK_UE`, `DVK_BLENDER`; khai ở `moi_truong.sh`.
+- Script đầy đủ nằm trong `../models/*/script`, `../anims/*/script`, `../pipeline`, `../audio/_nguon`. Sang dự án khác thì chép cả script được nhắc ở mục Nguồn.
+
+## Thêm bài học mới
+
+1. Ghi vào tệp của mảng đó; chỉ mở tệp mới khi không mảng nào hợp. Mảng mới thì thêm vào hai bảng trên.
+2. Ghi điều kiện, con số, nguồn. Hướng hỏng cũng đáng ghi như hướng thành công.
+3. Kết luận cũ sai thì sửa ngay tại chỗ, chuyển cái sai vào "Đã thử và bỏ".
+4. Không ghi tên người, tài khoản, token.

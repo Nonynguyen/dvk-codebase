@@ -1,0 +1,67 @@
+﻿mesh,slot,dinh,manh,manh_cung,manh_cung_mot_xuong,max_anh_huong,tong_min,tong_max,chua_gan,canh_gian_max_pt,canh_gian_p99_pt,dang_xau_nhat,cong_so_vat_ran_max_mm,cong_o_dang,xuong
+chain_dress_3_low,PK,1248,52,52,25,4,1.0,1.0,0,15.4,14.8,AS_SlashHeavy khung 40,1.06,AS_SlashHeavy khung 40,chain_front_r_01:0.74 spine_01:0.15 pelvis:0.11 skirt_fr_01:0.00 spine_02:0.00
+chains_4_low,PK,8768,274,274,140,4,1.0,1.0,0,15.3,12.0,AS_Slash khung 25,0.95,AS_Slash khung 25,chest:0.12 chain_back_r_02:0.10 chain_back_r_03:0.09 chain_back_r_04:0.09 chain_back_l_05:0.09 chain_back_l_02:0.09 chain_back_l_03:0.09 chain_back_l_04:0.09 chain_back_r_05:0.09 clavicle_l:0.04 chain_back_l_01:0.04 chain_back_r_01:0.04 neck:0.01 clavicle_r:0.00
+chains_5_low,PK,5952,186,186,48,4,1.0,1.0,0,3.7,3.0,tu_the gio_tay khung 0,0.23,tu_the gio_tay khung 0,chest:0.31 chain_back_m_01:0.29 clavicle_l:0.23 clavicle_r:0.11 neck:0.07
+chains_6_low,PK,4256,133,133,0,4,1.0,1.0,0,4.0,3.7,tu_the gio_tay khung 0,0.23,tu_the gio_tay khung 0,chest:0.36 clavicle_l:0.25 clavicle_r:0.21 neck:0.18
+chains_dress_1_low,PK,1080,45,45,21,3,1.0,1.0,0,11.5,11.0,AS_SlashHeavy khung 40,0.81,AS_SlashHeavy khung 40,chain_front_c_01:0.74 spine_01:0.17 pelvis:0.09
+chains_dress_2_low,PK,1248,52,52,24,4,1.0,1.0,0,15.2,14.9,AS_Jump khung 35,1.04,AS_Jump khung 35,chain_front_r2_01:0.74 spine_01:0.16 pelvis:0.08 spine_02:0.02 skirt_fr_01:0.00
+chains_dress_4_low,PK,1176,49,49,24,4,1.0,1.0,0,8.3,8.0,AS_Jump khung 35,0.56,AS_Combo5 khung 25,chain_front_l_01:0.74 spine_01:0.15 pelvis:0.11 skirt_fl_01:0.00 spine_02:0.00
+chains_dress_5_low,PK,1176,49,49,31,2,1.0,1.0,0,11.2,9.8,AS_Combo1 khung 35,0.73,AS_Combo1 khung 35,chain_side_l_01:0.34 chain_side_l_03:0.34 chain_side_l_02:0.33
+chains_tay_1_low,PK,960,40,40,0,4,1.0,1.0,0,1.0,1.0,tu_the gap_khuyu khung 0,0.05,tu_the gap_khuyu khung 0,lowerarm_twist_01_l:0.84 hand_l:0.16 lowerarm_l:0.01 thumb_01_l:0.00
+chains_tay_2_low,PK,1968,82,82,0,3,1.0,1.0,0,16.4,15.7,tu_the gap_khuyu khung 0,1.28,tu_the gap_khuyu khung 0,lowerarm_l:0.50 lowerarm_half_l:0.42 lowerarm_twist_01_l:0.05 upperarm_l:0.04
+chains_tay_3_low,PK,960,40,40,0,3,1.0,1.0,0,3.1,3.0,tu_the gap_khuyu khung 0,0.16,tu_the gap_khuyu khung 0,lowerarm_twist_01_l:0.88 lowerarm_l:0.09 hand_l:0.04
+moc_khoa_4,PK,154,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_Combo3 khung 5,chain_front_r_01:1.00
+moc_khoa_3,PK,154,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_Combo3 khung 5,chain_front_l_01:1.00
+star1,PK,936,13,13,13,1,1.0,1.0,0,0.0,0.0,AS_Combo4 khung 0,0.0,AS_Combo4 khung 0,star_l_01:1.00
+armor_dress,Cloth,1276,1,0,0,3,1.0,1.0,0,168.1,112.6,AS_SlashHeavy khung 50,,,pelvis:0.54 spine_01:0.14 skirt_fr_01:0.09 skirt_fl_01:0.09 spine_02:0.03 skirt_r_01:0.03 skirt_l_01:0.03 skirt_b_01:0.02 skirt_br_01:0.01 skirt_bl_01:0.01
+body_low1,Head,13585,2,1,0,4,1.0,1.0,0,453.1,74.0,tu_the gio_tay khung 0,,,head:0.31 chest:0.08 neck:0.06 hand_l:0.05 spine_01:0.03 pelvis:0.02 lowerarm_twist_01_r:0.02 spine_02:0.02 pinky_01_l:0.02 thumb_03_l:0.02 clavicle_l:0.02 lowerarm_twist_01_l:0.02 index_01_l:0.02 thigh_l:0.02 thigh_r:0.02 ring_01_l:0.02 upperarm_twist_01_l:0.02 calf_l:0.01 middle_01_l:0.01 middle_03_l:0.01 calf_r:0.01 index_03_l:0.01 ring_03_l:0.01 thigh_twist_01_r:0.01 thigh_twist_01_l:0.01 index_02_l:0.01 thumb_01_l:0.01 upperarm_r:0.01 pinky_03_l:0.01 ring_02_l:0.01 middle_02_l:0.01 upperarm_twist_01_r:0.01 upperarm_l:0.01 thumb_02_l:0.01 pinky_02_l:0.01 lowerarm_l:0.01 lowerarm_half_l:0.01 clavicle_r:0.01 thigh_half_r:0.00 thigh_half_l:0.00 lowerarm_half_r:0.00 calf_half_l:0.00 calf_half_r:0.00 lowerarm_r:0.00 pauldron_r:0.00
+dress,Cloth,916,1,0,0,4,1.0,1.0,0,440.3,356.9,AS_SlashHeavy khung 50,,,spine_01:0.07 skirt_r_02:0.06 skirt_b_05:0.05 skirt_br_05:0.05 skirt_r_05:0.05 skirt_r_03:0.04 skirt_l_02:0.04 skirt_bl_05:0.04 skirt_l_05:0.04 skirt_fl_02:0.04 skirt_br_02:0.04 pelvis:0.04 skirt_br_03:0.03 skirt_fr_02:0.03 skirt_fl_01:0.03 skirt_fr_01:0.02 skirt_b_02:0.02 skirt_br_04:0.02 skirt_bl_02:0.02 skirt_r_04:0.02 skirt_b_04:0.02 skirt_b_03:0.02 skirt_fr_03:0.02 skirt_br_01:0.02 skirt_l_03:0.02 skirt_bl_01:0.02 skirt_bl_03:0.02 skirt_l_01:0.01 skirt_l_04:0.01 skirt_bl_04:0.01 skirt_fl_03:0.01 skirt_b_01:0.01 skirt_fl_04:0.01 skirt_fr_04:0.01 skirt_r_01:0.01 skirt_fl_05:0.01 skirt_fr_05:0.01 spine_02:0.00
+finger_armor_01,ArmorUpper,76,3,3,3,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_IdleToWalk khung 5,thumb_02_r:0.39 thumb_03_r:0.34 thumb_01_r:0.26
+giap_bao_ve_khuy_tay,ArmorUpper,794,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_Jump khung 50,0.0,AS_Jump khung 50,lowerarm_r:1.00
+giap_mu_ban_tay_001,ArmorUpper,354,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_Combo2 khung 5,hand_r:1.00
+vong_tay_da,PK,256,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_Slash khung 15,lowerarm_twist_01_r:1.00
+giap_canh_chim_ngoai,ArmorLower,174,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 10,0.0,AS_Combo3 khung 25,thigh_l:0.50 thigh_r:0.50
+eyes,Eye,764,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Walk khung 15,,,head:1.00
+giap_mui_chan1,ArmorLower,276,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 35,0.0,AS_Combo5 khung 35,ball_l:0.50 ball_r:0.50
+hand_low,PK,888,1,0,0,4,1.0,1.0,0,292.1,77.1,tu_the gap_khuyu khung 0,92.32,tu_the gap_khuyu khung 0,hand_r:0.26 thumb_03_r:0.07 middle_03_r:0.07 ring_03_r:0.06 pinky_01_r:0.06 index_02_r:0.06 index_03_r:0.05 ring_02_r:0.05 thumb_02_r:0.05 ring_01_r:0.04 pinky_03_r:0.04 index_01_r:0.04 middle_02_r:0.04 pinky_02_r:0.04 middle_01_r:0.04 thumb_01_r:0.03 lowerarm_twist_01_r:0.00
+finger_armor_05,ArmorUpper,86,3,3,3,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_Slash khung 15,pinky_01_r:0.35 pinky_02_r:0.35 pinky_03_r:0.30
+giap_ba_vai,ArmorUpper,298,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_SlashHeavy khung 25,pauldron_r:1.00
+giap_canh_tay_01,ArmorUpper,510,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_Jump khung 50,lowerarm_twist_01_r:1.00
+finger_armor_02,ArmorUpper,86,3,3,3,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_Slash khung 15,index_02_r:0.35 index_01_r:0.35 index_03_r:0.30
+Sphere_003,PK,2139,25,25,25,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 0,0.0,AS_Combo2 khung 0,chain_cross_01:1.00
+vien_ngoc,PK,467,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Walk khung 15,0.0,AS_Slash khung 15,chest:1.00
+armor_dragon,ArmorLower,452,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_PlantToIdle khung 30,0.0,AS_PlantToIdle khung 30,skirt_l_01:0.58 skirt_r_01:0.42
+than_cao_got,ArmorLower,756,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 35,0.0,AS_Combo5 khung 35,foot_l:0.50 foot_r:0.50
+giap_co_chan,ArmorLower,156,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 35,0.0,AS_Combo5 khung 35,calf_l:0.50 calf_r:0.50
+star2,PK,936,13,13,13,1,1.0,1.0,0,0.0,0.0,AS_Combo3 khung 5,0.0,AS_Combo4 khung 0,star_r_01:1.00
+day_vai_deo_tay,PK,557,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_Walk khung 25,hand_l:1.00
+giap_gang_tay,ArmorUpper,3016,13,13,13,1,1.0,1.0,0,0.0,0.0,AS_Jump khung 50,0.0,AS_Jump khung 50,lowerarm_twist_01_r:1.00
+vong_tay,ArmorUpper,256,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_SlashHeavy khung 25,upperarm_l:1.00
+giap_mu_ban_tay_003,ArmorUpper,122,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_Slash khung 15,hand_r:1.00
+giap_chan,ArmorLower,2430,2,0,0,2,1.0,1.0,0,163.5,89.8,AS_Combo5 khung 5,369.04,AS_Jump khung 10,calf_l:0.30 calf_r:0.30 thigh_r:0.10 thigh_l:0.09 foot_l:0.06 foot_r:0.06 calf_half_r:0.04 calf_half_l:0.04
+star,PK,936,13,13,13,1,1.0,1.0,0,0.0,0.0,AS_Combo4 khung 0,0.0,AS_Combo4 khung 0,star_c_01:1.00
+vong_co,PK,1613,7,7,7,1,1.0,1.0,0,0.0,0.0,AS_Walk khung 15,0.0,AS_Slash khung 15,chest:1.00
+giap_canh_chim__trong,ArmorLower,175,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 10,0.0,AS_Combo4 khung 15,thigh_r:0.50 thigh_l:0.50
+phan_V,ArmorLower,412,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Combo3 khung 10,0.0,AS_Combo5 khung 10,calf_l:0.50 calf_r:0.50
+giap_canh_chim_03,ArmorUpper,168,4,4,4,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_SlashHeavy khung 25,pauldron_r:1.00
+finger_armor_03,ArmorUpper,116,3,3,3,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_Slash khung 15,middle_02_r:0.34 middle_01_r:0.34 middle_03_r:0.31
+giap_xich,ArmorUpper,920,1,0,0,4,1.0,1.0,0,800.9,225.6,tu_the gio_tay khung 0,132.66,AS_SlashHeavy khung 35,upperarm_r:0.45 upperarm_twist_01_r:0.24 chest:0.08 lowerarm_half_r:0.07 clavicle_r:0.06 lowerarm_r:0.06 lowerarm_twist_01_r:0.04 neck:0.00
+giap_mu_ban_tay_004,ArmorUpper,114,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_Slash khung 15,hand_r:1.00
+giap_bap_chan,ArmorLower,1718,2,0,0,2,1.0,1.0,0,94.9,64.3,AS_SlashHeavy khung 50,95.05,AS_Jump khung 10,calf_l:0.41 calf_r:0.41 calf_half_l:0.10 calf_half_r:0.08
+moc_khoa_2,PK,154,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 0,0.0,AS_Combo2 khung 0,chain_cross_01:1.00
+khan,Cloth,6976,1,0,0,4,1.0,1.0,0,390.0,242.8,AS_Combo5 khung 5,,,cape_02:0.15 cape_03:0.13 cape_01:0.09 cape_f_03:0.08 cape_b_05:0.07 cape_b_04:0.07 cape_b_03:0.07 cape_f_05:0.07 cape_04:0.06 cape_f_04:0.06 cape_05:0.05 cape_f_02:0.04 cape_b_02:0.03 clavicle_r:0.01 cape_f_01:0.01 cape_b_01:0.00
+giap_body,ArmorUpper,1677,1,0,0,2,1.0,1.0,0,91.5,69.1,AS_Jump khung 25,93.55,AS_Combo3 khung 15,chest:0.40 spine_01:0.32 spine_02:0.27 pelvis:0.01
+ornament_got_chan_01,ArmorLower,624,4,4,4,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 35,0.0,AS_Combo4 khung 15,foot_l:0.50 foot_r:0.50
+finger_armor_04,ArmorUpper,86,3,3,3,1,1.0,1.0,0,0.0,0.0,AS_IdleToPlant khung 25,0.0,AS_IdleToPlant khung 25,ring_02_r:0.35 ring_01_r:0.35 ring_03_r:0.30
+giap_canh_chim_01,ArmorUpper,168,4,4,4,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_WalkToIdle khung 15,pauldron_r:1.00
+orrnament_mui_chan,ArmorLower,228,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Combo3 khung 5,0.0,AS_Combo3 khung 5,ball_l:1.00
+Ornament,PK,4232,26,26,26,1,1.0,1.0,0,0.0,0.0,AS_Walk khung 15,0.0,AS_Slash khung 15,chest:1.00
+moc_khoa_1,PK,154,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_Combo3 khung 5,chain_front_c_01:1.00
+vong_tay1,ArmorUpper,256,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_SlashHeavy khung 25,upperarm_l:1.00
+giap_canh_tay_02,ArmorUpper,522,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_IdlePlant khung 60,upperarm_r:1.00
+giap_mu_ban_tay_002,ArmorUpper,156,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_Slash khung 15,0.0,AS_Slash khung 15,hand_r:1.00
+mieng_vai_tay,ArmorUpper,505,1,1,1,1,1.0,1.0,0,0.0,0.0,AS_SlashHeavy khung 25,0.0,AS_IdlePlant khung 160,lowerarm_twist_01_l:1.00
+vong_co.001,ArmorUpper,874,3,3,3,1,1.0,1.0,0,0.0,0.0,AS_Walk khung 25,0.0,AS_Walk khung 5,neck:1.00
+eyelash_l,Head,702,78,78,78,1,1.0,1.0,0,0.0,0.0,AS_Run khung 20,,,head:1.00
+eyelash_r,Head,702,78,78,78,1,1.0,1.0,0,0.0,0.0,AS_Run khung 20,,,head:1.00
+orrnament_mui_chan_L_mirror,ArmorLower,228,2,2,2,1,1.0,1.0,0,0.0,0.0,AS_Combo5 khung 35,0.0,AS_Combo5 khung 10,ball_r:1.00

@@ -1,0 +1,1137 @@
+{
+  "revision": "2.0",
+  "day_unit": "person-day",
+  "tasks": [
+    {
+      "id": "A01",
+      "week": 1,
+      "days": 1.0,
+      "requires": [],
+      "app": "Điều phối và Blender",
+      "title": "Xác nhận dự án và kiểm kê bản gốc",
+      "inputs": "Tệp hair test.blend, thư mục dự án được phép dùng và danh sách công cụ thật của phiên làm việc.",
+      "steps": [
+        {
+          "action": "Xác định đúng dự án",
+          "how": "Đối chiếu tên tệp và mã SHA-256 với reference/source.json. Nếu là bản mới do chủ dự án cung cấp, ghi mã mới và kiểm kê lại. Nếu có hai dự án cùng tên mà chưa rõ đích ghi, chỉ đọc."
+        },
+        {
+          "action": "Thử từng kết nối",
+          "how": "Liệt kê công cụ MCP. Gọi một thao tác đọc để lấy phiên bản Blender, cảnh hiện hành, đường dẫn .uproject, bản UE và map đang mở. Ghi riêng khả năng đọc, sửa, lưu, chụp ảnh, biên dịch và đóng gói."
+        },
+        {
+          "action": "Kiểm tra Painter",
+          "how": "Tìm phiên bản và phương thức điều khiển thực tế. Nếu không có tự động hóa, chuẩn bị phiếu thao tác Painter. Không tự đặt tên hàm MCP hoặc xem phần mềm đã cài là đã kết nối."
+        },
+        {
+          "action": "Chụp mốc ban đầu",
+          "how": "Dùng Blender 5.2 tương thích để mở tệp nguồn với Auto Run tắt. Chạy tools/audit_blender.py theo hướng dẫn hoặc xuất số liệu tương đương qua MCP. Chụp toàn thân trước, sau và Outliner."
+        },
+        {
+          "action": "Tạo bản làm việc",
+          "how": "Dùng Save As ở thư mục làm việc để duy trì các liên kết tương đối. Kiểm tra đường dẫn ảnh trước và sau. Tạo thư mục dự án mới nếu chưa có dự án UE và đã xác định đúng nơi làm việc."
+        }
+      ],
+      "output": "models/nhan-vat/blender/Knight_v001.blend, audit.json, capabilities.md, ảnh trước và sau, danh sách phần mềm còn thiếu.",
+      "accept": "Bản gốc không đổi. Mở lại bản sao được. Báo rõ số mesh, Curve, Armature, ảnh đã nhúng và ảnh thiếu. Đối chiếu chênh lệch với số liệu ở mục 03.",
+      "recovery": "Nếu bản Blender quá cũ, không lưu lại qua phiên bản đó. Ghi phiên bản cần dùng. Thiếu riêng UE hoặc Painter không cản việc kiểm kê Blender, nhưng phải ghi phần chưa thử.",
+      "refs": [
+        [
+          "Blender, đóng gói dữ liệu",
+          "https://docs.blender.org/manual/vi/5.2/files/blend/packed_data.html"
+        ]
+      ]
+    },
+    {
+      "id": "A02",
+      "week": 1,
+      "days": 1.0,
+      "requires": [
+        "A01"
+      ],
+      "app": "Blender",
+      "title": "Khôi phục ảnh và phân loại bộ tóc",
+      "inputs": "Bản sao A01, audit.json, danh sách 15 ảnh trong reference/source.json và thư mục texture nếu có.",
+      "steps": [
+        {
+          "action": "Lập bảng đối chiếu",
+          "how": "Với mỗi ảnh, ghi tên, vật liệu và nút đang dùng, kênh nối, độ phân giải, trạng thái và cách xử lý. Tách ảnh thật sự dùng khỏi ảnh của bộ tóc thử đã bỏ."
+        },
+        {
+          "action": "Tìm lại ảnh",
+          "how": "Trên bản sao, dùng File / External Data / Report Missing Files. Chạy Find Missing Files trong đúng thư mục tài nguyên dự án. Nếu trùng tên, đối chiếu UV và hình xem trước trước khi thay."
+        },
+        {
+          "action": "Kiểm tra đúng kênh",
+          "how": "Xem màu ở sRGB, mask và normal dưới dạng dữ liệu. Kiểm tra HairTexture_alpha.png với đúng bộ HairTexture. So riêng bộ nam_hair_texture, không trộn hai atlas nếu dải UV không khớp."
+        },
+        {
+          "action": "Tách phương án tóc",
+          "how": "Bật lần lượt hair bui, hair bui 2 và hair bui 3 cùng tóc nền. Chụp cùng camera sau gáy và ngang tai. Đánh dấu các Curve tạo khối, lớp phủ, lọn mảnh và đối tượng chỉ dùng làm khuôn."
+        },
+        {
+          "action": "Lưu phụ thuộc",
+          "how": "Với tài nguyên đã tìm lại, dùng Pack Resources trên bản sao hoặc lưu theo đường dẫn tương đối. Mở lại, kiểm tra đường dẫn và xem mặt, giáp, tóc trong Material Preview."
+        }
+      ],
+      "output": "Knight_v002.blend, images.csv đủ 15 dòng hoặc giải thích thay đổi, hair_selection.md và ảnh so sánh. Ghi ảnh nào cần tái tạo ở A11 hoặc A13.",
+      "accept": "Mỗi ảnh có trạng thái đã nhúng, đọc được, cần làm lại hoặc không dùng, kèm lý do. Không gán nhầm atlas. Bản sao không làm mất liên kết đang hoạt động.",
+      "recovery": "Nếu thiếu ảnh, ghi đúng tên và bộ vật liệu. Có thể đóng bước kiểm kê khi đã giao rõ cách tái tạo. Chưa được nghiệm thu vật liệu cuối bằng ảnh thay thế tạm.",
+      "refs": [
+        [
+          "Blender, đóng gói dữ liệu",
+          "https://docs.blender.org/manual/vi/5.2/files/blend/packed_data.html"
+        ]
+      ]
+    },
+    {
+      "id": "A03",
+      "week": 1,
+      "days": 1.0,
+      "requires": [
+        "A01"
+      ],
+      "app": "Blender, Painter và UE",
+      "title": "Thử tỷ lệ và đồng bộ vật liệu hai lần",
+      "inputs": "Mẫu giáp vai từ bản sao A01, một mảng tường có UV, khối lập phương cạnh 1 m và một vùng thử trong dự án UE 5.9.",
+      "steps": [
+        {
+          "action": "Tạo mẫu có hướng",
+          "how": "Đặt khối 1 m, đánh dấu mặt trước và đỉnh bằng hai dấu khác nhau. Kiểm tra kích thước, gốc, scale dương. Xuất riêng FBX tĩnh của khối, tường và giáp thử."
+        },
+        {
+          "action": "Thử nhập vào UE",
+          "how": "Đặt ở scale 1 trong /Game/DVK/Test. Đo ba cạnh bằng công cụ đo và xem mặt trước. Lưu ảnh cấu hình xuất, tên bộ nhập đang dùng, đơn vị, trục và thiết lập pháp tuyến đã thử."
+        },
+        {
+          "action": "Thử Painter",
+          "how": "Tạo dự án PBR Metallic Roughness, normal DirectX. Nạp FBX tĩnh. Thêm lớp thép và dải sơn nhám. Xuất Base Color, Normal và ORM theo mẫu Unreal Engine (Packed). Xem riêng kênh G."
+        },
+        {
+          "action": "Nối vật liệu mẫu",
+          "how": "Nhập texture lần đầu. Màu bật sRGB, Normal dùng Normalmap, ORM tắt sRGB. Nối R vào AO, G vào Roughness, B vào Metallic. Khóa nguồn sáng và góc máy để so sánh."
+        },
+        {
+          "action": "Sửa lần hai",
+          "how": "Chỉ theo dõi Export/Textures bằng Auto Reimport. Đổi độ nhám dải sơn từ 0,25 lên 0,75, xuất cùng tên. So ảnh và đường dẫn tài nguyên. Đừng theo dõi thư mục nguồn .blend hoặc .spp."
+        }
+      ],
+      "output": "models/moi-truong/fbx/Test, models/chung/painter/Test.spp, MI_Test, preset.md, hai ảnh cùng góc và số lượng tài nguyên trước, sau.",
+      "accept": "Khối đo 100 ± 1 cm mỗi cạnh. Mặt trước đúng, vết nổi không bị lõm. Dải sơn đổi phản xạ, không phát sinh texture trùng. Ghi rõ tự động hay nhập lại thủ công.",
+      "recovery": "Sai cỡ 100 lần thì sửa một đầu chuyển đơn vị rồi nhập lại khối. Nếu Auto Reimport không chạy, dùng Reimport thủ công cùng đường dẫn và ghi giới hạn. Thiếu Painter thì giao phiếu và tiếp tục A04.",
+      "refs": [
+        [
+          "Epic, FBX có xương",
+          "https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine"
+        ],
+        [
+          "Adobe, mẫu xuất texture",
+          "https://experienceleague.adobe.com/en/docs/substance-3d/painter/using/getting-started/export/output-templates/default-output-templates/default-presets"
+        ],
+        [
+          "Epic, Auto Reimport",
+          "https://dev.epicgames.com/documentation/en-us/unreal-engine/reimporting-assets-automatically-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A04",
+      "week": 1,
+      "days": 2.0,
+      "requires": [
+        "A01"
+      ],
+      "app": "Unreal Engine 5.9",
+      "title": "Dựng đường chơi bằng khối thô",
+      "inputs": "Bản đồ trống, nhân vật tạm có thể điều khiển, sơ đồ mục 02 và 18 điểm trong reference/route.csv. Có thể làm trong khi chờ texture.",
+      "steps": [
+        {
+          "action": "Đặt quy ước",
+          "how": "Tạo LV_DaoVongKiem trong /Game/DVK/Maps. Dùng X dương về bắc, Y dương về đông, Z hướng lên, tâm thành ở X=Y=0. Tệp CSV dùng cm, không nhân 100 lần nữa."
+        },
+        {
+          "action": "Tạo mặt đi được",
+          "how": "Tạo địa hình tạm rộng khoảng 480 m, mặt biển ở Z=0. Nối các điểm thành đường mòn theo thứ tự. Cao độ là mặt đất. Đặt chân nhân vật lên mặt đường, không đặt tâm capsule đúng tại mặt đất."
+        },
+        {
+          "action": "Chặn khối lớn",
+          "how": "Dựng thành 72 × 64 m, cổng hướng nam. Trảng cỏ rộng 190–200 m, hai thân cây lớn ở bìa. Dùng cột thay cây, thanh nghiêng thay giáo, vật cản cuối sân thay đá sập."
+        },
+        {
+          "action": "Thử tuyến",
+          "how": "Đặt PlayerStart ở P01 hướng về điểm kế. Dùng nhân vật tạm, tốc độ đi 180 cm/s, chạy 420 cm/s. Camera cách 300 cm. Đi hết tuyến rồi quay lại, ghi thời gian và nơi camera va chạm."
+        },
+        {
+          "action": "Sửa bố cục",
+          "how": "Giữ lối rộng 3–5 m, chừa vòng trống bán kính 6 m ở đồng kiếm. Cắt tầm nhìn trong rừng để lộ toàn bộ lâu đài lần đầu ở bìa. Ghi lại tọa độ nếu dời điểm."
+        }
+      ],
+      "output": "LV_DaoVongKiem, route_asbuilt.csv, năm ảnh tại mốc 1–5 và video đi hai chiều hoặc nhật ký thử có thời gian.",
+      "accept": "Bắt đầu đúng bờ, nhìn thấy tháp từ xa, qua được đường hẹp và đến sân cổng. Không kẹt hoặc rơi. Một lượt đi bộ có dừng ngắm nhắm 3–5 phút, không bắt buộc khi chạy.",
+      "recovery": "Nếu quá ngắn, kiểm tra tốc độ và đường tắt trước khi kéo dài đảo. Nếu thấy thành quá sớm, dịch nhóm cây hoặc gò đất, giữ lối đi và các điểm ngắm.",
+      "refs": [
+        [
+          "Epic, Enhanced Input",
+          "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A05",
+      "week": 2,
+      "days": 2.0,
+      "requires": [
+        "A02"
+      ],
+      "app": "Blender",
+      "title": "Giảm hình học xích mà vẫn giữ dáng giáp",
+      "inputs": "Knight_v002.blend, reference/source.json, hai góc kiểm tra ở mục 03. Tách nhóm nguồn chi tiết và nhóm dành cho trò chơi.",
+      "steps": [
+        {
+          "action": "Khoanh vùng",
+          "how": "Tìm 11 đối tượng chain_ và chains_ trong Collection. Kiểm tra trực tiếp chains_4, chains_5, chains_6. Loại bản ẩn trùng khỏi phép so. Đo lưới gốc và lưới sau modifier riêng."
+        },
+        {
+          "action": "Kiểm tra ngoại lệ",
+          "how": "Dùng Frame Selected cho mong_tay và giap_canh_tay_02. So với ngón tay, cẳng tay, phía đối diện và modifier. Không tự đưa về gốc tọa độ. Ghi giữ, sửa hoặc loại khỏi nhóm xuất và lý do."
+        },
+        {
+          "action": "Tạo mẫu tiết kiệm",
+          "how": "Nhân bản một đoạn xích nhìn rõ. Thử mắt oval 8–12 đoạn với tiết diện 4–6 cạnh. Xếp các mắt xen kẽ xoay 90°, bám đường cong cũ. Giữ lỗ xuyên ở mắt lớn trên viền vai và lưng."
+        },
+        {
+          "action": "Giảm phần ít thấy",
+          "how": "Với đoạn nằm sát mặt giáp, chuyển chi tiết vào bề mặt nhận bake hoặc dải lưới ôm giáp. Giữ bản chi tiết trong HIGH. Không xóa cả đoạn trước khi xem bản bake thử."
+        },
+        {
+          "action": "Đo lại",
+          "how": "Chụp ảnh chính diện, sau lưng và nghiêng ở khoảng 1 m, 3 m. So số tam giác của cùng phạm vi. Chọn bản ít tam giác nhất còn giữ lỗ mắt và đường viền rõ ở camera chơi."
+        }
+      ],
+      "output": "Knight_v003.blend với HIGH và LOW, chains_compare.csv theo từng tên mesh, ảnh trước và sau cùng góc.",
+      "accept": "Mục tiêu thử là giảm ít nhất 80% số tam giác của riêng 11 mesh xích so với mốc 288.576, còn tối đa 57.715 nếu phạm vi không đổi. Ghi thực đo và ngoại lệ có ảnh.",
+      "recovery": "Nếu dây biến thành dải đặc ở vai, khôi phục các mắt lộ viền và giảm phần nằm phẳng. Nếu phải vượt mục tiêu, ghi mức thực và chuyển phép đo chi phí sang A24.",
+      "refs": []
+    },
+    {
+      "id": "A06",
+      "week": 2,
+      "days": 1.5,
+      "requires": [
+        "A05"
+      ],
+      "app": "Blender",
+      "title": "Chốt lưới, UV và cặp dùng để bake",
+      "inputs": "LOW và HIGH từ A05, vật liệu cũ, ảnh đối chiếu và mẫu ô vuông UV.",
+      "steps": [
+        {
+          "action": "Chuẩn bị bản xuất",
+          "how": "Sao chép riêng LOW để xử lý. Kiểm tra mặt đảo, cạnh hở ngoài ý muốn, mặt trùng và transform âm. Chỉ gộp đỉnh tại đường nối thật. Giữ biên hở có chủ đích của váy và khăn."
+        },
+        {
+          "action": "Lập bộ vật liệu",
+          "how": "Ánh xạ slot cũ vào Skin, Eye, Armor, ClothLeather, Hair và Sword. Xem mặt nào thực sự dùng blinn29, blinn31, blinn34, blinn35 trước khi đổi. Lưu bảng đối chiếu theo mặt nếu một slot chứa nhiều chất liệu."
+        },
+        {
+          "action": "Sắp UV",
+          "how": "Xác định đúng lớp trong map1, DiffuseUV và UVMap. Đặt lớp lấy mẫu chính ở UV0 trên bản xuất. Với từng bộ duy nhất, đóng gói trong 0–1, thử đệm 16 px ở 2K. Giữ nguyên UV atlas tóc và UV lặp đã đánh dấu."
+        },
+        {
+          "action": "Kiểm tra biến dạng",
+          "how": "Gắn ô vuông, ngắm mặt, vai, gấu váy và bàn tay. Trải lại vùng méo. Chạy Select Overlap trong từng bộ vẽ riêng, ghi các đảo chồng cố ý. Đường may tránh giữa mặt và sống vai."
+        },
+        {
+          "action": "Chốt cặp lưới",
+          "how": "Đặt tên đối tượng như Shoulder_low và Shoulder_high. Chốt cách chia tam giác trên bản xuất, cùng UV và pháp tuyến cho Painter và UE. Lưu danh sách số đỉnh, số mặt, thứ tự slot trước rig."
+        }
+      ],
+      "output": "Knight_v004.blend, uv_slots.csv, bake_pairs.csv, ảnh checker và danh sách ngoại lệ.",
+      "accept": "Không có chồng UV ngoài ý muốn ở vùng sơn riêng. Mỗi phần nhận bake có cặp đúng hoặc được đánh dấu tự bake. Tên slot và số đỉnh phải khớp bản dùng để gán trọng số.",
+      "recovery": "Nếu mesh đã có rig thử, sửa cấu trúc lưới trên bản trước rig rồi chuyển và kiểm tra lại trọng số. Nếu đổi UV sau khi đã sơn, đánh dấu A11 và A12 cần kiểm tra lại.",
+      "refs": [
+        [
+          "Adobe, ghép tên lưới",
+          "https://experienceleague.adobe.com/en/docs/substance-3d/bakers/features/matching-by-name"
+        ]
+      ]
+    },
+    {
+      "id": "A07",
+      "week": 2,
+      "days": 1.5,
+      "requires": [
+        "A03"
+      ],
+      "app": "Blender và UE",
+      "title": "Dựng kiếm một tay và thử điểm cầm",
+      "inputs": "Mẫu bàn tay, kích thước ở mục 04, preset FBX tĩnh được thử ở A03. Để kiếm thành một mesh riêng với nhân vật.",
+      "steps": [
+        {
+          "action": "Tạo trục",
+          "how": "Đặt điểm gốc ở giữa phần cán mà tay nắm. Dựng kiếm thẳng dọc trục cục bộ đã ghi, đánh dấu hướng mũi và cạnh chém. Đo từ chuôi tới mũi 100 cm, lưỡi 78 cm, phần còn lại 22 cm."
+        },
+        {
+          "action": "Dựng lưỡi",
+          "how": "Bắt đầu từ nửa tiết diện có sống giữa, đối xứng qua tâm. Thu dần bề rộng về mũi, tạo rãnh dọc nông. Vát cạnh đủ bắt sáng, giữ đường viền thẳng khi nhìn dọc lưỡi."
+        },
+        {
+          "action": "Tạo chuôi",
+          "how": "Làm chắn tay theo nét cánh chim trên giáp, bọc cán bằng da tối và đuôi kiếm đối trọng. Thử trong bản sao bàn tay. Chỉnh chu vi cán theo ngón cái, không phóng to bàn tay."
+        },
+        {
+          "action": "Chuẩn bị texture",
+          "how": "Tách nhóm Sword_low và Sword_high, đặt UV0 với đường nối ở mặt khuất. Đưa chi tiết quấn da vào normal nếu không đổi hình bóng. Xuất mẫu tĩnh SM_KiemVong.fbx."
+        },
+        {
+          "action": "Thử gắn",
+          "how": "Trong UE đo chiều dài mesh, tắt mô phỏng vật lý và va chạm chiến đấu. Khi có tay thật tại A10, gắn vào socket, lưu sai lệch góc tại socket thay vì chỉnh từng hoạt ảnh."
+        }
+      ],
+      "output": "models/kiem/blender/Sword_v001.blend, Export/FBX/SM_KiemVong.fbx, cặp bake, ảnh có thước đo và tay thử.",
+      "accept": "Dài 100 ± 1 cm ở UE với scale 1. Xoay quanh gốc không làm cán rời lòng bàn tay. Mũi và cạnh chém nhận biết được. A10 xác nhận lại trên tay có xương.",
+      "recovery": "Nếu lệch đều ở mọi tư thế, sửa gốc hoặc socket. Nếu chỉ lệch khi chém, kiểm tra hướng xương tay và hoạt ảnh trước khi đổi lưới.",
+      "refs": [
+        [
+          "Epic, socket",
+          "https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A08",
+      "week": 3,
+      "days": 2.0,
+      "requires": [
+        "A06"
+      ],
+      "app": "Blender",
+      "title": "Dựng bộ xương và kiểm tra trục khớp",
+      "inputs": "Knight_v004.blend, tư thế nghỉ gốc và mẫu chuyển động hợp lệ dự kiến sử dụng. Ưu tiên một bộ xương xuất gọn cho UE.",
+      "steps": [
+        {
+          "action": "Xác định tư thế nghỉ",
+          "how": "Đo chiều cao từ đế giày đến đỉnh đầu. Giữ tỷ lệ thiết kế hiện có. Đặt tâm giữa hai chân trên mặt sàn, bảo toàn quan hệ lưới với giáp. Lưu ảnh trước, bên và sau."
+        },
+        {
+          "action": "Dựng trục thân",
+          "how": "Tạo một root ở mặt sàn, bên dưới là pelvis theo quan hệ cha con. Từ pelvis dựng spine_01, spine_02, chest, neck, head. Đặt khớp theo góc nhìn trước và bên để không lệch chiều sâu."
+        },
+        {
+          "action": "Dựng chi",
+          "how": "Từ chest tạo clavicle, upperarm, lowerarm, hand và các ngón. Từ pelvis tạo thigh, calf, foot, ball. Đặt khuỷu, gối hơi gập đúng hướng. Đối xứng trái phải và kiểm tra bone roll."
+        },
+        {
+          "action": "Thêm xương phụ",
+          "how": "Từ pelvis tách chuỗi ngắn cho váy trước, sau và hai bên. Gắn chuỗi khăn vào vùng vai. Búi tóc sẽ theo head. Giữ điều khiển IK, pole target và hình trợ giúp ngoài bộ xuất nếu dùng."
+        },
+        {
+          "action": "Thử giới hạn",
+          "how": "Trong Pose Mode xoay vai lên, gập khuỷu, nắm bàn tay, bước cao, quay cổ hai phía. So vị trí trục với mép giáp. Xóa biến đổi tư thế thử, xác minh trở đúng tư thế nghỉ."
+        }
+      ],
+      "output": "Knight_v005.blend, sơ đồ xương bones.csv ghi tên, cha và cờ biến dạng, ảnh tư thế nghỉ và ảnh thử khớp.",
+      "accept": "Có đúng một gốc xuất. Hai tay chân cân theo tư thế gốc. Trục gập khuỷu và gối đúng phía, không có xương điều khiển rời hoặc scale bù 100 lần.",
+      "recovery": "Nếu cần đổi tên xương, cập nhật bảng ánh xạ và mọi nhóm đỉnh liên quan trước khi tiến hành. Không áp dụng tư thế đang thử làm tư thế nghỉ sau khi skin.",
+      "refs": []
+    },
+    {
+      "id": "A09",
+      "week": 3,
+      "days": 1.5,
+      "requires": [
+        "A08"
+      ],
+      "app": "Blender",
+      "title": "Gán trọng số cho da, giáp, xích và vải",
+      "inputs": "Lưới xuất và bộ xương A08, danh sách khớp biến dạng, một bản sao chưa gán trọng số để có thể làm lại.",
+      "steps": [
+        {
+          "action": "Gắn da và cơ thể",
+          "how": "Chọn thân rồi chọn Armature cuối cùng. Dùng Ctrl+P, Armature Deform với Automatic Weights trên thân. Kiểm tra từng nhóm đỉnh tại nách, cổ, háng và ngón. Dùng Weight Paint làm mượt quanh khớp."
+        },
+        {
+          "action": "Gắn phần cứng",
+          "how": "Tấm giáp cứng chủ yếu theo một xương. Tạo nhóm đỉnh trùng tên xương và Assign 1,0 cho tấm liền khối. Tách các lá giáp chồng nhau theo khớp. Giữ từng mắt xích cứng nếu còn là hình học riêng."
+        },
+        {
+          "action": "Xử lý vải",
+          "how": "Truyền trọng số từ thân sang vùng vải bám thân bằng mặt gần nhất có nội suy. Xem lại chỗ hai lớp vải sát nhau. Gán dần đỉnh gấu váy sang chuỗi phụ, giữ mép trên ở pelvis."
+        },
+        {
+          "action": "Dọn dữ liệu",
+          "how": "Xóa ảnh hưởng rất nhỏ sau khi kiểm tra, giới hạn thử 4 xương biến dạng mỗi đỉnh bằng Limit Total, sau đó Normalize All về 1. Tìm đỉnh không có trọng số, nhóm nhầm tên và đỉnh bị khóa. Không xóa nhóm phục vụ modifier."
+        },
+        {
+          "action": "Chạy chuỗi thử",
+          "how": "Nắm cán, nâng tay, xoay người, bước dài và trở về nghỉ. So ba góc. Kiểm tra cụ thể vai có khăn, ngón cái, gấu váy và dây xích ở hông. Sửa từng vùng trước khi thử lại toàn thân."
+        }
+      ],
+      "output": "Knight_v006.blend, weights.csv theo mesh, ảnh năm tư thế và danh sách vùng đã chỉnh tay.",
+      "accept": "Không có đỉnh chưa gán trong tập cần biến dạng. Tổng trọng số mỗi đỉnh trong khoảng 0,99–1,01. Tấm thép không cong như vải, ngón tay không kéo lưới bàn bên kia.",
+      "recovery": "Nếu Automatic Weights lỗi, kiểm tra phần hình học rời và tỷ lệ. Tạo nhóm trống rồi gán tay cho giáp, truyền trọng số riêng cho vải. Giữ nguyên thứ tự đỉnh ở bản đã khóa.",
+      "refs": []
+    },
+    {
+      "id": "A10",
+      "week": 3,
+      "days": 1.5,
+      "requires": [
+        "A03",
+        "A07",
+        "A09"
+      ],
+      "app": "Blender và Unreal",
+      "title": "Đưa nhân vật vào UE và ghép chuyển động",
+      "inputs": "Bản có trọng số, kiếm rời, cấu hình tỷ lệ A03 và nguồn hoạt ảnh được phép sử dụng. Lưu thông tin nguồn và quyền sử dụng.",
+      "steps": [
+        {
+          "action": "Xuất thử",
+          "how": "Chọn đúng lưới thân, giáp, khăn và armature xuất. Loại camera, HIGH, bản tóc thử và kiếm. Với bộ xuất có tùy chọn này, tắt Add Leaf Bones. Xuất bản nghỉ không kèm animation. Đảm bảo root và xương phụ cần thiết còn trong FBX."
+        },
+        {
+          "action": "Nhập lần đầu",
+          "how": "Nhập Skeletal Mesh vào /Game/DVK/Character. Tạo Skeleton mới nếu chưa có đúng bộ xương. Kiểm tra cây xương, scale, chiều cao, hướng nhìn, số slot. Lưu FBX và thiết lập nhập đã thành công."
+        },
+        {
+          "action": "Ghép hoạt ảnh",
+          "how": "Nếu khác bộ xương, tạo IK Rig cho nguồn và đích, đặt pelvis làm Retarget Root. Tạo chuỗi sống lưng, tay, chân và ngón cần dùng. Trong IK Retargeter, khớp tư thế A hoặc T rồi xem trước và xuất Idle, Walk, Run."
+        },
+        {
+          "action": "Gắn kiếm",
+          "how": "Tạo Sword_R dưới xương tay phải thực tế. Căn mesh xem trước rồi gắn một Static Mesh Component vào Mesh của nhân vật qua Sword_R. Chọn bám vị trí và góc, scale 1. Tắt mô phỏng vật lý."
+        },
+        {
+          "action": "Thử trong cảnh",
+          "how": "Chạy ba hoạt ảnh tại chỗ và một tư thế chém thử. So chân với sàn, vai với khăn và cán với ngón. Kiểm tra hiển thị trong Play, vì gắn xem trước trong Skeleton Editor chưa tạo vũ khí lúc chạy."
+        }
+      ],
+      "output": "SK_NuHiepSi.fbx, Skeleton, các sequence Idle, Walk, Run, cấu hình retarget nếu cần, ảnh cây xương và video thử.",
+      "accept": "Chiều cao UE lệch không quá 1% so với số đo Blender. Chỉ một root, một kiếm khi chạy, không có scale bất thường, chân và bàn tay giữ hướng hợp lý.",
+      "recovery": "Nếu thiếu clip có quyền dùng, làm clip tạm trong Blender để thử rig, ghi rõ nguồn tạm. Chưa đóng mục chuyển động cuối cho tới khi thay thế. Nếu xoắn tay, rà retarget pose và chuỗi ngón.",
+      "refs": [
+        [
+          "Epic, FBX có xương",
+          "https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine"
+        ],
+        [
+          "Epic, IK Retargeter",
+          "https://dev.epicgames.com/documentation/unreal-engine/retargeting-bipeds-with-ik-rig-in-unreal-engine?lang=en-US"
+        ],
+        [
+          "Epic, socket",
+          "https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A11",
+      "week": 4,
+      "days": 2.0,
+      "requires": [
+        "A03",
+        "A06",
+        "A07"
+      ],
+      "app": "Substance 3D Painter",
+      "title": "Bake da, giáp, vải và kiếm theo từng cặp",
+      "inputs": "Lưới nghỉ tĩnh theo A06, cặp kiếm A07, bảng bake_pairs.csv và UV đã khóa. Không cần nhập xương vào Painter.",
+      "steps": [
+        {
+          "action": "Tạo dự án",
+          "how": "Tách Knight.spp và Sword.spp. Dùng PBR Metallic Roughness, normal DirectX. So tên Texture Set với slot thật. Kiểm tra UV và hướng bề mặt dưới ánh sáng trung tính trước khi bake."
+        },
+        {
+          "action": "Kiểm tra tên",
+          "how": "Nạp các lưới chi tiết. Dùng Match by Mesh Name, hậu tố _low và _high cho từng cặp. Kiểm tra tên đối tượng trong tệp xuất. Với bộ không có nguồn chi tiết, chỉ tự bake các bản đồ khả dụng và ghi giới hạn."
+        },
+        {
+          "action": "Thử từng vùng",
+          "how": "Bake 512 px ở vai và dây xích. Điều chỉnh tầm chiếu trước và sau hoặc cage vừa bao chi tiết. Nếu hình xích hằn sang da, tách cặp, kiểm tra pháp tuyến và khoảng cách chiếu trước khi tăng độ phân giải."
+        },
+        {
+          "action": "Bake chính",
+          "how": "Khi mẫu thử đúng, bake Normal, World Space Normal, AO, Curvature và Position ở 2K cho thân, 1K cho kiếm. Chỉ bake ID khi lưới có màu đỉnh hoặc vật liệu đã mã hóa. Nếu thiếu ID, dùng mặt nạ theo cụm hình học."
+        },
+        {
+          "action": "Xem từng kênh",
+          "how": "Dùng chế độ xem riêng và ánh sáng xiên để rà cạnh thép, cổ, mắt, khớp, đường may và hốc giáp. Xoay nguồn sáng để phân biệt vết tối do AO với lỗi normal. Chụp vùng trước và sau sửa."
+        }
+      ],
+      "output": "models/nhan-vat/painter/Knight.spp, Sword.spp, bake_log.csv ghi mesh, map, kích thước, cách ghép và các ảnh kiểm tra.",
+      "accept": "Các bộ sơn cần thiết có bản đồ đầu vào hoặc phương án thay thế đã kiểm tra. Không có mảng đen lạ, bóng chi tiết hàng xóm hay đường nổi trái hướng.",
+      "recovery": "Nếu cần sửa UV hoặc chia tam giác, tăng bản nguồn ở A06 hoặc A07, thay mesh trên bản sao .spp, bake lại đúng bộ và thử nhập lại trong UE. Không dùng nét cọ che lỗi lưới.",
+      "refs": [
+        [
+          "Adobe, ghép tên lưới",
+          "https://experienceleague.adobe.com/en/docs/substance-3d/bakers/features/matching-by-name"
+        ],
+        [
+          "Adobe, thông số bake",
+          "https://experienceleague.adobe.com/en/docs/substance-3d/bakers/bakers-settings/common-parameters"
+        ]
+      ]
+    },
+    {
+      "id": "A12",
+      "week": 4,
+      "days": 3.0,
+      "requires": [
+        "A10",
+        "A11"
+      ],
+      "app": "Painter và Unreal",
+      "title": "Sơn nhân vật rồi đối chiếu trong UE",
+      "inputs": "Bản bake đã duyệt, ảnh toàn thân, mẫu ánh sáng trung tính, nhân vật đã gắn kiếm tại A10.",
+      "steps": [
+        {
+          "action": "Sắp lớp",
+          "how": "Trong từng Texture Set tạo thư mục nền, biến thiên màu, độ nhám, hao mòn và bụi. Dùng Fill Layer với mask theo vật liệu. Giữ lớp riêng để điều chỉnh mà không phải bake lại."
+        },
+        {
+          "action": "Sơn giáp và kiếm",
+          "how": "Cho thép trần Metallic gần 1, Roughness thử 0,3–0,5. Đặt lớp gỉ và bụi phi kim ở rãnh, xước mảnh theo hướng sử dụng ở cạnh. Giữ lưỡi kiếm nhân vật sáng hơn vũ khí hoang phế."
+        },
+        {
+          "action": "Sơn da và vải",
+          "how": "Da, vải, da thuộc để Metallic 0. Biến thiên sắc độ nhẹ ở môi, má, khớp. Thêm sợi vải theo UV, mép gấp bạc màu và đất ẩm ở gấu. Phân biệt mắt bằng phản xạ nhỏ, tránh sơn sẵn bóng đổ vào màu nền."
+        },
+        {
+          "action": "Xuất và nối",
+          "how": "Xuất BC, N, ORM đúng quy ước mục 04. Làm M_Surface với tham số texture, màu và hệ số nhám. Tạo MI riêng cho từng bộ, gán theo bảng slot. Kiểm tra mắt và da riêng nếu cần vật liệu chuyên biệt."
+        },
+        {
+          "action": "Đối chiếu",
+          "how": "Dùng cùng góc trước, sau, cận vai tại ánh sáng trung tính và cảnh ngoài trời. Thay một lớp nhám, xuất lại cùng tên và xem thay đổi đúng MI. Lưu bản được chọn và ảnh đối chiếu."
+        }
+      ],
+      "output": "Tệp .spp đã sơn, T_<Bộ>_BC/N/ORM, các MI, slot_map.csv và sáu ảnh kiểm tra trong UE.",
+      "accept": "Tất cả slot thân và kiếm có đúng vật liệu. Vải không phản xạ như kim loại. Mép xích và cánh chim hiện rõ từ sau, da không mang bóng cứng cố định. Ảnh thử nhập lại không tạo texture trùng.",
+      "recovery": "Nếu vẻ ngoài khác Painter, kiểm tra lần lượt ánh sáng, sRGB, hướng kênh xanh normal, ORM và hệ số nhân vật liệu. Không đảo kênh xanh hai lần hoặc tăng đồng loạt lên 4K.",
+      "refs": [
+        [
+          "Adobe, mẫu xuất texture",
+          "https://experienceleague.adobe.com/en/docs/substance-3d/painter/using/getting-started/export/output-templates/default-output-templates/default-presets"
+        ],
+        [
+          "Epic, Auto Reimport",
+          "https://dev.epicgames.com/documentation/en-us/unreal-engine/reimporting-assets-automatically-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A13",
+      "week": 5,
+      "days": 2.5,
+      "requires": [
+        "A02",
+        "A09",
+        "A10",
+        "A12"
+      ],
+      "app": "Blender và Unreal",
+      "title": "Hoàn thiện búi tóc thấp bằng hair card",
+      "inputs": "Tóc nền, các Curve được chọn ở A02, đầu đã có xương và ảnh bộ tóc hợp lệ. Giữ khối tóc sau gáy không che giáp vai.",
+      "steps": [
+        {
+          "action": "Chuẩn bị atlas",
+          "how": "Chọn đúng bộ alpha và màu. Nếu thiếu, tạo dải sợi thẳng bằng Curve trên nền trong suốt, thay độ rộng, độ cong và độ thưa. Kết xuất trực giao màu và alpha ở 2K, kiểm tra mép trên nền sáng và tối."
+        },
+        {
+          "action": "Dựng lớp nền",
+          "how": "Dùng dải lưới ôm theo Curve từ trán, thái dương về gáy. Trải UV từng dải theo cùng hướng chân đến ngọn. So vùng chân tóc ở hai bên tai và phía trên đầu. Lấp khe bằng dải rộng hoặc lớp da đầu có màu tóc."
+        },
+        {
+          "action": "Tạo búi",
+          "how": "Xếp dải vừa cuộn về tâm búi thấp. So góc sau lưng, nghiêng và khi ngước. Nâng hoặc thu búi vừa đủ để tránh cổ áo. Thêm vài lọn mảnh ở thái dương, không để phủ bả vai."
+        },
+        {
+          "action": "Chốt bản dùng trong game",
+          "how": "Chuyển bản sao các dải được chọn sang mesh. Cắt sát biên alpha, bỏ lớp trùng. Gán búi và lớp nền vào head. Tạo LOD xa bằng cách giảm dải mảnh, giữ dáng búi. Giữ Curve nguồn tách riêng."
+        },
+        {
+          "action": "Nhập có kiểm soát",
+          "how": "Thử trên bản SK tạm cùng bộ xương rồi nhập lại SK_NuHiepSi khi tên xương và slot cũ khớp. Dùng MI_Hair kiểu Masked hai mặt, alpha vào Opacity Mask. Thử ngưỡng 0,33 rồi chỉnh ở camera chơi. Kiểm tra lại socket."
+        }
+      ],
+      "output": "Knight_v007.blend, FBX hoàn chỉnh, atlas, MI_Hair, ảnh sau, nghiêng, trên đầu và clip xoay máy 360° ở hai khoảng cách.",
+      "accept": "Búi thấp, lọn rơi tự nhiên, giáp vai nhìn rõ. Không thấy mảng da đầu hoặc viền sáng. Thử quay đầu, đi và chạy. Cả hai LOD dùng đúng UV và theo xương đầu.",
+      "recovery": "Nếu tóc nhấp nháy, xem alpha ở mip nhỏ, bớt thẻ giao nhau và kiểm tra LOD. Nếu reimport đổi skeleton hoặc slot cũ, khôi phục bản A10, sửa trên bản tạm rồi thử lại.",
+      "refs": [
+        [
+          "Epic, FBX có xương",
+          "https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A14",
+      "week": 5,
+      "days": 1.0,
+      "requires": [
+        "A04",
+        "A10"
+      ],
+      "app": "Unreal Blueprint",
+      "title": "Đi, chạy và điều khiển camera bằng chuột",
+      "inputs": "LV_DaoVongKiem, SK_NuHiepSi và ba clip di chuyển tại chỗ. Dùng cùng nhân vật cho bản thử và bản đóng gói.",
+      "steps": [
+        {
+          "action": "Tạo lớp nhân vật",
+          "how": "Tạo BP_Knight từ Character, gán mesh và Animation Blueprint ABP_Knight. Chỉnh capsule bám đế giày. Tạo GM_DVK và chọn BP_Knight làm Default Pawn. Đặt GameMode Override trong map, chỉ dùng một PlayerStart."
+        },
+        {
+          "action": "Ánh xạ phím",
+          "how": "Tạo IMC_DVK. IA_Move kiểu Axis2D, D giữ nguyên, A dùng Negate, W dùng Swizzle YXZ, S dùng Negate rồi Swizzle YXZ. IA_Look nhận Mouse XY. Gán IA_Run, IA_Slash và IA_Quit kiểu Digital cho Shift, chuột trái và Esc."
+        },
+        {
+          "action": "Kích hoạt",
+          "how": "Khi có local Player Controller, thêm IMC_DVK một lần vào Enhanced Input Local Player Subsystem. Từ Control Rotation chỉ lấy Yaw. Đưa Y của IA_Move vào hướng trước, X vào hướng phải qua Add Movement Input."
+        },
+        {
+          "action": "Điều khiển máy",
+          "how": "Gắn SpringArm và Camera. Thử chiều dài 300 cm, FOV 75°, bật kiểm tra vật cản và dùng Control Rotation trên cần. Chuột điều khiển yaw, pitch. Cho nhân vật xoay theo hướng di chuyển, tránh hai cơ chế xoay cùng lúc."
+        },
+        {
+          "action": "Chạy và chuyển dáng",
+          "how": "Shift Started đặt bRunHeld, Completed và Canceled xóa cờ. Dùng hàm RefreshSpeed chọn 180 hoặc 420 cm/s. Cho Blend Space lấy độ dài vận tốc XY với ba mốc 0, 180, 420. Esc thoát bản chạy."
+        }
+      ],
+      "output": "BP_Knight, GM_DVK, IMC_DVK, các IA, ABP_Knight, BS_Move và clip thử đầu vào.",
+      "accept": "Chỉ một nhân vật nhận điều khiển. W đi đúng hướng sau khi xoay camera 90°. Nhả Shift trở lại đi bộ. Camera co ở gốc cây rồi trở về êm. Thử Esc trong bản đóng gói.",
+      "recovery": "Nếu không điều khiển được, kiểm tra possession, map override, local subsystem rồi context. Nếu chân trượt, chỉnh tốc độ clip theo quãng bước. Không nhân thêm Delta Seconds vào Add Movement Input.",
+      "refs": [
+        [
+          "Epic, Enhanced Input",
+          "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A15",
+      "week": 5,
+      "days": 1.5,
+      "requires": [
+        "A07",
+        "A10",
+        "A14"
+      ],
+      "app": "Blender và Unreal Blueprint",
+      "title": "Phát đúng một nhát chém mỗi lần bấm",
+      "inputs": "Kiếm đã gắn, BP_Knight, ABP_Knight, IA_Slash và một clip chém tại chỗ. Chưa cần kẻ địch, tính va chạm lưỡi hay sát thương.",
+      "steps": [
+        {
+          "action": "Tạo chuyển động",
+          "how": "Nếu chưa có clip, đặt khóa ở khung 0, 6, 11, 16 và 24 với 30 fps cho nghỉ, lấy đà, qua điểm nhanh, theo đà và về nghỉ. Xoay hông trước ngực rồi cánh tay, giữ hướng cán trong lòng bàn tay. Bake các xương xuất."
+        },
+        {
+          "action": "Lắp Montage",
+          "how": "Tạo AM_Slash từ clip trên đúng Skeleton, một section không lặp. Trong AnimGraph nối BS_Move qua Slot DefaultSlot rồi tới Output Pose. Chọn đúng slot trong Montage. Thử blend vào 0,08 s, ra 0,12 s."
+        },
+        {
+          "action": "Chặn lặp",
+          "how": "IA_Slash dùng Started. Nếu bSlashing đang bật thì bỏ qua. Kiểm tra Mesh và Montage, đặt bSlashing=true, dừng đà di chuyển và gọi Play Montage trên Mesh. Bỏ qua lệnh di chuyển khi đang chém, vẫn cho xoay máy."
+        },
+        {
+          "action": "Trả điều khiển",
+          "how": "Nối On Completed và On Interrupted vào cùng FinishSlash. Xóa cờ, gọi RefreshSpeed theo Shift hiện tại. On Blend Out không kích thêm đòn. Nếu clip không chạy, trả điều khiển ngay và ghi lỗi."
+        },
+        {
+          "action": "Canh tiếng",
+          "how": "Đặt một Notify tại khung lưỡi nhanh nhất. A22 gắn tiếng kiếm vào sự kiện này. Thử giữ nút, bấm dồn, ngắt giữa chừng, nhả và giữ Shift lúc đang chém. So khung đầu và cuối để phát hiện trượt gốc."
+        }
+      ],
+      "output": "AS_Slash, AM_Slash, phần cập nhật Blueprint, clip quay bên và sau lưng, slash_test.csv ghi số lần nhận lệnh và hoàn thành.",
+      "accept": "10 lần đứng và 10 lần đang đi, cách nhau đủ để kết thúc đòn. Mỗi lần hợp lệ chỉ ra một nhát. Giữ chuột 3 giây chỉ chém một lần. Sau ngắt vẫn đi và chém tiếp được.",
+      "recovery": "Nếu thấy tiếng nhưng không thấy chém, kiểm tra slot và Anim Class. Nếu kẹt cờ, xem đường On Interrupted và trường hợp thiếu montage. Nếu kiếm trượt tay, kiểm tra socket và retarget.",
+      "refs": [
+        [
+          "Epic, Play Montage",
+          "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Animation/Montage/PlayMontage"
+        ],
+        [
+          "Epic, Anim Notify",
+          "https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A16",
+      "week": 6,
+      "days": 2.0,
+      "requires": [
+        "A04"
+      ],
+      "app": "Blender và Unreal",
+      "title": "Dựng địa hình đảo và bờ biển",
+      "inputs": "Bản đồ khối thô, route_asbuilt.csv từ A04, lớp biển ở Z=0 và vùng thành 72 × 64 m. Giữ đường đi đã thử khi thay nền.",
+      "steps": [
+        {
+          "action": "Tách lớp",
+          "how": "Lưu bản đồ dự phòng. Tách khối thử, địa hình, biển và đường đi vào các nhóm riêng. Giữ năm mốc có tên để so ảnh trước và sau khi thay địa hình."
+        },
+        {
+          "action": "Dựng nền",
+          "how": "Trong Blender tạo nền đảo theo sơ đồ, đường kính khoảng 480 m. Tăng mật độ lưới dọc đường, bờ và chân thành. Nâng thềm trung tâm, hạ mép bờ xuống qua mặt nước. Không để bậc gãy ở chỗ đổi cao độ."
+        },
+        {
+          "action": "Chuyển tọa độ",
+          "how": "Đặt mốc tâm và hai mốc kiểm tra hướng. Dùng preset tĩnh đã thử, nhập nền vào UE tại gốc rồi so các mốc. Nếu dự án dùng Landscape, dùng cùng cao độ để điêu khắc và giữ mô hình đá, bờ rời trong Blender."
+        },
+        {
+          "action": "Tạo va chạm",
+          "how": "Dùng lưới va chạm bám mặt đi được hoặc va chạm Landscape. Kiểm tra bằng chế độ hiển thị collision. Dùng đá và vách dẫn hướng ở mép vực, chặn đường ra biển tại vị trí hợp lý cho demo không có bơi."
+        },
+        {
+          "action": "Chạy thử",
+          "how": "Đặt nền biển vượt tầm nhìn từ bờ, thử vật liệu đơn giản. Đi hai chiều dưới góc máy thấp. Kiểm tra chân, đá hở, mặt nước xuyên bờ và khu vực spawn. Ẩn khối thử khi nền mới đã có va chạm."
+        }
+      ],
+      "output": "models/moi-truong/blender/Island.blend, nền đảo trong LV_DaoVongKiem, bờ biển và ảnh kiểm tra va chạm tại P01, P10 và P18.",
+      "accept": "Mốc đầu không nằm dưới nước. Tuyến đi liền, không phải nhảy, capsule không lún hoặc rơi. Thấy biển tại bờ và qua ít nhất một khe cây đã định.",
+      "recovery": "Nếu nhân vật bị đội lên không trung, kiểm tra va chạm còn sót của nền thử. Nếu trượt ở dốc, làm thoải địa hình trước khi nới thông số di chuyển.",
+      "refs": [
+        [
+          "Epic, FBX tĩnh và va chạm",
+          "https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine?lang=en-US"
+        ]
+      ]
+    },
+    {
+      "id": "A17",
+      "week": 6,
+      "days": 3.0,
+      "requires": [
+        "A03",
+        "A16"
+      ],
+      "app": "Blender và Unreal",
+      "title": "Lắp phế thành từ tám mô-đun",
+      "inputs": "Thềm thành đã thử, mốc P18 và góc nhìn từ bìa rừng. Dựng cổng phía nam, tháp trái sụp, tháp phải còn vòm trống.",
+      "steps": [
+        {
+          "action": "Tạo bộ lắp",
+          "how": "Dùng lưới bắt điểm 0,5 m và điểm gốc ở chân góc. Mẫu khởi đầu gồm tường 4 × 1 × 6 m, góc, vòm cổng, tháp nguyên, tháp gãy, bậc, tường vỡ và đống đá. Giữ chiều cao và mép ghép nhất quán."
+        },
+        {
+          "action": "Dựng hình bóng",
+          "how": "Từ P10 nhìn về tâm, dựng hai tháp lệch cao độ. Dời mảng vỡ để cổng còn đọc rõ trên nền trời. Chỉ sau khi góc này đúng mới thêm gờ đá, lỗ châu mai và vết sứt."
+        },
+        {
+          "action": "Thêm hư hại",
+          "how": "Cho vết nứt theo đường ghép đá, nặng hơn dưới vùng sập. Rải đá lớn sát chân gãy, mảnh nhỏ ra xa. Chặn đường vào sâu bằng đổ nát phía sau P18, giữ sân quay đầu."
+        },
+        {
+          "action": "Chuẩn bị asset",
+          "how": "UV lặp cho mặt đá lớn, UV riêng hoặc mặt nạ cho chi tiết cổng. Dùng nhiều khối lồi UCX_SM_Gate_00, _01 theo tên mesh để làm va chạm từng trụ và phần trên, chừa rỗng giữa cổng."
+        },
+        {
+          "action": "Lắp và kiểm",
+          "how": "Xuất mỗi mô-đun tĩnh theo A03. Bật bắt điểm, ghép 3 tường với góc, kiểm tra khe sáng. Thử camera sát vòm và chân tường. Lưu ảnh góc bìa rừng và mặt cổng."
+        }
+      ],
+      "output": "CastleKit.blend, 8 SM trong /Game/DVK/Environment/Castle, danh mục kích thước và hai ảnh đối chiếu.",
+      "accept": "Cổng và tháp gãy nhận ra ở P10. Không thấy khe xuyên trời giữa tường, trụ không chặn lối vào sân. Có thể quay lại từ P18 mà không vướng đống đá.",
+      "recovery": "Nếu cả vòm bị bít, bỏ khối va chạm bao trọn cửa và tạo khối riêng. Nếu hình bóng rối, bỏ đá nhỏ khỏi đường viền trước khi tăng sáng toàn cảnh.",
+      "refs": [
+        [
+          "Epic, FBX tĩnh và va chạm",
+          "https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine?lang=en-US"
+        ]
+      ]
+    },
+    {
+      "id": "A18",
+      "week": 7,
+      "days": 2.0,
+      "requires": [
+        "A03",
+        "A16"
+      ],
+      "app": "Blender và Unreal",
+      "title": "Làm rừng cổ thụ có đường nhìn rõ",
+      "inputs": "Nền đảo, hành lang đường đi, hai vị trí cây tạo khung ở P10. Tách bộ cây gần camera khỏi cây nền.",
+      "steps": [
+        {
+          "action": "Dựng ba dáng",
+          "how": "Tạo thân thẳng, thân nghiêng và thân chẻ đôi. Thu dần tiết diện lên cao, bẻ nhánh lớn trước nhánh nhỏ. Dùng hai cụm rễ bám mặt dốc, bổ sung hõm, gốc vặn và rêu ở phía ẩm."
+        },
+        {
+          "action": "Chuẩn bị lá",
+          "how": "Tạo cụm lá trên các mặt phẳng giao nhau, cắt biên gần alpha và đổi góc để tránh biến mất khi nhìn ngang. Đặt độ ảnh hưởng gió bằng màu đỉnh, 0 ở gốc, tăng dần lên ngọn. Thử một cụm trước."
+        },
+        {
+          "action": "Làm cỏ",
+          "how": "Tạo cỏ thấp, bụi cao và cỏ khô rạp theo gió. Đặt gốc lưới sát mặt đất. UV dùng atlas riêng. Thử vật liệu Masked hai mặt và kiểm tra viền lá trên nền trời sáng."
+        },
+        {
+          "action": "Đặt cây chính",
+          "how": "Đặt tay hai cây cổng rừng và ba cây ven đường dễ nhìn thấy. Chỉ bật va chạm đơn giản tại thân và rễ lớn. Tạo khoảng lùi để camera có thể co vào mà vẫn nhìn thấy vai."
+        },
+        {
+          "action": "Phủ nền",
+          "how": "Dùng Foliage Mode hoặc bản sao dùng chung lưới. Rải từ vành ngoài vào, chừa hành lang đường và khe nhìn ra biển. Giảm lớp lá và cành nhỏ ở LOD xa. So chuyển mức khi chạy."
+        }
+      ],
+      "output": "ForestKit.blend, 3 cây, 2 cụm rễ, 3 cụm cỏ, thiết lập Foliage và ảnh ngược sáng tại rừng và bìa.",
+      "accept": "Nhìn thấy đường từ chiều cao camera chơi. Rừng bao quanh trảng cỏ, không biến thành hàng cây đều. Không có cây lơ lửng, cỏ chặn capsule hoặc rễ lộ đáy ở lối chính.",
+      "recovery": "Nếu mất FPS khi nhìn qua tán, tắt từng nhóm lá, bóng và gió để đo lại. Thu nhỏ vùng trong suốt và giảm số lớp chồng trước khi giảm toàn bộ số cây.",
+      "refs": [
+        [
+          "Epic, Foliage Mode",
+          "https://dev.epicgames.com/documentation/en-us/unreal-engine/foliage-mode-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A19",
+      "week": 7,
+      "days": 1.0,
+      "requires": [
+        "A07",
+        "A16"
+      ],
+      "app": "Blender và Unreal",
+      "title": "Tạo và rải gươm giáo bị bỏ lại",
+      "inputs": "Bản sao mô hình kiếm hoặc lưới đơn giản hóa, tâm bãi thử P14 và tuyến đi thực tế. Không sửa trực tiếp SM_KiemVong.",
+      "steps": [
+        {
+          "action": "Tạo bốn mẫu",
+          "how": "Dựng một kiếm thẳng gỉ, một kiếm sứt gãy, một giáo dài và một giáo gãy cán. Giảm chi tiết phần chìm và chuôi xa. Tách kim loại, gỗ, da bằng mask để dùng chung bộ texture."
+        },
+        {
+          "action": "Đặt gốc",
+          "how": "Đặt pivot gần điểm cắm đất, định hướng nhất quán theo thân vũ khí. Kiểm tra trước bằng bốn bản mẫu ở nền dốc. Lưu riêng bản cắm và bản đổ nếu hướng đặt khác hẳn."
+        },
+        {
+          "action": "Tạo cụm",
+          "how": "Thử 6 cụm, mỗi cụm 8 món. Đặt phần lớn gần mép đồng, vài món dẫn mắt hướng về cổng. Xen cụm dày với cỏ trống. Dùng thứ tự hoặc seed cố định để dựng lại được."
+        },
+        {
+          "action": "Biến thiên",
+          "how": "Cho vũ khí nghiêng khoảng 5–25°, lún 10–30 cm và quay quanh trục. Dùng một vài giáo cao kèm dải vải phai màu làm điểm nhấn. Tránh lặp đều, mũi lơ lửng và chuôi biến mất hoàn toàn."
+        },
+        {
+          "action": "Giữ lối",
+          "how": "Xóa bản sao nằm trong bán kính 6 m quanh P14 và hành lang đường. Tắt va chạm cản người chơi cho vật trang trí nhỏ. Thử camera thấp và nhát chém ngang tại P14."
+        }
+      ],
+      "output": "WeaponsField.blend, 4 SM đạo cụ, placements.csv hoặc nhóm instance đã lưu cùng số lượng thực tế và ảnh toàn đồng.",
+      "accept": "40–70 vũ khí nhìn thấy theo cụm, không tính kiếm nhân vật. Còn vùng trống đường kính 12 m, không chặn đường. Phân biệt vũ khí hoen gỉ với kiếm đang cầm.",
+      "recovery": "Nếu thấy giống hàng rào, phá nhịp khoảng cách và giảm số giáo cao. Nếu đếm thiếu sau khi xóa vùng cấm, chuyển bản sao ra rìa thay vì thu hẹp bãi thử.",
+      "refs": [
+        [
+          "Epic, Foliage Mode",
+          "https://dev.epicgames.com/documentation/en-us/unreal-engine/foliage-mode-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A20",
+      "week": 7,
+      "days": 2.0,
+      "requires": [
+        "A11",
+        "A17",
+        "A18",
+        "A19"
+      ],
+      "app": "Painter và Unreal",
+      "title": "Sơn đá, gỗ, cỏ và kim loại cũ",
+      "inputs": "Bộ thành, rừng và vũ khí. Dùng cấu hình màu A03 và nguyên tắc bake A11. Tách bề mặt lặp khỏi đạo cụ có UV riêng.",
+      "steps": [
+        {
+          "action": "Dựng mẫu đá",
+          "how": "Tạo một mảng đá lặp có UV sạch. Vẽ lớp xám lạnh, biến thiên kích thước hạt, vết nứt và độ nhám. Thử lặp 3 × 3 để tìm mép nối. Nạp vào vật liệu đá dùng chung thay vì sơn độc lập mọi đoạn tường."
+        },
+        {
+          "action": "Sơn cổng",
+          "how": "Bake cổng có UV riêng. Tách mask bẩn, rêu và nước. Cho rêu tích ở chân, đất trong hốc và nước chảy từ gờ xuống. Trong UE trộn lớp lặp với mặt nạ riêng để giữ chi tiết khi nhìn gần."
+        },
+        {
+          "action": "Cây và nền",
+          "how": "Cho thớ gỗ đi dọc thân, rêu tập trung ở chân rễ. Tạo biến thể đất ẩm, đất khô và lá mục. Ở UE chuyển dần từ đường mòn sang bụi cỏ. Kiểm tra atlas lá có alpha, tránh mép trắng."
+        },
+        {
+          "action": "Vũ khí",
+          "how": "Dùng mask để phân biệt thép trần, gỉ và cán gỗ. Gỉ và gỗ phi kim, bề mặt xỉn hơn lưỡi nhân vật. Dùng chung một atlas cho bốn đạo cụ nếu độ nét cho phép."
+        },
+        {
+          "action": "Kiểm tra tái sử dụng",
+          "how": "Xuất cùng quy ước BC, N, ORM. Tạo MI_Rock, MI_Bark, MI_FieldSteel và MI_Leaves. Đổi một tham số rêu ở đúng MI cổng rồi kiểm tra không làm đổi giáp hoặc mọi tường."
+        }
+      ],
+      "output": "Các .spp môi trường, thư mục texture, bảng ánh xạ SM sang MI và ảnh gần, xa của cổng, cây và vũ khí.",
+      "accept": "Không có đường lặp rõ trên nền lớn. Rêu bám đúng chân và hốc, lá không viền sáng, thép trần khác gỉ. Không dùng riêng một bộ 4K cho từng viên đá hay cây lặp.",
+      "recovery": "Nếu mask lệch, kiểm tra kênh UV đang đọc và hệ số lặp. Nếu cả thành đổi khi chỉnh cổng, tách MI con. Nếu thiếu Painter, chuẩn bị tệp bake và ghi mục đang chờ, không đánh dấu đã sơn.",
+      "refs": [
+        [
+          "Adobe, mẫu xuất texture",
+          "https://experienceleague.adobe.com/en/docs/substance-3d/painter/using/getting-started/export/output-templates/default-output-templates/default-presets"
+        ],
+        [
+          "Adobe, thông số bake",
+          "https://experienceleague.adobe.com/en/docs/substance-3d/bakers/bakers-settings/common-parameters"
+        ]
+      ]
+    },
+    {
+      "id": "A21",
+      "week": 8,
+      "days": 3.0,
+      "requires": [
+        "A13",
+        "A15",
+        "A20"
+      ],
+      "app": "Unreal Engine 5.9",
+      "title": "Chốt ánh sáng sau mưa và chuyển động gió",
+      "inputs": "Cảnh đã gán vật liệu, nhân vật có tóc và kiếm, năm điểm chụp cố định. Mục tiêu là một thời điểm trong ngày.",
+      "steps": [
+        {
+          "action": "Dọn cảnh",
+          "how": "Ẩn khối thử và kiểm tra va chạm tạm còn sót. Lưu ảnh từ P01, P06, P10, P14, P18 cùng tiêu cự và hướng nhìn. Chọn P10 làm ảnh đối chiếu chính."
+        },
+        {
+          "action": "Dựng ánh sáng",
+          "how": "Bắt đầu với Directional Light, Sky Light và Sky Atmosphere. Đặt nắng xiên từ bên phải để bắt viền tháp và giáp. Tạm cố định phơi sáng khi cân vật liệu, sau đó giới hạn thích nghi để bước ra đồng không chói."
+        },
+        {
+          "action": "Tạo chiều sâu",
+          "how": "Thêm Exponential Height Fog nhẹ. Chỉ bật sương thể tích khi hiệu năng cho phép. Giữ chân cổng tách khỏi nền. Dùng vùng tối dưới tán để dẫn mắt ra đồng, không làm đen khuôn mặt."
+        },
+        {
+          "action": "Tạo gió",
+          "how": "Dùng một hướng gió chung cho cờ, ngọn cỏ và cụm lá. Nhân độ lệch theo màu đỉnh để gốc đứng yên. Thay pha giữa các cụm. Tắt thử hiệu ứng ở khoảng xa rồi so chất lượng và thời gian khung hình."
+        },
+        {
+          "action": "So khung hình",
+          "how": "Đi từ rừng ra đồng và quay lại. So trước, sau tại năm mốc với nhân vật trong hình. Chỉnh điểm sáng cạnh giáp, sương và cỏ theo từng ảnh. Xem tóc khi quay lưng về vùng sáng."
+        }
+      ],
+      "output": "LV_DaoVongKiem đã lưu, bộ thông số ánh sáng, năm cặp ảnh và một đoạn chuyển cảnh liên tục.",
+      "accept": "P10 thấy hai tháp lệch và cổng. Tóc tách khỏi cổ, kiếm không cháy trắng. Chuyển ra sáng không gây nháy, thân cây và chân cỏ không trượt khi có gió.",
+      "recovery": "Nếu mất chi tiết, khóa phơi sáng và tắt sương để tìm nguyên nhân trước. Nếu gió làm cây biến mất ở rìa khung, kiểm tra giới hạn biến dạng và vùng bao lưới, sau đó đo lại.",
+      "refs": [
+        [
+          "Epic, ánh sáng môi trường",
+          "https://dev.epicgames.com/documentation/unreal-engine/environmental-light-with-fog-clouds-sky-and-atmosphere-in-unreal-engine"
+        ],
+        [
+          "Epic, Foliage Mode",
+          "https://dev.epicgames.com/documentation/en-us/unreal-engine/foliage-mode-in-unreal-engine"
+        ]
+      ]
+    },
+    {
+      "id": "A22",
+      "week": 8,
+      "days": 2.0,
+      "requires": [
+        "A15",
+        "A21"
+      ],
+      "app": "Unreal Engine 5.9",
+      "title": "Ghép âm thanh và chạy liền mạch",
+      "inputs": "Các clip bước chân và chém, vùng bờ, rừng và đồng. Dùng âm thanh tự tạo hoặc có quyền sử dụng, ghi lại xuất xứ.",
+      "steps": [
+        {
+          "action": "Tách nhóm",
+          "how": "Chuẩn bị nền sóng, gió, lá, bước chân đất và đá, tiếng giáp và một tiếng vút kiếm. Ghi nguồn, điều kiện phân phối và tên tệp. Không thay âm thiếu bằng âm trích từ game tham chiếu."
+        },
+        {
+          "action": "Làm chuyển vùng",
+          "how": "Đặt nguồn sóng suy giảm theo khoảng cách tới bờ, gió mạnh hơn ở đồng, lá rõ ở rừng. Dùng vùng chồng hoặc nội suy âm lượng để đổi dần. Nghe hai chiều qua ranh giới."
+        },
+        {
+          "action": "Đồng bộ bước",
+          "how": "Đặt Notify ở thời điểm mỗi chân chạm đất. Trace ngắn xuống dưới chân, bỏ qua chính nhân vật, lấy loại Physical Material để chọn đất hoặc đá. Có âm mặc định nếu không đọc được mặt nền."
+        },
+        {
+          "action": "Đồng bộ kiếm",
+          "how": "Dùng Notify đã đặt ở A15. Chọn âm tại vị trí bàn tay hoặc vũ khí. Kiểm tra chỉ có một nơi phát tiếng chém. Tiếng giáp nhẹ hơn tiếng kiếm. Ngắt đòn trước mốc phát thì không có tiếng vút."
+        },
+        {
+          "action": "Chạy liền",
+          "how": "Đi từ bờ qua năm điểm, đứng yên ở mỗi vùng, chém ở P14, quay lại rừng. Nghe tiếng lặp khi đứng, tiếng dội kép và khoảng im bất thường. Xem lại vai, tóc và camera trong chính đoạn ghi."
+        }
+      ],
+      "output": "Âm thanh trong /Game/DVK/Audio, audio_sources.csv, clip có tiếng, danh sách Notify và ghi chú thay đổi theo vùng.",
+      "accept": "Chuyển vùng êm, bước khớp chân, một tiếng vút cho một đòn qua điểm nhanh. Không có bước chân lặp khi đứng. Mỗi tệp âm có nguồn được ghi nhận.",
+      "recovery": "Nếu phát hai tiếng, kiểm tra sự kiện trùng giữa Blueprint và Montage. Nếu thiếu tệp có quyền sử dụng, ghi BLOCKED cho phần âm cần thay và tiếp tục các bài thử hình ảnh độc lập.",
+      "refs": [
+        [
+          "Epic, Anim Notify",
+          "https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine"
+        ],
+        [
+          "Epic, tiếng bước chân",
+          "https://dev.epicgames.com/documentation/unreal-engine/artist-11-add-footstep-sounds-to-a-character"
+        ]
+      ]
+    },
+    {
+      "id": "A23",
+      "week": 9,
+      "days": 1.0,
+      "requires": [
+        "A22"
+      ],
+      "app": "Unreal Engine 5.9",
+      "title": "Đóng gói bản Windows để kiểm thử",
+      "inputs": "Dự án UE 5.9 đã lưu, map chính, bản ghi phiên bản nguồn, Windows SDK và cấu hình đóng gói có trên máy phát triển.",
+      "steps": [
+        {
+          "action": "Kiểm tra công cụ",
+          "how": "Kiểm tra khả năng tạo bản Windows và SDK đang được UE nhận diện. Ghi cấu hình máy, phiên bản engine và plugin bắt buộc lúc chạy. Không đưa công cụ MCP chỉ dùng trong Editor vào logic lúc chơi."
+        },
+        {
+          "action": "Cố định điểm vào",
+          "how": "Trong Project Settings / Maps & Modes đặt Game Default Map là LV_DaoVongKiem. So lại GameMode, PlayerStart và Default Pawn. Đảm bảo map nằm trong danh sách đóng gói nếu dự án giới hạn map."
+        },
+        {
+          "action": "Kiểm tra tham chiếu",
+          "how": "Compile các Blueprint đã đổi, lưu tài nguyên và chạy Map Check. Kiểm tra asset gọi bằng đường dẫn mềm hay nạp động phải có trong bản cook. Gỡ phụ thuộc vào thư mục Test sau khi thay bằng asset thật."
+        },
+        {
+          "action": "Tạo bản chạy",
+          "how": "Chọn Windows, cấu hình Development để đo hiệu năng. Package vào thư mục Builds/Win64/<build_id> mới. Lưu log, cấu hình và mã phiên bản. Không ghi đè bản chạy ổn định gần nhất."
+        },
+        {
+          "action": "Thử tách biệt",
+          "how": "Đóng Editor, chép toàn bộ thư mục kết quả vào nơi sạch. Mở file chạy, xác minh đúng vị trí bờ đá. Thử di chuyển, âm thanh, tóc, vung kiếm và Esc. Mở lại lần hai."
+        }
+      ],
+      "output": "Thư mục bản chạy đầy đủ, build_manifest.json, log đóng gói và ảnh màn hình khởi động không có Editor.",
+      "accept": "Hai lần mở sạch đều vào đúng map, chỉ có một pawn và một kiếm. Không có lỗi thiếu asset quan trọng, tệp nguồn Blender và Painter không cần nằm cạnh bản chạy.",
+      "recovery": "Nếu màn hình đen, xem Game Default Map và log cook. Nếu thiếu SDK hoặc không có máy Windows phù hợp, để BLOCKED, ghi thao tác cần chạy trên máy build. Không dùng kết quả Play In Editor để thay thế.",
+      "refs": [
+        [
+          "Epic, đóng gói",
+          "https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?lang=en-US"
+        ]
+      ]
+    },
+    {
+      "id": "A24",
+      "week": 9,
+      "days": 2.0,
+      "requires": [
+        "A23"
+      ],
+      "app": "UE và phân tích dữ liệu",
+      "title": "Đo tốc độ khung hình tại ba vị trí",
+      "inputs": "Bản Development A23, máy đích có ghi cấu hình, công cụ đo thời gian từng khung hình và tools/frame_stats.py.",
+      "steps": [
+        {
+          "action": "Cố định điều kiện",
+          "how": "Ghi CPU, GPU, RAM, hệ điều hành, build, 1920 × 1080, High, độ phân giải render nội bộ, giới hạn FPS và VSync. Tắt tạo khung hình bổ sung khi đo tốc độ gốc. Ghi mọi sai khác với cấu hình dự kiến."
+        },
+        {
+          "action": "Lấy mẫu",
+          "how": "Tại P06, P14 và P18, chờ tải ổn 10 giây rồi ghi ít nhất 30 giây thực mỗi nơi. Giữ hướng máy nhất quán. Quay một lượt đi liền tuyến riêng để kiểm tra giật lúc tải."
+        },
+        {
+          "action": "Chuẩn hóa CSV",
+          "how": "Chọn thời lượng của từng frame, không dùng riêng thời gian GPU hoặc FPS trung bình theo giây. Quy đổi ra ms một lần, dùng dấu chấm thập phân và cột frame_ms. Mỗi điểm một tệp, giữ cả dữ liệu gốc."
+        },
+        {
+          "action": "Phân tích",
+          "how": "Chạy tools/frame_stats.py cho từng tệp. So FPS trung bình và P95. Nếu một điểm chậm, đo luồng game, render và GPU. Lần lượt thử tắt bóng lá, gió, sương, tóc hoặc giảm số cụm vật thể để tìm nguyên nhân."
+        },
+        {
+          "action": "Đo lại",
+          "how": "Chỉ đổi một nhóm mỗi lần. Đóng gói bản mới nếu thay asset hoặc mặc định. Lặp cùng ba điểm, lưu ảnh chất lượng trước và sau. Tách kết quả theo build, không gộp các máy hoặc các vị trí."
+        }
+      ],
+      "output": "Ba CSV gốc và ba CSV chuẩn hóa, perf.json, ảnh thiết lập, bảng số đo và kết luận đạt, không đạt hoặc chưa có máy đích.",
+      "accept": "Mục tiêu đề xuất trên máy đã chốt là trung bình ít nhất 60 FPS và P95 không quá 16,7 ms tại từng điểm. Chỉ ghi đạt khi mẫu đủ dài. Lưu cả đỉnh trễ để rà giật ngắn.",
+      "recovery": "Nếu chưa biết máy đích, báo số đo tham khảo và để tiêu chí hiệu năng chờ xác nhận. Nếu thiếu dữ liệu từng frame, thu lại, không suy ra P95 từ FPS trung bình. A25 vẫn có thể thử chức năng.",
+      "refs": [
+        [
+          "Epic, Timing Insights",
+          "https://dev.epicgames.com/documentation/unreal-engine/timing-insights-in-unreal-engine?application_version=5.9"
+        ]
+      ]
+    },
+    {
+      "id": "A25",
+      "week": 9,
+      "days": 2.0,
+      "requires": [
+        "A23"
+      ],
+      "app": "Kiểm thử bản chạy",
+      "title": "Kiểm tra hồi quy và phân loại lỗi",
+      "inputs": "Bản chạy có mã build từ A23, bảng nghiệm thu cuối tài liệu và mẫu templates/test_log.csv. Chạy độc lập với phép đo hiệu năng.",
+      "steps": [
+        {
+          "action": "Thử đường đi",
+          "how": "Khởi động mới và đi từ P01 đến P18 rồi quay lại ba lần. Thử đi sát thân cây, rìa đá, mép gươm và trụ cổng. Ghi tọa độ nếu mắc kẹt. Đo thời gian đi thẳng riêng với dừng ngắm."
+        },
+        {
+          "action": "Thử điều khiển",
+          "how": "Di chuyển chéo, giữ và nhả Shift, xoay máy 360° ở ba chỗ hẹp. Thử 10 nhát đứng, 10 nhát khi di chuyển, giữ chuột 3 giây và bấm liên tục. Kiểm tra cả nhịp âm thanh."
+        },
+        {
+          "action": "Thử nhân vật",
+          "how": "Ghi cận cảnh gáy và tay khi quay, nhìn lên, đi và chém ngược sáng. Kiểm tra tóc, giáp, dây xích, gấu váy, điểm cầm và chân. So góc máy chơi với ảnh trước khi giảm hình học."
+        },
+        {
+          "action": "Ghi lỗi tái hiện",
+          "how": "Dùng một dòng cho mỗi trường hợp. Ghi build, bước làm, mong đợi, thực tế, tần suất, ảnh và việc cần mở lại. P0 là không mở được hoặc văng game. P1 là mất điều khiển, hỏng tuyến hoặc mất chức năng chính. P2 là lỗi phụ."
+        },
+        {
+          "action": "Thử lại",
+          "how": "Sau khi sửa, chạy đúng bước gây lỗi và các trường hợp liên quan. Nếu thay rig, kiểm lại tóc, kiếm và chuyển động. Nếu thay map, kiểm tra điểm spawn và đóng gói. Ghi rõ trường hợp nào chưa thử."
+        }
+      ],
+      "output": "test_log.csv, defects.md, ảnh hoặc clip cho từng lỗi, mã bản đã sửa và kết quả thử lại.",
+      "accept": "Chạy đủ ba vòng, đủ 20 đòn cách quãng và các trường hợp bấm dồn. Không còn P0 hoặc P1. P2 có mô tả và mức ảnh hưởng. Chưa thử thì để NOT_RUN.",
+      "recovery": "Nếu lỗi chỉ xuất hiện ở bản đóng gói, so log, map và tài nguyên cook. Giữ bản lỗi để tái hiện, không đánh dấu đã sửa nếu mới chạy lại trong Editor.",
+      "refs": []
+    },
+    {
+      "id": "A26",
+      "week": 10,
+      "days": 5.0,
+      "requires": [
+        "A24",
+        "A25"
+      ],
+      "app": "Điều phối và bàn giao",
+      "title": "Dùng thời gian dự phòng và chốt bản giao",
+      "inputs": "Bản Windows đã đo, báo cáo A24, A25 và nguồn các tài nguyên. Năm ngày này gồm sửa phát sinh và bàn giao, không dành cho tính năng mới.",
+      "steps": [
+        {
+          "action": "Đối chiếu",
+          "how": "Kiểm tra mã build trong báo cáo hiệu năng, thử chức năng và thư mục bàn giao. Nếu khác, xác định phần thay đổi. Đóng gói lại và lặp các phép thử chịu ảnh hưởng trên cùng một bản cuối."
+        },
+        {
+          "action": "Ưu tiên sửa",
+          "how": "Dùng dự phòng cho lỗi khởi động, mất điều khiển, tóc xuyên cổ, kiếm trượt tay và hiệu năng. Nếu thiếu thời gian, giảm chi tiết nền xa trước. Không bỏ tóc búi, nhát chém hoặc tuyến rừng tới thành."
+        },
+        {
+          "action": "Chuẩn bị nguồn",
+          "how": "Gom .blend, FBX, .spp, texture, dự án UE với Config, Content, .uproject, Source và plugin cần thiết nếu có. Loại cache tạm. Lưu danh sách phụ thuộc, phiên bản và tài nguyên cần cài riêng theo giấy phép."
+        },
+        {
+          "action": "Đóng bộ chạy",
+          "how": "Giữ toàn bộ thư mục Windows, README tiếng Việt với cách mở, điều khiển, cấu hình đã thử và giới hạn. Tách khỏi nguồn. Chỉ đưa các tài nguyên được phép phân phối vào gói dự kiến chia sẻ."
+        },
+        {
+          "action": "Xác minh",
+          "how": "Mở bản giao từ thư mục sạch. Kiểm tra nguồn trên bản sao bằng cách mở map và rà tham chiếu hỏng. Lưu mã nhận dạng, tổng số tệp, nhật ký và báo cáo. Không tự xuất bản hoặc gửi ra ngoài."
+        }
+      ],
+      "output": "Delivery/<build_id>/Game, Source, Docs, manifest.json, kết quả kiểm thử, số đo ba điểm và danh sách giới hạn còn lại.",
+      "accept": "Bản chạy mở độc lập. Báo cáo và bản giao dùng cùng mã build, nguồn tìm lại được. Không còn P0 hoặc P1. Mọi thay đổi so với mục tiêu được ghi rõ và được chấp thuận nếu làm đổi phạm vi.",
+      "recovery": "Nếu có phần chưa đạt, giữ nhãn bản thử, nêu việc bị chặn và minh chứng. Không đổi tên bản chưa kiểm tra thành bản hoàn tất. Giữ bản ổn định trước đó để có thể phục hồi.",
+      "refs": [
+        [
+          "Epic, đóng gói",
+          "https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?lang=en-US"
+        ]
+      ]
+    }
+  ]
+}

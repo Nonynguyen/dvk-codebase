@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graph: Đảo Vọng Kiếm</title>
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;overflow:hidden;background:#1e1e1e;color:#dadada;font:13px "Segoe UI",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#top{position:fixed;left:12px;top:12px;display:flex;align-items:center;gap:12px}
+#q{font:inherit;color:inherit;width:220px;padding:6px 10px;background:#262626;border:1px solid #3a3a3a;border-radius:5px}
+#q:focus{outline:1px solid #a68af9;border-color:#a68af9}
+label{color:#999;cursor:pointer;user-select:none}input[type=checkbox]{accent-color:#8a6cf0;vertical-align:-2px}
+#info{position:fixed;left:14px;bottom:12px;color:#999}
+</style></head><body><canvas id="c"></canvas>
+<div id="top"><input id="q" type="search" placeholder="Tìm node" aria-label="Tìm node"><label><input type="checkbox" id="col"> Màu theo khu</label></div>
+<div id="info" aria-live="polite"></div>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),N=D.n.length,E=D.e,F=n=>new Float64Array(n);
+const X=F(N),Y=F(N),VX=F(N),VY=F(N),deg=F(N),R=F(N),adj=Array.from({length:N},()=>new Set());
+for(const[a,b]of E){deg[a]++;deg[b]++;adj[a].add(b);adj[b].add(a)}
+const COL=['#e0705a','#56b08a','#d3a550','#5f93d8','#c9c4b0','#c874a4','#7d7d7d'],GREY='#b3b3b3',HOT='#a68af9',BG=[30,30,30];
+const seen={};
+for(let i=0;i<N;i++){R[i]=2.6+Math.sqrt(deg[i])*.85;const c=D.n[i][3],k=seen[c]=(seen[c]||0)+1,r=62*Math.sqrt(c+.5),a=c*2.39996,q=7*Math.sqrt(k),b=k*2.39996;
+  X[i]=(deg[i]?r:1300)*Math.cos(a)+q*Math.cos(b);Y[i]=(deg[i]?r:1300)*Math.sin(a)+q*Math.sin(b)}
+
+/* mo phong luc: day keo, node day nhau (Barnes-Hut), hut nhe ve tam */
+const LS=E.map(([a,b])=>1/Math.min(deg[a],deg[b])),LB=E.map(([a,b])=>deg[a]/(deg[a]+deg[b]));
+const MAX=N*6,ch=new Int32Array(MAX*4),ms=F(MAX),mx=F(MAX),my=F(MAX),stack=new Int32Array(512),ssz=F(512);
+let alpha=1,target=0;
+function tree(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<N;i++){x0=Math.min(x0,X[i]);x1=Math.max(x1,X[i]);y0=Math.min(y0,Y[i]);y1=Math.max(y1,Y[i])}
+  const S=Math.max(x1-x0,y1-y0)+1;let n=1;ch.fill(0,0,4);ms[0]=mx[0]=my[0]=0; // con: 0 trong, >0 o, <0 la (-i-1)
+  for(let i=0;i<N;i++){let c=0,x=x0,y=y0,s=S,d=0;for(;;){ms[c]++;mx[c]+=X[i];my[c]+=Y[i];s/=2;const qx=X[i]>=x+s?1:0,qy=Y[i]>=y+s?1:0,k=c*4+qx+qy*2,v=ch[k];x+=qx*s;y+=qy*s;
+      if(!v){ch[k]=-i-1;break}
+      if(v<0){if(++d>22||n>=MAX)break;const j=-v-1;ch.fill(0,n*4,n*4+4);ms[n]=1;mx[n]=X[j];my[n]=Y[j];const h=s/2;ch[n*4+(X[j]>=x+h?1:0)+(Y[j]>=y+h?2:0)]=v;ch[k]=n;c=n++}
+      else{c=v;d++}}}
+  return S}
+function tick(){alpha+=(target-alpha)*.0228;
+  for(let i=0;i<E.length;i++){const[a,b]=E[i];let x=X[b]+VX[b]-X[a]-VX[a],y=Y[b]+VY[b]-Y[a]-VY[a];const l=Math.sqrt(x*x+y*y)||.01,k=(l-34)/l*alpha*LS[i];x*=k;y*=k;VX[b]-=x*LB[i];VY[b]-=y*LB[i];VX[a]+=x*(1-LB[i]);VY[a]+=y*(1-LB[i])}
+  const S=tree(),Q=-62*alpha;
+  for(let i=0;i<N;i++){let sp=1,ax=0,ay=0;stack[0]=0;ssz[0]=S;while(sp){const c=stack[--sp],s=ssz[sp];const x=mx[c]/ms[c]-X[i],y=my[c]/ms[c]-Y[i],l=x*x+y*y;
+      if(s*s<l*.9){const f=Q*ms[c]/l;ax+=x*f;ay+=y*f;continue}
+      for(let k=c*4;k<c*4+4;k++){const v=ch[k];if(v>0){stack[sp]=v;ssz[sp++]=s/2}else if(v<0&&-v-1!==i){const j=-v-1,dx=X[j]-X[i],dy=Y[j]-Y[i],m=Math.max(dx*dx+dy*dy,30);ax+=dx*Q/m;ay+=dy*Q/m}}}
+    VX[i]+=ax-X[i]*.045*alpha;VY[i]+=ay-Y[i]*.045*alpha}
+  for(let i=0;i<N;i++){if(drag&&drag.i===i){X[i]=drag.x;Y[i]=drag.y;VX[i]=VY[i]=0;continue}VX[i]*=.62;VY[i]*=.62;X[i]+=VX[i];Y[i]+=VY[i]}}
+
+/* ve */
+let follow=-1,W,H,z=.3,cx=0,cy=0,tz=.3,tx=0,ty=0,auto=true,hov=-1,sel=-1,drag=null,g0=null,fade=0,foc=-1,hits=null,dirty=true;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;dirty=true}size();addEventListener('resize',size);
+function fit(){follow=-1;const a=Array.from(X,(x,i)=>Math.max(Math.abs(x)/W,Math.abs(Y[i])/H)).sort((p,q)=>p-q);tz=.46/a[N*.99|0];tx=ty=0}
+const mix=(h,t)=>{const c=[1,3,5].map((k,i)=>Math.round(parseInt(h.slice(k,k+2),16)*t+BG[i]*(1-t)));return`rgb(${c})`};
+const wx=x=>(x-W/2)/z+cx,wy=y=>(y-H/2)/z+cy;
+function draw(){const d=devicePixelRatio||1;g.setTransform(1,0,0,1,0,0);g.fillStyle='#1e1e1e';g.fillRect(0,0,cv.width,cv.height);
+  g.setTransform(d*z,0,0,d*z,d*(W/2-cx*z),d*(H/2-cy*z));const near=foc>=0?adj[foc]:null,on=i=>hits?hits.has(i):i===foc||near.has(i),dim=1-.82*fade;
+  g.lineWidth=Math.max(.6/z,.5);g.strokeStyle=mix('#8a8a8a',.36*(1-.7*fade));g.beginPath();for(const[a,b]of E){g.moveTo(X[a],Y[a]);g.lineTo(X[b],Y[b])}g.stroke();
+  if(near&&fade>.02){g.strokeStyle=HOT;g.globalAlpha=fade;g.lineWidth=Math.max(1/z,.8);g.beginPath();for(const b of near){g.moveTo(X[foc],Y[foc]);g.lineTo(X[b],Y[b])}g.stroke();g.globalAlpha=1}
+  const focus=(near||hits)&&fade>.02,col=$('#col').checked,B=new Map(),mn=1.6/z;
+  for(let i=0;i<N;i++){const o=!focus||on(i),k=(col?D.n[i][2]:-1)+(o?'':'d');if(!B.has(k))B.set(k,[]);B.get(k).push(i)}
+  for(const[k,l]of[...B].sort((a,b)=>String(b[0]).endsWith('d')-String(a[0]).endsWith('d'))){const base=parseInt(k)<0?GREY:COL[parseInt(k)];g.fillStyle=String(k).endsWith('d')?mix(base,dim):base;g.beginPath();for(const i of l){const r=Math.max(R[i],mn);g.moveTo(X[i]+r,Y[i]);g.arc(X[i],Y[i],r,0,6.2832)}g.fill()}
+  if(foc>=0){g.fillStyle=HOT;g.beginPath();g.arc(X[foc],Y[foc],Math.max(R[foc],3/z)*(1+.15*fade),0,6.2832);g.fill()}
+  g.setTransform(d,0,0,d,0,0);g.textAlign='center';g.fillStyle='#dadada';
+  const name=(i,a,px=12)=>{const x=(X[i]-cx)*z+W/2,y=(Y[i]-cy)*z+H/2;if(a<.03||x<-80||x>W+80||y<-20||y>H+20)return;g.font=px+'px "Segoe UI",sans-serif';g.globalAlpha=a;g.fillText(D.n[i][0].slice(0,42),x,y+Math.max(R[i]*z,3)+px+2)};
+  for(let i=0;i<N;i++){if(i===foc)continue;const a=Math.min(1,Math.max(0,(R[i]*z-7)/5));if(focus)name(i,on(i)?(hits||near.size<30?Math.max(a,hits&&hits.size>40?0:fade):a):a*(1-fade)*.5);else name(i,a)}
+  if(foc>=0)name(foc,1,14);g.globalAlpha=1}
+function frame(){const moving=alpha>.004||target>0||drag;if(moving)tick();if(auto&&alpha>.05)fit();if(follow>=0){tx=X[follow];ty=Y[follow]}
+  const f=hov>=0?hov:sel;if(f>=0)foc=f;const want=f>=0||hits?1:0;const p=[z,cx,cy,fade];fade+=(want-fade)*.18;if(!want&&fade<.02){fade=0;foc=-1}else if(f<0&&hits)foc=-1;
+  z*=Math.pow(tz/z,.2);cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;
+  if(moving||dirty||Math.abs(p[0]/z-1)>1e-4||Math.abs(p[1]-cx)+Math.abs(p[2]-cy)>.01/z||Math.abs(p[3]-fade)>.002){dirty=false;draw()}
+  requestAnimationFrame(frame)}
+
+/* thao tac */
+function info(){const i=hov>=0?hov:sel;$('#info').textContent=i<0?'':`${D.n[i][1]||'Thư viện ngoài'}  (${adj[i].size} liên kết)`;cv.style.cursor=hov>=0?'pointer':'default'}
+function pick(x,y){x=wx(x);y=wy(y);let b=-1,m=1e9;for(let i=0;i<N;i++){const d=Math.hypot(X[i]-x,Y[i]-y)-Math.max(R[i],1.6/z);if(d<4/z&&d<m){m=d;b=i}}return b}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const i=pick(e.clientX,e.clientY);g0={x:e.clientX,y:e.clientY,i,m:0};auto=false;follow=-1};
+cv.onpointermove=e=>{const x=e.clientX,y=e.clientY;if(!g0){const h=pick(x,y);if(h!==hov){hov=h;info();dirty=true}return}
+  g0.m+=Math.abs(x-g0.x)+Math.abs(y-g0.y);if(g0.i>=0){if(g0.m>3){drag={i:g0.i,x:wx(x),y:wy(y)};target=.25;alpha=Math.max(alpha,.12)}}else{tx-=(x-g0.x)/z;ty-=(y-g0.y)/z;cx=tx;cy=ty;dirty=true}g0.x=x;g0.y=y};
+cv.onpointerup=cv.onpointercancel=()=>{if(g0&&g0.m<=3){sel=g0.i===sel?-1:g0.i;info();dirty=true}g0=null;drag=null;target=0};
+cv.onpointerleave=()=>{if(!g0){hov=-1;info()}};
+cv.addEventListener('wheel',e=>{e.preventDefault();auto=false;follow=-1;const n=Math.min(8,Math.max(.05,tz*Math.exp(-e.deltaY*.0015))),a=e.clientX-W/2,b=e.clientY-H/2;tx+=a/tz-a/n;ty+=b/tz-b/n;tz=n},{passive:false});
+cv.ondblclick=e=>{if(pick(e.clientX,e.clientY)<0)fit()};
+$('#col').onchange=()=>dirty=true;
+$('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();hits=q.length>1?new Set(D.n.flatMap((n,i)=>n[0].toLowerCase().includes(q)?[i]:[])):null;sel=-1;dirty=true;$('#info').textContent=hits?hits.size+' node khớp':''};
+$('#q').onkeydown=e=>{if(e.key==='Escape'){e.target.value='';e.target.oninput(e)}if(e.key==='Enter'&&hits?.size){const q=e.target.value.trim().toLowerCase();sel=[...hits].sort((a,b)=>(D.n[b][0].toLowerCase()===q)-(D.n[a][0].toLowerCase()===q)||deg[b]-deg[a])[0];hits=null;auto=false;follow=sel;tz=Math.max(tz,1.2);info();dirty=true}};
+frame();
+</script></body></html>

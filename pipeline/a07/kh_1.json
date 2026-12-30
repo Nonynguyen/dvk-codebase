@@ -1,0 +1,232 @@
+{
+ "buoc": [
+  {
+   "nguoi": {
+    "vt": "P18",
+    "yaw": 100,
+    "pitch": -4
+   },
+   "lenh": [
+    "EnableCheats",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor",
+    "summon /Script/Engine.StaticMeshActor"
+   ],
+   "cho": 5
+  },
+  {
+   "thuoc": true,
+   "cho": 2
+  },
+  {
+   "cam_kiem": [
+    [
+     20,
+     190,
+     50
+    ],
+    [
+     8,
+     0,
+     50
+    ],
+    50
+   ],
+   "cho": 2.5,
+   "anh": "kit/reports/A07/03/choi_toan.png"
+  },
+  {
+   "cam_kiem": [
+    [
+     30,
+     62,
+     8
+    ],
+    [
+     6,
+     0,
+     4
+    ],
+    42
+   ],
+   "cho": 2.5,
+   "anh": "kit/reports/A07/03/choi_tay.png"
+  },
+  {
+   "cam_kiem": [
+    [
+     12,
+     55,
+     80
+    ],
+    [
+     2,
+     0,
+     75
+    ],
+    40
+   ],
+   "cho": 2.5,
+   "anh": "kit/reports/A07/03/choi_luoi.png"
+  },
+  {
+   "sang": {
+    "sun_xoay": [
+     -45,
+     -80
+    ],
+    "sun": {
+     "intensity": 3,
+     "light_color": [
+      255,
+      255,
+      255
+     ]
+    },
+    "troi": {
+     "intensity": 3,
+     "light_color": [
+      255,
+      255,
+      255
+     ]
+    },
+    "suong": {
+     "fog_density": 0
+    },
+    "suong_2": {
+     "fog_density": 0
+    },
+    "hau_ky": {
+     "auto_exposure_bias": 0,
+     "color_saturation": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_contrast": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "white_temp": 6500,
+     "vignette_intensity": 0,
+     "bloom_intensity": 0
+    },
+    "vom_troi": {
+     "Toi": [
+      0.2,
+      0.2,
+      0.2,
+      1
+     ],
+     "Sang": [
+      0.5,
+      0.5,
+      0.5,
+      1
+     ],
+     "Chan": [
+      0.35,
+      0.35,
+      0.35,
+      1
+     ],
+     "Am": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "cho": 6
+  },
+  {
+   "cam_kiem": [
+    [
+     20,
+     190,
+     50
+    ],
+    [
+     8,
+     0,
+     50
+    ],
+    50
+   ],
+   "cho": 2.5,
+   "anh": "kit/reports/A07/03/trung_tinh_toan.png"
+  },
+  {
+   "cam_kiem": [
+    [
+     30,
+     62,
+     8
+    ],
+    [
+     6,
+     0,
+     4
+    ],
+    42
+   ],
+   "cho": 2.5,
+   "anh": "kit/reports/A07/03/trung_tinh_tay.png"
+  },
+  {
+   "cam_kiem": [
+    [
+     12,
+     55,
+     80
+    ],
+    [
+     2,
+     0,
+     75
+    ],
+    40
+   ],
+   "cho": 2.5,
+   "anh": "kit/reports/A07/03/trung_tinh_luoi.png"
+  },
+  {
+   "cam_kiem": [
+    [
+     20,
+     -190,
+     50
+    ],
+    [
+     8,
+     0,
+     50
+    ],
+    50
+   ],
+   "cho": 2.5,
+   "anh": "kit/reports/A07/03/trung_tinh_toan_sau.png"
+  }
+ ],
+ "cho_dau": 8,
+ "toi_da_s": 130,
+ "thuoc_x": 20
+}

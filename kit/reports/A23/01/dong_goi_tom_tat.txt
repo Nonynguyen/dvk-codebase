@@ -1,0 +1,15 @@
+co khoa dong_goi 01:18:52
+--- Config/DefaultGame.ini
++++ Config/DefaultGame.ini
+@@ -15,0 +16 @@
+++DirectoriesToNeverCook=(Path="/ToolsetRegistry")
+DA GHI ['Config/DefaultGame.ini'] sao luu pipeline/dong_goi/sao_luu/20261224_011852
+bien dich ma 0, 2 s
+cook va dong goi ma 0, 51 s
+      1 LogCook: Display: Packages Cooked: 10, Packages Incrementally Skipped: 750, Packages Skipped by Platform: 7, Total Packages: 767
+      1 LogCook: Display: INCREMENTAL COOK: Global settings are still valid. Keeping previously cooked packages for platform Windows and cooking only packages that have been modified.
+      1 LogCook: Display: INCREMENTAL COOK DEPENDENCIES: Enabled. Incremental Cook Dependencies are enabled in Editor.ini:[CookSettings]:LegacyIterative=false.
+      1 BUILD SUCCESSFUL
+      1 AutomationTool exiting with ExitCode=0 (Success)
+{'build_id': 'dvk_20261224_0118_deve', 'tao_luc': '2026-12-24T01:19:46+0700', 'cau_hinh': 'Development', 'nen_tang': 'Win64', 'engine': '5.9.0', 'engine_changelist': 61469031, 'phien_ban': '0.1.0', 'map_mac_dinh': '/Game/DVK/V2/Maps/LV_DaoVongKiem_V2', 'nguon_doi_luc_cook': False, 'giay_bien_dich': 2, 'giay_cook_dong_goi': 51, 'loi_cook': 0, 'canh_bao_cook': 2, 'tong_tep': 43, 'tong_byte': 993793146, 'chay': 'Windows/DaoVongKiem.exe'}
+XONG Build/dvk_20261224_0118_deve

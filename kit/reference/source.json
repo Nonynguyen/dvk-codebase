@@ -1,0 +1,36 @@
+{
+  "file": "hair test.blend",
+  "sha256": "caa98201687e757e73255dc64c4f1ef5e1fe20aa6a0d640670380b0bc53e7392",
+  "saved_in": "5.2",
+  "total_mesh_data": 130,
+  "curve_objects": 199,
+  "materials": 17,
+  "armature_object_found": false,
+  "unpacked_images": [
+    "armor downper_normal.png",
+    "armor_normal_normal.png",
+    "body_body1_normal.png",
+    "body_head_normal.png",
+    "clothes_normal.png",
+    "HairTexture_alpha.png",
+    "HairTexture_ambientOcclusion.png",
+    "HairTexture_colorBlond.png",
+    "HairTexture_depth.png",
+    "HairTexture_normal.png",
+    "nam_hair_texture_albedo.jpg",
+    "nam_hair_texture_alpha.jpg",
+    "nam_hair_texture_ambient.jpg",
+    "nam_hair_texture_normal.jpg",
+    "PK_normal.png"
+  ],
+  "buns_curve_counts": {
+    "hair bui": 14,
+    "hair bui 2": 25,
+    "hair bui 3": 8
+  },
+  "scope": "Raw stored mesh data before modifiers. Collection only. Check again in Blender.",
+  "mesh_count_in_Collection": 64,
+  "base_triangles_in_Collection": 378076,
+  "chain_meshes": 11,
+  "chain_triangles": 288576
+}

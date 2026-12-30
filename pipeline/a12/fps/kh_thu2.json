@@ -1,0 +1,110 @@
+{
+ "ten": "thu2",
+ "ra": "kit/reports/U1/01/so_do",
+ "bien": [
+  "r.Shadow.Virtual.ResolutionLodBiasDirectional",
+  "r.Shadow.RadiusThreshold",
+  "r.Shadow.Virtual.NonNanite.IncludeInCoarsePages",
+  "r.Shadow.Virtual.SMRT.RayCountDirectional",
+  "r.Shadow.Virtual.MaxPhysicalPages",
+  "r.Shadow.Virtual.Clipmap.WPODisableDistance.LodBias",
+  "r.VolumetricFog.GridPixelSize",
+  "r.Lumen.ScreenProbeGather.DownsampleFactor",
+  "r.Lumen.TraceMeshSDFs.Allow",
+  "r.TSR.History.ScreenPercentage",
+  "r.ScreenPercentage",
+  "r.ForceLODShadow",
+  "foliage.LODDistanceScale",
+  "r.Lumen.Reflections.DownsampleFactor",
+  "r.VolumetricCloud",
+  "r.Lumen.HardwareRayTracing",
+  "r.RayTracing",
+  "r.ShadowQuality"
+ ],
+ "tu": [
+  "P07",
+  1000
+ ],
+ "toi_da_s": 180,
+ "buoc": [
+  {
+   "ten": "goc_1",
+   "dung": 2.5,
+   "di": 7
+  },
+  {
+   "ten": "khong_trang_tho",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.Shadow.Virtual.NonNanite.IncludeInCoarsePages 0"
+   ]
+  },
+  {
+   "ten": "bong_lod1",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.ForceLODShadow 1"
+   ]
+  },
+  {
+   "ten": "tia_bong_4",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.Shadow.Virtual.SMRT.RayCountDirectional 4"
+   ]
+  },
+  {
+   "ten": "suong_16",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.VolumetricFog.GridPixelSize 16"
+   ]
+  },
+  {
+   "ten": "goc_2",
+   "dung": 2.5,
+   "di": 7
+  },
+  {
+   "ten": "lumen_24",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.Lumen.ScreenProbeGather.DownsampleFactor 24"
+   ]
+  },
+  {
+   "ten": "lumen_khong_sdf_luoi",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.Lumen.TraceMeshSDFs.Allow 0"
+   ]
+  },
+  {
+   "ten": "tsr_100",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.TSR.History.ScreenPercentage 100"
+   ]
+  },
+  {
+   "ten": "ty_le_67",
+   "dung": 2.5,
+   "di": 7,
+   "lenh": [
+    "r.ScreenPercentage 67"
+   ]
+  },
+  {
+   "ten": "goc_3",
+   "dung": 2.5,
+   "di": 7
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+numpy
+pillow
+scipy
+opencv-python-headless
+# Chi khi chay lai buoc nhan dang tu video (anims/*/script/*nhan*.py): rtmlib onnxruntime mediapipe
+# Chi khi dung lai lau dai (models/moi-truong/script/a17_02_geom.py): scikit-image fast-simplification

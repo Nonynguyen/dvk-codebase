@@ -1,0 +1,37 @@
+ĐẢO VỌNG KIẾM - HƯỚNG DẪN
+
+CÁCH MỞ
+1. Giải nén toàn bộ tệp zip ra một thư mục (đừng mở thẳng trong zip).
+2. Bấm đúp DaoVongKiem.exe.
+3. Nếu Windows báo "ứng dụng không nhận dạng được": chọn More info (Thông tin thêm), rồi Run anyway (Vẫn chạy).
+4. Nếu báo thiếu thư viện: chạy Engine\Extras\Redist\en-us\vc_redist.x64.exe rồi mở lại.
+
+Lần mở đầu lâu hơn bình thường: game dò sức máy để tự chọn mức đồ họa, và có thể giật nhẹ trong phút đầu.
+Game tự chạy toàn màn hình theo màn hình của máy. Không cần mạng.
+
+CẦN CÓ
+- Windows 10 hoặc 11, 64-bit.
+- Card đồ họa hỗ trợ DirectX 12 và Shader Model 6.
+- Khoảng 2 GB trống trên ổ đĩa.
+
+ĐIỀU KHIỂN
+                      Bàn phím, chuột        Tay cầm Xbox
+Đi                    W A S D                Cần trái
+Chạy (giữ)            Shift                  RT hoặc LB
+Xoay camera           Chuột                  Cần phải
+Chém, nối 4 đòn       Chuột trái             X
+Chém mạnh             Chuột phải             Y
+Nhảy                  Phím cách              A
+Lướt né               Q hoặc Ctrl            B
+Bật, tắt lửa vũ khí   Caps Lock              (dùng bàn phím)
+Chống kiếm            F                      D-pad xuống
+Quay chậm             T                      View
+Ẩn, hiện bảng phím    H                      Menu
+Thoát                 Esc                    (dùng bàn phím)
+
+TÙY CHỈNH (game tự nhớ)
+Tốc độ chuột          - và +
+Đảo camera lên xuống                         D-pad lên
+Đảo camera trái phải                         D-pad phải
+
+Nếu bảng phím đang ẩn, lần bấm đầu chỉ mở bảng ra.

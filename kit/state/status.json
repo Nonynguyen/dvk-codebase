@@ -1,0 +1,236 @@
+{
+  "A01": {
+    "status": "PASS",
+    "summary": "Nguồn khớp SHA-256, bản sao v001 mở lại được, 15 ảnh đọc được, UE 5.9 và Painter 9.1.1 đã thử.",
+    "evidence": [
+      "reports/A01/01/report.md",
+      "reports/A01/01/audit.json",
+      "reports/A01/01/capabilities.md",
+      "reports/A01/01/workcopy.json",
+      "reports/A01/01/body_views.png"
+    ]
+  },
+  "A02": {
+    "status": "PASS",
+    "summary": "15/15 ảnh; tóc chốt theo yêu cầu chủ dự án: dáng hiện tại, atlas hair new",
+    "evidence": [
+      "reports/A02/01/report.md",
+      "reports/A02/01/images.csv",
+      "reports/A02/01/hair_selection.md",
+      "reports/A02/01/toc_moi_vs_cu.png"
+    ]
+  },
+  "A03": {
+    "status": "PASS",
+    "summary": "Painter xuất hai lần, UE nhập lại cùng đường dẫn, chỉ dải sơn đổi phản xạ, không trùng texture; nhập lại thủ công",
+    "evidence": [
+      "reports/A03/03/report.md",
+      "reports/A03/03/nham_025.png",
+      "reports/A03/03/nham_075.png",
+      "reports/A03/03/so_sanh.png",
+      "reports/A03/03/kenh_025.json",
+      "reports/A03/03/kenh_075.json",
+      "reports/A03/02/preset.md",
+      "reports/A03/02/khoi_truoc_dinh.png"
+    ]
+  },
+  "A04": {
+    "status": "PASS",
+    "summary": "Đi P01 đến P18 và về, 721,8 m, 0 kẹt, 0 rơi, đi bộ 3 phút 21 giây. Đo trên bản khối thô.",
+    "evidence": [
+      "reports/A04/01/report.md",
+      "reports/A04/01/route_asbuilt.csv",
+      "reports/A04/01/route_test.csv",
+      "reports/A04/01/test_log.txt",
+      "reports/A04/01/P01.png",
+      "reports/A04/01/P06.png",
+      "reports/A04/01/P10.png",
+      "reports/A04/01/P14.png",
+      "reports/A04/01/P18.png"
+    ]
+  },
+  "A05": {
+    "status": "PASS",
+    "summary": "Xích giảm 80%, đủ ảnh 1 m và 3 m",
+    "evidence": [
+      "reports/A05/01/report.md",
+      "reports/A05/01/chains_compare.csv",
+      "reports/A05/01/cmp_1m.png",
+      "reports/A05/01/cmp_nghieng_3m.png"
+    ]
+  },
+  "A06": {
+    "status": "PASS",
+    "summary": "Lưới 168.690 tam giác khớp rig và FBX, khóa tam giác, AO sửa, nhập UE 0 lỗi; ngoại lệ chồng UV nhỏ đã ghi",
+    "evidence": [
+      "reports/A06/01/report.md",
+      "reports/A06/01/bake_pairs.csv",
+      "reports/A06/01/uv_slots.csv",
+      "reports/A06/01/checker.png",
+      "reports/A06/02/report.md",
+      "reports/A06/02/so_dinh.csv",
+      "reports/A06/02/bake_pairs.csv",
+      "reports/A06/02/uv_slots.csv",
+      "reports/A06/02/checker_vai_hong_giay.png",
+      "reports/A06/03/report.md",
+      "reports/A06/03/ao_truoc_sau.png",
+      "reports/A06/03/kiem_fbx.json",
+      "reports/A06/03/ue_truoc_sau.jpg"
+    ]
+  },
+  "A07": {
+    "status": "PASS",
+    "summary": "Kiếm 156 cm trong UE ở scale 1. Khác phiếu (100 cm): theo concept kiếm mà chủ dự án yêu cầu làm đúng. Tay cầm khi chém do A10 xác nhận",
+    "evidence": [
+      "reports/A07/03/report.md",
+      "reports/A07/03/trung_tinh_thuoc_du.png",
+      "reports/A07/03/trung_tinh_tay.png",
+      "reports/A07/03/trung_tinh_tay_duoi.png",
+      "reports/A07/03/do_mau_luoi.json",
+      "reports/A07/01/check.json"
+    ]
+  },
+  "A08": {
+    "status": "PASS",
+    "summary": "142 xương, một gốc, cân hai bên, khuỷu và gối gập đúng ở 17 clip; Knight_Rig.blend thay tên Knight_v005",
+    "evidence": [
+      "reports/A08/02/report.md",
+      "reports/A08/02/bones.csv",
+      "reports/A08/02/tu_the_nghi_3_huong.png",
+      "reports/A08/02/thu_khop.png",
+      "reports/A08/02/ue_cay_xuong.json"
+    ]
+  },
+  "A09": {
+    "status": "PASS",
+    "summary": "0 đỉnh chưa gán, tổng 1,000, tối đa 4 xương, tấm rời cứng. Hạn chế: 4 mảnh giáp liền phủ khớp vẫn uốn, cạp váy cắt nhẹ đùi ở SlashHeavy và Jump",
+    "evidence": [
+      "reports/A09/02/report.md",
+      "reports/A09/02/weights.csv",
+      "reports/A09/02/nam_tu_the.png",
+      "reports/A09/02/kiem_goi.png",
+      "reports/A09/02/can_vai_hong_tay.png"
+    ]
+  },
+  "A10": {
+    "status": "PASS",
+    "summary": "Cao 197,11 cm, một gốc, một kiếm, scale 1, 17 clip. Trượt chân khi đi thẳng tối đa 0,58 cm; khi quay hướng tới 5,5 cm",
+    "evidence": [
+      "reports/A10/02/report.md",
+      "reports/A10/02/cay_xuong_ue.png",
+      "reports/A10/02/tong_anh_ue.png",
+      "reports/A10/02/phim_30_khung.png",
+      "reports/A10/02/ue_phim/v3tg_clip.mp4",
+      "reports/A10/02/ue_do/truot.json"
+    ]
+  },
+  "A11": {
+    "status": "ACTIVE",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": [
+      "reports/A11/01/report.md",
+      "reports/A11/01/bake_log.csv",
+      "reports/A11/01/lan5_co_ao_vay_hong.png"
+    ]
+  },
+  "A12": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A13": {
+    "status": "ACTIVE",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": [
+      "reports/A13/01/kiem_so.json",
+      "reports/A13/01/12_bim_vs_concept.png",
+      "reports/A13/01/15_bim_ghep_du_bo.png",
+      "reports/A13/01/14_bim_lod_va_uon.png"
+    ]
+  },
+  "A14": {
+    "status": "PASS",
+    "summary": "Một nhân vật, W lệch 0 độ sau khi xoay 90 độ, Shift 320/180, camera co ngay và dãn êm (30 cm mỗi khung ở 30 fps). Esc thử lại ở bản đóng gói",
+    "evidence": [
+      "reports/A14/01/report.md",
+      "reports/A14/01/dieu_khien.mp4",
+      "reports/A14/01/dieu_khien.log",
+      "reports/A14/01/goc_cay.mp4",
+      "reports/A14/01/goc_cay.log",
+      "reports/A14/01/anh_xa_ten.csv"
+    ]
+  },
+  "A15": {
+    "status": "PASS",
+    "summary": "20/20 đòn khi đứng và đi, 21/21 mốc đỉnh, giữ 3 giây ra 1 nhát, ngắt và thiếu montage không kẹt",
+    "evidence": [
+      "reports/A15/03/report.md",
+      "reports/A15/03/slash_test.csv",
+      "reports/A15/03/ue.log",
+      "reports/A15/03/slash_1.png",
+      "reports/A15/03/slash_2.png"
+    ]
+  },
+  "A16": {
+    "status": "PASS",
+    "summary": "P01 tới P18 359,9 m ở 180 cm/s, kẹt 0, rơi 0; tường biển chặn 5 hướng; thấy biển ở P01 và khe cây P04. Chiều về ở tốc độ thật đang chờ chạy lại",
+    "evidence": [
+      "reports/A16/03/report.md",
+      "reports/A16/03/route_toc_do_that.csv",
+      "reports/A16/03/di_P01_P10/dvktest.txt",
+      "reports/A16/03/di_P10_P18/dvktest.txt",
+      "reports/A16/03/tuong_bien/dvktest.txt",
+      "reports/A16/03/tong.jpg"
+    ]
+  },
+  "A17": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A18": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A19": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A20": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A21": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A22": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A23": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A24": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A25": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  },
+  "A26": {
+    "status": "TODO",
+    "summary": "Tạm dừng 24-12-2026, xem pipeline/BACKLOG.md",
+    "evidence": []
+  }
+}

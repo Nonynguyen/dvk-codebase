@@ -1,0 +1,179 @@
+// Lửa cho nét chém, kiếm nung và aura. Chuyển nguyên công thức từ mockup_lua/index.html (GLSL). u: gốc dưới trái như WebGL; ảnh của UE gốc trên trái nên lật y lúc đọc.
+#include "/Engine/Private/Common.ush"
+
+struct FVert { float4 A; float4 B; float2 P; float Depth; float Back; };
+StructuredBuffer<FVert> Verts;
+float2 VSize;
+uint First; // SV_VertexID không cộng đỉnh bắt đầu
+
+Texture2D SceneDepth;
+Texture2D BodyDepth;
+Texture2D<uint2> BodyStencil;
+float4 ViewRect;
+float4 BodyRect;
+float4 DepthConv;
+float2 OutMin;
+float2 OutSize;
+float2 Size;
+SamplerState Lin;
+
+float Linear(float D) { return D * DepthConv.x + DepthConv.y + 1.0 / (D * DepthConv.z - DepthConv.w); }
+int3 At(float4 R, float2 UV) { return int3(R.xy + min(UV * R.zw, max(R.zw - 1.0, 0.0)), 0); }
+// 1 người và phụ kiện, 2 lưỡi kiếm; 0 khi bị cảnh vật che
+uint Body(float2 UV)
+{
+	const uint S = BodyStencil.Load(At(BodyRect, UV)) STENCIL_COMPONENT_SWIZZLE;
+	if (S == 0) { return 0; }
+	return Linear(BodyDepth.Load(At(BodyRect, UV)).r) > Linear(SceneDepth.Load(At(ViewRect, UV)).r) + 4.0 ? 0 : S;
+}
+
+void SpriteVS(uint Id : SV_VertexID, out float4 Pos : SV_POSITION, out float4 A : TEXCOORD0, out float4 B : TEXCOORD1, out float2 D : TEXCOORD2)
+{
+	const FVert V = Verts[First + Id];
+	Pos = float4(V.P.x / VSize.x * 2.0 - 1.0, 1.0 - V.P.y / VSize.y * 2.0, 0.5, 1.0);
+	A = V.A; B = V.B; D = float2(V.Depth, V.Back);
+}
+
+float4 Blade; // gốc và mũi lưỡi kiếm
+Texture2D Atlas;
+float Dot;
+float4 SpritePS(float4 Pos : SV_POSITION, float4 A : TEXCOORD0, float4 B : TEXCOORD1, float2 D : TEXCOORD2) : SV_Target0
+{
+	const float2 UV = Pos.xy / OutSize;
+	const float2 DX = ddx(A.xy), DY = ddy(A.xy);
+	// Cảnh vật đứng hẳn phía trước thì che lửa; mặt đất sát dưới chân thì không, giống mockup.
+	const float Scene = Linear(SceneDepth.Load(At(ViewRect, UV)).r);
+	float See = saturate((Scene - D.x + 220.0) / 90.0);
+	const bool Quanh = D.y > 1.5; // lửa quanh kiếm: kênh G, tô bằng Ld, không hắt sáng ra cảnh
+	if (fmod(D.y, 2.0) > 0.5 && Body(UV) != 0) { See = 0.0; }
+	if (See <= 0.0) { discard; }
+	if (Dot > 0.5)
+	{
+		const float G = pow(max(0.0, 1.0 - length(A.xy - 0.5) * 2.0), 2.0);
+		const float X = smoothstep(0.05, 0.45, G) * (0.45 + 0.75 * B.x) * See;
+		return Quanh ? float4(0, X, 0, 0) : float4(X, 0, 0, 0);
+	}
+	float3 C = lerp(Atlas.SampleGrad(Lin, A.xy, DX, DY).rgb, Atlas.SampleGrad(Lin, A.zw, DX, DY).rgb, B.x);
+	C = max(0.0, C - B.y) / (1.0 - min(B.y, 0.95));
+	const float L = dot(C, float3(0.45, 0.4, 0.15)) * 1.25;
+	const float2 E = frac(A.xy * 8.0);
+	const float Cy = 1.0 - E.y;
+	float M = smoothstep(0.0, 0.5, Cy) * smoothstep(1.0, 0.7, Cy) * smoothstep(0.0, 0.25, E.x) * smoothstep(1.0, 0.75, E.x);
+	M = lerp(M, sqrt(max(M, 0.0)), 0.5);
+	const float W = B.z * M * See, H = pow(clamp(L, 0.0, 1.25), 1.35);
+	if (Quanh) { return float4(0, H * B.w * W, 0, 0); }
+	return float4(H * B.w * W, 0, 0, H * B.w * W * 0.075);
+}
+
+float4 BladePS(noperspective float4 Unused : TEXCOORD0, float4 Pos : SV_POSITION) : SV_Target0
+{
+	float S = 0.0;
+	[unroll] for (int I = 0; I < 9; ++I) { S += Body((floor(Pos.xy) + (float2(I % 3, I / 3) + 0.5) / 3.0) / OutSize) == 2 ? 1.0 : 0.0; }
+	// chỉ lưỡi, không đỏ chuôi và chắn tay
+	const float2 V = Blade.zw - Blade.xy;
+	return S / 9.0 * smoothstep(-0.03, 0.05, dot(Pos.xy / OutSize * Size - Blade.xy, V) / max(1.0, dot(V, V)));
+}
+
+Texture2D Color;
+Texture2D HeatTex;
+Texture2D BladeTex;
+float4 ColorRect;
+float4 Knobs;
+float4 Kick; // phóng, dời x, dời y, quầng sáng
+float4 Burn; // độ nung, vị trí đường cháy, độ sáng đường cháy, giờ của vân
+static const float3 M1 = float3(0.16, 0.012, 0.02), M2 = float3(0.62, 0.09, 0.07), M3 = float3(0.87, 0.38, 0.19), M4 = float3(0.97, 0.74, 0.49), M5 = float3(1.0, 0.97, 0.86);
+
+float2 Fl(float2 U) { return float2(U.x, 1.0 - U.y); }
+float3 Bg(float2 U) { return saturate(Color.SampleLevel(Lin, ColorRect.xy + clamp(Fl(U), 0.0005, 0.9995) * ColorRect.zw, 0).rgb); }
+float4 Hop(float2 U, float L) { return HeatTex.SampleLevel(Lin, Fl(U), L); }
+float H2(float2 P) { P = frac(P * float2(123.34, 456.21)); P += dot(P, P + 45.32); return frac(P.x * P.y); }
+float Vn(float2 P) { const float2 I = floor(P); float2 F = P - I; F = F * F * (3.0 - 2.0 * F); return lerp(lerp(H2(I), H2(I + float2(1, 0)), F.x), lerp(H2(I + float2(0, 1)), H2(I + float2(1, 1)), F.x), F.y); }
+float3 Lt(float H) { return H < 0.22 ? lerp(M1, M2, H / 0.22) : H < 0.48 ? lerp(M2, M3, (H - 0.22) / 0.26) : H < 0.74 ? lerp(M3, M4, (H - 0.48) / 0.26) : lerp(M4, M5, min(1.0, (H - 0.74) / 0.27)); }
+float Gm(float2 U, float L)
+{
+	float S = 0.0; const float2 E = exp2(L) / Size * 0.75;
+	for (int I = -2; I <= 2; ++I) for (int J = -2; J <= 2; ++J) { S += (3.0 - abs(I)) * (3.0 - abs(J)) / 81.0 * Hop(U + float2(I, J) * E * 0.7, L).a; }
+	return S;
+}
+float Hx(float4 X) { return X.r * 0.66 + (1.0 - exp(-X.a * 1.6)) * 0.42; }
+float Km(float2 U, float L) { return BladeTex.SampleLevel(Lin, Fl(U), L).r; }
+float Kg(float2 U, float L)
+{
+	float S = 0.0; const float2 E = exp2(L) / (Size * 0.75) * 0.75;
+	for (int I = -1; I <= 1; ++I) for (int J = -1; J <= 1; ++J) { S += (2.0 - abs(I)) * (2.0 - abs(J)) / 16.0 * Km(U + float2(I, J) * E * 1.1, L); }
+	return S;
+}
+// Màu "Cam thật" của lưỡi nung và lửa quanh kiếm (chốt lại 25-12-2026 ở mockup_nung; bản Đỏ sẫm: 0.5,0.02,0.03 | 0.85,0.12,0.07 | 1,0.45,0.25).
+static const float3 D2 = float3(0.62, 0.09, 0.07), D3 = float3(0.87, 0.38, 0.19), D4 = float3(0.97, 0.74, 0.49);
+float3 Mn(float T)
+{
+	const float3 A = D2 * float3(0.45, 0.30, 0.35), B = D2 * 1.15, C = D3 * 1.05, E = lerp(D4, 1.0, 0.72);
+	return T < 0.25 ? lerp(0.0, A, T * 4.0) : T < 0.5 ? lerp(A, B, (T - 0.25) * 4.0) : T < 0.75 ? lerp(B, C, (T - 0.5) * 4.0) : T < 1.0 ? lerp(C, D4, (T - 0.75) * 4.0) : lerp(D4, E, min(1.0, (T - 1.0) * 2.6));
+}
+float3 Ld(float H) { return H < 0.22 ? lerp(D2 * 0.24, D2, H / 0.22) : H < 0.48 ? lerp(D2, D3, (H - 0.22) / 0.26) : H < 0.74 ? lerp(D3, D4, (H - 0.48) / 0.26) : lerp(D4, lerp(D4, 1.0, 0.7), min(1.0, (H - 0.74) / 0.27)); }
+// Độ nung tại điểm s trên lưỡi: đòn chém nóng cả lưỡi; Caps Lock cháy lan từ mũi (s=1) xuống gốc (s=0), chỗ đường cháy sáng hơn.
+float Tai(float S) { return max(Knobs.y, Burn.x * smoothstep(Burn.y, Burn.y + 0.10, S)); }
+float Lan(float S) { const float X = (S - Burn.y - 0.03) / 0.04; return Burn.z * exp(-X * X); }
+// Lưỡi nung kiểu "Lửa loang": s dọc lưỡi, d ngang (cm). Công thức của kiểu 1 trong mockup_nung.
+float3 Nung(float3 C, float2 U, float Phu)
+{
+	const float Kw = max(Knobs.x, 0.1), Tb = Burn.w;
+	const float2 P = Fl(U) * Size, V = Blade.zw - Blade.xy;
+	const float L = max(1.0, length(V)), S0 = dot(P - Blade.xy, V) / (L * L), D = (V.x * (P.y - Blade.y) - V.y * (P.x - Blade.x)) / (L * Kw), S = saturate(S0);
+	const float Nk = Tai(S), E = Lan(S);
+	if (Nk + E < 0.004) { return C; }
+	const uint Ng = Body(Fl(U));
+	float M = smoothstep(0.04, 0.34, Km(U, 0.0));
+	M = max(M, smoothstep(0.015, 0.08, Km(U, 2.5)) * smoothstep(1.7, 0.7, abs(D)) * (Ng == 2 ? 1.0 : 0.0) * step(0.0, S0) * step(S0, 1.02));
+	if (Ng == 1) { M = 0.0; } // tay, áo, chuôi không bao giờ đỏ theo
+	const float Y = D / 1.65;
+	float T = (smoothstep(-0.12, 0.45, S) * 0.5 + 0.66) * (0.8 + 0.26 * Vn(float2(S * 9.0 - Tb * 0.8, Y + 3.0))) + 0.1 * (1.0 - min(1.0, abs(Y)));
+	T -= (0.30 * smoothstep(0.56, 0.80, Vn(float2(S * 38.0, Y * 2.0 - Tb * 0.4))) + 0.12 * smoothstep(0.6, 0.85, Vn(float2(S * 110.0, Y * 4.0 + 9.0)))) * (1.0 - 0.6 * smoothstep(0.6, 1.0, S));
+	T = max(0.0, T * Nk / 0.9) + E * (0.55 + 0.45 * Vn(float2(D * 1.4, Tb * 5.0)));
+	// Quầng sáng: ba độ nhoè 2,2 / 6,6 / 17,6 cm; trên người chỉ hắt rất nhẹ.
+	const float L0 = max(0.0, log2(Kw * 2.2 * 0.75 / 0.85)), Nq = (Nk / 0.78 + E * 0.8) * Kick.w * (Ng == 1 ? 0.15 : 1.0);
+	C = 1.0 - (1.0 - C) * exp(-(D3 * float3(1.05, 0.8, 0.6) * Kg(U, L0) * 0.55 + D2 * 1.35 * (Kg(U, L0 + 1.585) * 1.5 + Kg(U, L0 + 3.0) * 2.3)) * Nq);
+	const float3 G = Bg(U);
+	const float T1 = min(1.0, T);
+	const float3 K = G * lerp(1.0, 0.35, T1) * (1.0 - T1 * 0.7) + Mn(T) * (0.86 + 0.5 * (dot(G, float3(0.35, 0.45, 0.2)) - 0.18));
+	return lerp(C, K, M * lerp(1.0, 0.82, Phu));
+}
+
+float4 ComposePS(noperspective float4 Unused : TEXCOORD0, float4 Pos : SV_POSITION) : SV_Target0
+{
+	// Giật máy quay lúc trúng: phóng nhẹ và lắc cả khung hình, không lộ mép.
+	const float2 UV = ((Pos.xy - OutMin) / OutSize + (Kick.x - 1.0) * 0.5 - Kick.yz) / Kick.x;
+	const float2 W0 = Fl(UV);
+	const float Tg = Knobs.z, Nk = max(Knobs.y, Burn.x * saturate(1.0 - Burn.y)), Dim = Knobs.w;
+	const float2 R = float2(16.0, 9.0) * float2(Size.x / 1280.0, 1.0);
+	const float2 Mg = smoothstep(0.0, 0.04, W0) * smoothstep(1.0, 0.96, W0);
+	const float2 U = W0 + Mg.x * Mg.y * (0.36 * float2(Vn(W0 * R * 1.3 + Tg * 1.5) - 0.5, Vn(W0 * R * 1.3 + 7.7 - Tg * 1.5) - 0.5) * float2(0.022, 0.036) + float2(Vn(W0 * R * 4.0 + Tg * 3.0) - 0.5, Vn(W0 * R * 4.0 + 3.3) - 0.5) * float2(0.0045, 0.0075));
+	float H = Hx(Hop(U, 0.0));
+	const float S2 = (Hx(Hop(U, 2.0)) + Hx(Hop(U, 3.0))) * 0.5;
+	H = max(0.0, H + (H - S2) * 1.15);
+	const float G4 = Gm(U, 3.0) * 2.0, G5 = Gm(U, 4.5) * 2.0, G6 = Gm(U, 5.5) * 2.0, G7 = Gm(U, 7.0) * 2.0;
+	const float Kx = Kg(W0, 6.0) * Nk;
+	const float2 Rung = Nk * min(1.0, Kg(W0, 4.5) * 6.0) * (1.0 - Km(W0, 1.0)) * (float2(Vn(W0 * R * 5.6 + float2(0.0, -Tg * 9.0)), Vn(W0 * R * 5.6 + float2(5.0, -Tg * 9.0))) - 0.5) * float2(0.0045, 0.006);
+	const float3 N = Bg(W0);
+	float3 B = Bg(W0 + Rung);
+	B = lerp(B, pow(B, 1.25) * float3(0.50, 0.62, 0.95) * 0.5, Dim);
+	// Lửa hắt sáng lên đất và người. Trang mockup có nền tối sẵn nên cộng thẳng; cảnh sáng thì trộn kiểu màn chiếu để không cháy trắng.
+	const float Hat = 1.0 - exp(-(G6 * 0.9 + G7 * 1.3));
+	float Tong = 0.0, Gan = 0.0;
+	for (int I = 0; I < 6; ++I) for (int J = 0; J < 4; ++J) { const float2 C0 = float2((I + 0.5) / 6.0, (J + 0.5) / 4.0); const float A0 = Hop(C0, 6.0).a; Tong += A0; const float2 D0 = (C0 - W0) * float2(Size.x / Size.y, 1.0); Gan += A0 * exp(-dot(D0, D0) * 3.5); }
+	const float Z = Linear(SceneDepth.Load(At(ViewRect, UV)).r);
+	const float Dat = Body(UV) != 0 ? 0.5 : smoothstep(3500.0, 900.0, Z), Sg = 1.0 - exp(-(Gan * 0.55 + Tong * 0.05));
+	const float3 Add = B * D3 * float3(1.2, 0.7, 0.35) * min(1.6, Kx * 26.0) + pow(N, 1.1) * (lerp(M2, M3, 0.45) * float3(1.05, 0.85, 0.5)) * (Sg * lerp(0.3, 5.2, Dat) + Hat * 0.7 * Dat) * lerp(0.95, 1.0, Dim);
+	B = lerp(1.0 - (1.0 - B) * exp(-Add), B + Add, Dim);
+	H *= 1.12; H = H < 0.8 ? H : 0.8 + 0.27 * (1.0 - exp(-(H - 0.8) * 2.4));
+	const float Al = smoothstep(0.05, 0.24, H);
+	float3 C = lerp(B, Lt(H), Al);
+	const float Q = 1.0 - exp(-(G4 * 0.35 + G5 * 0.35 + G6 * 0.25));
+	C = 1.0 - (1.0 - C) * (1.0 - lerp(M1, M2, 0.75) * Q * 0.62);
+	// Lửa quanh kiếm
+	const float A0 = Hop(U, 0.0).g * 0.78, A1 = Hop(U, 2.5).g * 0.78;
+	float Ha = max(0.0, A0 + (A0 - A1) * 1.1) * 1.12; Ha = Ha < 0.8 ? Ha : 0.8 + 0.27 * (1.0 - exp(-(Ha - 0.8) * 2.4));
+	const float Aq = smoothstep(0.05, 0.24, Ha);
+	C = lerp(C, Ld(Ha), Aq);
+	return float4(saturate(Nung(C, W0, max(Al, Aq))), 1.0);
+}

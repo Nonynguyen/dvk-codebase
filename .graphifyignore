@@ -1,0 +1,42 @@
+# Ban build, file Unreal tu sinh
+/Build/
+Intermediate/
+Saved/
+DerivedDataCache/
+Binaries/
+# Ban nhap va ban sao luu (trung lap code that)
+Luu_tu_nhap/
+sao_luu/
+# Media / du lieu nhi phan
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.wav
+*.fbx
+*.obj
+*.blend
+*.uasset
+*.umap
+*.npz
+*.npy
+*.pkl
+*.bvh
+*.log
+.env*
+# Ban cu / ban de xuat trung voi game/DaoVongKiem/Source
+sao_luu*/
+cpp_de_xuat/
+_truoc_*/
+# Cong cu ve ban do
+pipeline/graphify-fx/
+# Du lieu chay cua repo tai nguyen
+anims/giao/du-lieu/
+anims/riu/du-lieu/
+anims/*/web/
+models/*/web/
+models/moi-truong/nguon/
+models/ban-tho/xuat/
+anims/mocap/
+*.spp
+moi_truong_rieng.*

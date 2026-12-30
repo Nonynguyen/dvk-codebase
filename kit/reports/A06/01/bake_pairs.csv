@@ -1,0 +1,64 @@
+﻿low,set,low_da_bake,file_high,object_high,dinh_high,lech_mm_median,lech_mm_p95,nguon_bake
+moc_khoa_4,PK,PK low.fbx/moc_khoa_1,PK/PK.fbx,Cube_002,630784,0.0,0.03,dung lai bake co san
+moc_khoa_3,PK,PK low.fbx/moc_khoa_1,PK/PK.fbx,Cube_002,630784,0.0,0.03,dung lai bake co san
+star1,PK,PK low.fbx/star,PK/PK.fbx,Plane_009,328968,0.07,0.22,dung lai bake co san
+armor_dress,Cloth,clothes low.fbx/armor_dress,clothes/clothes.fbx,UMesh_pCylinder10,7029644,0.86,2.67,dung lai bake co san
+body_low1,Body,,,,,,,A12 kiem rieng (UV khac ban low da bake)
+dress,Cloth,clothes low.fbx/dress,clothes/clothes.fbx,MD_highest_dress_UV1_Group54589,4248830,1.37,2.93,dung lai bake co san
+finger_armor_01,ArmorUpper,armor upper low.fbx/finger_armor_01,Armor/armor upper/finger_armor_01 high.fbx,polySurface11,290822,0.0,0.0,dung lai bake co san
+giap_bao_ve_khuy_tay,ArmorUpper,armor upper low.fbx/giap_bao_ve_khuy_tay,Armor/armor upper/giap bao ve khuy tay high.fbx,Extract2_6,3088128,0.23,0.49,dung lai bake co san
+giap_mu_ban_tay_001,ArmorUpper,giap mu ban tay 001 fix.fbx/giap_mu_ban_tay_001,Armor/armor upper/giap mu ban tay 001 high.fbx,Extract14_01,360450,0.18,0.98,dung lai bake co san
+vong_tay_da,PK,PK low.fbx/Extract1,PK/vong tay da.fbx,Extract1,1040386,0.05,0.06,dung lai bake co san
+giap_canh_chim_ngoai,ArmorLower,armor downper low.fbx/giap_canh_chim_ngoai,Armor/armor downper high.fbx,Merged_polySurface8_002,13226327,53.68,79.8,"NGOAI LE: khong thay high sat be mat, dung bake co san, xem bang mat"
+eyes,Eye,,,,,,,A12 kiem rieng (UV khac ban low da bake)
+giap_mui_chan1,ArmorLower,giap mui chan fix.fbx/giap_mui_chan1,Armor/armor downper/giap mui chan.fbx,pCube2,1146884,0.2,0.56,dung lai bake co san
+hand_low,PK,PK low.fbx/hand_low,Body/hand.fbx,Extract3_6,81529,0.29,0.49,dung lai bake co san
+finger_armor_05,ArmorUpper,armor upper low.fbx/finger_armor_05,Armor/armor upper/finger_armor_05 high.fbx,polySurface12,331782,0.0,0.0,dung lai bake co san
+giap_ba_vai,ArmorUpper,armor upper low.fbx/giap_ba_vai,Armor/armor upper/giap ba vai high.fbx,Extract1_5,4882434,0.2,0.61,dung lai bake co san
+giap_canh_tay_01,ArmorUpper,armor upper low.fbx/giap_canh_tay_01,Armor/armor upper/giap canh tay 01 high.fbx,Extract3_1,2088960,0.24,0.48,dung lai bake co san
+finger_armor_02,ArmorUpper,armor upper low.fbx/finger_armor_02,Armor/armor upper/finger_armor_02 high.fbx,polySurface9,331782,0.0,0.0,dung lai bake co san
+Sphere_003,PK,PK low.fbx/Sphere_003,PK/PK.fbx,Sphere_004,2203444,0.14,0.36,dung lai bake co san
+vien_ngoc,PK,vien ngoc fix.fbx/vien_ngoc,PK/PK.fbx,vong co1,407721,0.2,4.52,dung lai bake co san
+armor_dragon,ArmorLower,armor downper low.fbx/armor_dragon,Armor/armor downper/armor dragon.fbx,UMesh_polySurface16_005,1384362,1.37,4.39,dung lai bake co san
+than_cao_got,ArmorLower,armor downper low.fbx/than_cao_got,Armor/armor downper/phan cao got.fbx,Extract7_5,774144,0.25,0.69,dung lai bake co san
+giap_co_chan,ArmorLower,armor downper low.fbx/giap_co_chan,Armor/armor downper/giap co chan.fbx,Cylinder1,159748,0.0,0.0,dung lai bake co san
+star2,PK,PK low.fbx/star,PK/PK.fbx,Plane_009,328968,0.07,0.22,dung lai bake co san
+day_vai_deo_tay,PK,PK low.fbx/day_vai_deo_tay,PK/day vai deo tay.fbx,Extract1,142592,0.0,0.0,dung lai bake co san
+giap_gang_tay,ArmorUpper,armor upper low.fbx/giap_gang_tay,Armor/armor upper/giap gang tay high.fbx,polySurface4_1,3149848,0.07,0.67,dung lai bake co san
+vong_tay,ArmorUpper,armor upper low.fbx/vong_tay,Armor/armor upper/vong tay.fbx,Cylinder1_5,1048576,0.08,0.22,dung lai bake co san
+giap_mu_ban_tay_003,ArmorUpper,armor upper low.fbx/giap_mu_ban_tay_003,Armor/armor upper/giap mu ban tay 003 high.fbx,Extract13_03,491522,0.0,0.0,dung lai bake co san
+giap_chan,ArmorLower,armor downper low.fbx/giap_chan,Armor/armor downper/giap chan.fbx,Extract7_8,3985408,0.81,2.2,dung lai bake co san
+star,PK,PK low.fbx/star,PK/PK.fbx,Plane_009,328968,0.07,0.22,dung lai bake co san
+vong_co,PK,PK low.fbx/vong_co,PK/PK.fbx,vong co1,407721,0.07,0.2,dung lai bake co san
+giap_canh_chim__trong,ArmorLower,armor downper low.fbx/giap_canh_chim__trong,Armor/armor downper/giap canh chim trong.fbx,polySurface6_004_003_004,720894,0.16,0.55,dung lai bake co san
+phan_V,ArmorLower,armor downper low.fbx/phan_V,Armor/armor downper/phan V.fbx,polySurface6_004_004,419844,0.0,0.0,dung lai bake co san
+giap_canh_chim_03,ArmorUpper,armor upper low.fbx/giap_canh_chim_01,Armor/armor upper/giap canh chim 01.fbx,pCube1_006,655368,0.19,0.89,dung lai bake co san
+finger_armor_03,ArmorUpper,armor upper low.fbx/finger_armor_03,Armor/armor upper/finger_armor_03 high.fbx,polySurface10,454662,0.0,0.0,dung lai bake co san
+giap_xich,ArmorUpper,armor upper low.fbx/giap_xich,Armor/armor upper/giap xich.fbx,Extract12,58880,0.0,0.0,normal van xich tao bang a11_chain_normal.py
+giap_mu_ban_tay_004,ArmorUpper,armor upper low.fbx/giap_mu_ban_tay_004,Armor/armor upper/giap mu ban tay 004 high.fbx,Extract12_02,458754,0.0,0.0,dung lai bake co san
+giap_bap_chan,ArmorLower,armor downper low.fbx/giap_bap_chan,Armor/armor downper/giap bap chan.fbx,UMesh_polySurface6_007,3699091,0.76,1.7,dung lai bake co san
+moc_khoa_2,PK,PK low.fbx/moc_khoa_2,PK/PK.fbx,Cube_005,157696,0.0,0.0,dung lai bake co san
+khan,Cloth,clothes low.fbx/khan,clothes/clothes.fbx,MD_hightest_khan_UV_transfer_Group53293,1584642,1.43,4.26,dung lai bake co san
+giap_body,ArmorUpper,armor upper low.fbx/giap_body,Armor/armor upper/giap body high.fbx,UMesh_polySurface16,10232044,0.77,2.1,dung lai bake co san
+ornament_got_chan_01,ArmorLower,armor downper low.fbx/ornament_got_chan_01,Armor/armor downper/hoa tiet ornament 01.fbx,polySurface8_002,157704,0.0,0.0,dung lai bake co san
+finger_armor_04,ArmorUpper,armor upper low.fbx/finger_armor_04,Armor/armor upper/finger_armor_04 high.fbx,polySurface11,331782,0.0,0.0,dung lai bake co san
+giap_canh_chim_01,ArmorUpper,armor upper low.fbx/giap_canh_chim_01,Armor/armor upper/giap canh chim 01.fbx,pCube1_006,655368,0.19,0.89,dung lai bake co san
+orrnament_mui_chan,ArmorLower,armor downper low.fbx/orrnament_mui_chan,Armor/armor downper/ornament mui chan.fbx,polySurface8_1,57348,0.0,0.0,dung lai bake co san
+Ornament,PK,PK low.fbx/Ornament,PK/PK.fbx,NurbsPath_007,545562,0.04,0.11,dung lai bake co san
+moc_khoa_1,PK,PK low.fbx/moc_khoa_1,PK/PK.fbx,Cube_002,630784,0.0,0.03,dung lai bake co san
+vong_tay1,ArmorUpper,armor upper low.fbx/vong_tay,Armor/armor upper/vong tay.fbx,Cylinder1_5,1048576,0.08,0.22,dung lai bake co san
+giap_canh_tay_02,ArmorUpper,armor upper low.fbx/giap_canh_tay_02,Armor/armor upper/giap canh tay 02 high.fbx,PM3D_Cylinder3D2,2138112,0.22,0.39,dung lai bake co san
+giap_mu_ban_tay_002,ArmorUpper,armor upper low.fbx/giap_mu_ban_tay_002,Armor/armor upper/giap mu ban tay 002 high.fbx,Extract15_01,630786,0.0,0.16,dung lai bake co san
+mieng_vai_tay,ArmorUpper,armor upper low.fbx/mieng_vai_tay,Armor/armor upper/mieng vai tay high.fbx,polySurface7_3,6881280,0.11,0.47,dung lai bake co san
+vong_co.001,ArmorUpper,armor upper low.fbx/vong_co,Armor/armor upper/vong co high.fbx,Extract3_2,846400,0.21,1.95,dung lai bake co san
+chain_dress_3_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_4_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_5_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_6_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_dress_1_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_dress_2_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_dress_4_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_dress_5_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_tay_1_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_tay_2_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)
+chains_tay_3_low,PK,,,,,,,bake PK co san dung chung (UV xich lap co y)

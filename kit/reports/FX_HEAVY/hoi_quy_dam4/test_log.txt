@@ -1,0 +1,23 @@
+Pawn DVKKnight_0 mesh_that=1 kiem=SM_KiemVong vi_tri=X=0.000 Y=0.000 Z=100.150
+DI: 180 cm/s, mui chan troi moi buoc trung vi 0.51 p90 0.57 lon nhat 0.65 cm (n=14 buoc, khung dai nhat 15 ms)
+CHAY: 320 cm/s, mui chan troi moi buoc trung vi 0.64 p90 0.94 lon nhat 1.00 cm (n=19 buoc, khung dai nhat 12 ms)
+TAY CAM: di 180, giu RT 320 cm/s, camera xoay 86 do, chem=1
+CHONG KIEM toc do cm/s (giay:tay phai/tay trai/dau/mui kiem): 0.05:1/2/2/10 0.10:1/2/2/8 0.15:6/3/3/27 0.20:35/10/12/73 0.24:86/22/26/131 0.30:130/19/25/223 0.35:167/11/16/331 0.40:136/10/11/177 0.45:125/11/9/207 0.50:137/11/9/322 0.55:135/13/14/361 0.61:131/14/16/424 0.66:125/15/18/279 0.71:116/18/20/32 0.75:107/20/23/11 0.80:97/22/25/12 0.85:83/23/25/12 0.89:74/24/26/23 0.94:67/24/27/23 0.98:39/15/19/15 1.03:15/9/10/16 1.08:2/7/4/3 1.13:0/5/1/0 1.18:0/3/2/0 1.23:0/2/3/0 1.28:0/2/4/1 1.32:0/2/5/0 1.37:0/1/5/0 1.42:0/0/5/0 1.47:0/1/5/0 1.51:0/2/5/0 1.57:0/3/5/0 1.62:0/4/6/0 1.67:0/5/7/0 1.72:0/6/7/1 1.77:0/6/7/0 1.82:0/7/6/0 1.87:0/7/5/0 1.92:0/7/6/0 1.97:0/7/7/0 2.02:0/7/7/0 2.07:0/6/6/0 2.12:0/7/5/0 2.17:0/7/5/0 2.22:0/6/6/0 2.27:0/6/4/0 2.32:0/6/1/0 2.36:0/6/2/0 2.41:0/6/4/0 2.46:0/5/5/0 2.51:0/4/5/0 2.56:3/17/20/6 2.61:17/20/23/6 2.66:38/15/11/14 2.70:48/19/20/14 2.75:65/22/24/13 2.80:80/23/25/11 2.84:94/22/25/13 2.90:105/20/23/11 2.95:116/18/20/28 3.00:123/16/18/263 3.05:132/14/16/422 3.10:134/13/15/377 3.15:135/11/10/323 3.20:129/11/9/230 3.25:127/10/11/140 3.30:174/11/15/351 3.35:123/15/20/203 3.40:84/17/22/113 3.45:70/15/23/99 3.50:21/3/12/25 3.55:1/1/1/6 3.60:1/1/2/6 3.65:1/1/1/6 3.70:1/1/1/7 3.75:1/1/1/8 3.80:1/1/1/9 3.85:1/1/1/6 3.90:1/1/1/2 3.95:1/1/1/2
+CHONG KIEM: khoa sau khi nhac=0
+CHONG KIEM: khoa sau khi nhac=0
+COMBO dung yen: 1@0.10 2@0.78 3@1.32 4@1.87 1@2.93 2@3.61 3@4.14 0@5.79 | di 206 cm, khoa=0
+COMBO dang chay: 3@0.63 4@1.17 1@1.85 2@2.53 3@3.09 4@3.63 1@4.72 0@6.17 | di 790 cm, khoa=0
+chem_khi_di: di 487 cm, lech ngang 0.0, xong=1 dinh=1, toc do cuoi 180, khoa=0
+chem_khi_chay: di 865 cm, lech ngang 0.0, xong=1 dinh=1, toc do cuoi 320, khoa=0
+nhay_khi_chay: di 817 cm, lech ngang 0.0, xong=1 dinh=0, toc do cuoi 320, khoa=0
+nhay_dung: di 0 cm, lech ngang 0.0, xong=1 dinh=0, toc do cuoi 0, khoa=0
+chem_manh: di 107 cm, lech ngang 0.0, xong=0 dinh=1, toc do cuoi 34, khoa=1
+dung_buoc: di 35 cm, lech ngang 0.0, xong=0 dinh=0, toc do cuoi 0, khoa=0
+PHIM 4: phat xong sau 1.24 s
+PHIM 5: phat xong sau 0.61 s
+PHIM 6: phat xong sau 0.67 s
+PHIM 7: phat xong sau 1.00 s
+PHIM 8: phat xong sau 7.00 s
+PHIM 9: phat xong sau 1.00 s
+TONG: thoi_gian_duong=0.0s quang=0.0m ket=0 dich_chuyen=0 roi=0 chan_thap_nhat=2 can_camera_ngan_nhat=1000000000 khung_camera_co=0 montage=35 ket_thuc=29
+Bam ESC de thoat

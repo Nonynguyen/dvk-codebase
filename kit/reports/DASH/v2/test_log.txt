@@ -1,0 +1,18 @@
+Pawn DVKKnight_0 mesh_that=1 kiem=SM_KiemVong vi_tri=X=0.000 Y=0.000 Z=100.150
+TAY dung: phai cach hong 33 cm, trai 28 cm, mui kiem cao 27 cm
+TAY di: phai cach hong 33 cm, trai 31 cm, mui kiem cao 25 cm
+TAY chay: phai cach hong 35 cm, trai 30 cm, mui kiem cao 42 cm
+DASH 0: bat dau 1, di 322 cm, huong 0.0 (can 0), mat nhin 0.0, mui kiem thap nhat 17.1, mui chan thap nhat 1.9, khoa 0
+DASH 1: bat dau 1, di 312 cm, huong 45.0 (can 45), mat nhin 0.0, mui kiem thap nhat 15.4, mui chan thap nhat 1.9, khoa 0
+DASH 2: bat dau 1, di 292 cm, huong 90.0 (can 90), mat nhin 0.0, mui kiem thap nhat 24.1, mui chan thap nhat 1.9, khoa 0
+DASH 3: bat dau 1, di 272 cm, huong 135.0 (can 135), mat nhin 0.0, mui kiem thap nhat 24.1, mui chan thap nhat 1.9, khoa 0
+DASH 4: bat dau 1, di 272 cm, huong 180.0 (can 180), mat nhin 0.0, mui kiem thap nhat 24.1, mui chan thap nhat 1.9, khoa 0
+DASH 5: bat dau 1, di 272 cm, huong -135.0 (can -135), mat nhin 0.0, mui kiem thap nhat 24.1, mui chan thap nhat 1.9, khoa 0
+DASH 6: bat dau 1, di 292 cm, huong -90.0 (can -90), mat nhin 0.0, mui kiem thap nhat 21.1, mui chan thap nhat 1.9, khoa 0
+DASH 7: bat dau 1, di 312 cm, huong -45.0 (can -45), mat nhin 0.0, mui kiem thap nhat 18.6, mui chan thap nhat 1.9, khoa 0
+DASH khi chay: bat dau 1, chay lai 320 cm/s o 1,1 s sau khi bam
+DASH lien tiep: bat dau 2 (can 2), khoa 0
+DASH noi chem: luot 1 (can 1), don 1 (can 1), khoa 0
+CHEM noi dash: don 1 (can 1), luot 1 (can 1), khoa 0
+TONG: thoi_gian_duong=0.0s quang=0.0m ket=0 dich_chuyen=0 roi=0 chan_thap_nhat=2 can_camera_ngan_nhat=1000000000 khung_camera_co=0 montage=17 ket_thuc=15
+Bam ESC de thoat

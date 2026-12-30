@@ -1,0 +1,15 @@
+﻿case,build,location,conditions,steps,expected,observed,status,evidence,owner_task
+T01,,,,Khởi động sạch hai lần,"Đúng map, một pawn, một kiếm",,NOT_RUN,,A23
+T02,,,,Đi và về ba lần,"Không kẹt, không rơi",,NOT_RUN,,A16
+T03,,,,Xoay 360 độ ở ba chỗ hẹp,"Không xuyên tường, máy trở lại",,NOT_RUN,,A14
+T04,,,,"Giữ và nhả Shift, di chuyển chéo",Trả đúng tốc độ,,NOT_RUN,,A14
+T05,,,,10 nhát khi đứng,10 lần hoàn thành,,NOT_RUN,,A15
+T06,,,,10 nhát khi đi,"10 lần hoàn thành, đi lại được",,NOT_RUN,,A15
+T07,,,,Giữ chuột 3 giây,Chỉ một lần phát,,NOT_RUN,,A15
+T08,,,,Bấm dồn và ngắt Montage có kiểm soát,Không lặp và không kẹt cờ,,NOT_RUN,,A15
+T09,,,,"Xoay đầu, chạy và chém ngược sáng","Tóc không xuyên, búi rõ",,NOT_RUN,,A13
+T10,,,,"Quay cận tay, giáp và váy","Không trượt cán, thép không cong",,NOT_RUN,,A09
+T11,,,,Đi qua ba vùng âm và chém,Mỗi đòn một tiếng vút,,NOT_RUN,,A22
+T12,,,,Thoát và mở lại,Trở về bờ đá,,NOT_RUN,,A23
+T13,,,,"Đo P06, P14, P18","Ba mẫu đủ 30 giây, so FPS và P95",,NOT_RUN,,A24
+T14,,,,Đối chiếu ID bản giao,Bản giao trùng bản đã thử,,NOT_RUN,,A26

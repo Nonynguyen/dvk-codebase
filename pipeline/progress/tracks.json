@@ -1,0 +1,113 @@
+{
+ "note": "Đã dừng để chủ dự án chơi thử bản đóng gói dvk_20261224_0127_deve. 13/26 thẻ đạt.",
+ "tracks": [
+  {
+   "id": "A13",
+   "name": "Tóc",
+   "state": "done",
+   "text": "Đã sửa tóc biến mất, chờ ảnh kiểm"
+  },
+  {
+   "id": "A09",
+   "name": "Gắn xương",
+   "state": "run",
+   "text": "Đạt"
+  },
+  {
+   "id": "A22",
+   "name": "Âm thanh",
+   "state": "run",
+   "text": "Đã sửa bước trễ và mặt nền, chờ đo lại"
+  },
+  {
+   "id": "A10",
+   "name": "Animation",
+   "state": "run",
+   "text": "Đạt"
+  },
+  {
+   "id": "A11",
+   "name": "Giáp và vải",
+   "state": "done",
+   "text": "Đủ tệp Painter; đang sửa AO tối ở áo choàng"
+  },
+  {
+   "id": "A12",
+   "name": "Da và mặt",
+   "state": "done",
+   "text": "Da và vải đạt; chờ ảnh bản cuối để chốt"
+  },
+  {
+   "id": "A07",
+   "name": "Kiếm",
+   "state": "done",
+   "text": "Đạt: kiếm 156 cm, tay cầm đúng"
+  },
+  {
+   "id": "A06",
+   "name": "Lưới và UV",
+   "state": "run",
+   "text": "Đạt: lưới khóa, AO sửa, nhập UE 0 lỗi"
+  },
+  {
+   "id": "A17",
+   "name": "Phế thành",
+   "state": "run",
+   "text": "Đang đưa vào UE"
+  },
+  {
+   "id": "A18",
+   "name": "Rừng và cỏ",
+   "state": "run",
+   "text": "Đã thêm va chạm rễ và gốc cây, chờ đi thử"
+  },
+  {
+   "id": "A16",
+   "name": "Đảo và đất",
+   "state": "run",
+   "text": "Đạt: đi hết 360 m không kẹt"
+  },
+  {
+   "id": "A19",
+   "name": "Bãi vũ khí",
+   "state": "run",
+   "text": "Đã dời 5 cụm, thấy 50 món dọc đường"
+  },
+  {
+   "id": "ue",
+   "name": "Bản mock UE",
+   "state": "done",
+   "text": "Đi 722 m không kẹt, chém 24/24"
+  },
+  {
+   "id": "knight",
+   "name": "Mock: nhân vật",
+   "state": "done",
+   "text": "Bản 3"
+  },
+  {
+   "id": "weapons",
+   "name": "Mock: kiếm",
+   "state": "done",
+   "text": "156 cm"
+  },
+  {
+   "id": "accessories",
+   "name": "Phụ kiện",
+   "state": "done",
+   "text": "Vương miện, lông vũ, hoa sen"
+  },
+  {
+   "id": "castle",
+   "name": "Thành",
+   "state": "done",
+   "text": "Bản mock"
+  },
+  {
+   "id": "island",
+   "name": "Đảo và rừng",
+   "state": "done",
+   "text": "Bản mock"
+  }
+ ]
+}

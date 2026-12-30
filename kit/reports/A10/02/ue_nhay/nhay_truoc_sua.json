@@ -1,0 +1,138 @@
+{
+ "nhay": [
+  {
+   "lan": 0,
+   "che_do": "chay",
+   "pha": 0,
+   "chim_vao": 9.33,
+   "chim_cham_dat": 8.43,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.2,
+   "nang_max": null,
+   "toc_do": 320.0
+  },
+  {
+   "lan": 1,
+   "che_do": "chay",
+   "pha": 1,
+   "chim_vao": 6.7,
+   "chim_cham_dat": 6.59,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.5,
+   "nang_max": null,
+   "toc_do": 320.0
+  },
+  {
+   "lan": 2,
+   "che_do": "chay",
+   "pha": 2,
+   "chim_vao": 3.9,
+   "chim_cham_dat": 6.27,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 2.4,
+   "nang_max": null,
+   "toc_do": 320.0
+  },
+  {
+   "lan": 3,
+   "che_do": "chay",
+   "pha": 3,
+   "chim_vao": 3.54,
+   "chim_cham_dat": 6.52,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.3,
+   "nang_max": null,
+   "toc_do": 320.0
+  },
+  {
+   "lan": 4,
+   "che_do": "chay",
+   "pha": 4,
+   "chim_vao": 1.76,
+   "chim_cham_dat": 2.69,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.6,
+   "nang_max": null,
+   "toc_do": 320.0
+  },
+  {
+   "lan": 5,
+   "che_do": "chay",
+   "pha": 5,
+   "chim_vao": 4.74,
+   "chim_cham_dat": 4.94,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 2.7,
+   "nang_max": null,
+   "toc_do": 320.0
+  },
+  {
+   "lan": 6,
+   "che_do": "di",
+   "pha": 0,
+   "chim_vao": 3.5,
+   "chim_cham_dat": 6.75,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.7,
+   "nang_max": null,
+   "toc_do": 180.0
+  },
+  {
+   "lan": 7,
+   "che_do": "di",
+   "pha": 1,
+   "chim_vao": 3.95,
+   "chim_cham_dat": 6.41,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.5,
+   "nang_max": null,
+   "toc_do": 180.0
+  },
+  {
+   "lan": 8,
+   "che_do": "di",
+   "pha": 2,
+   "chim_vao": 2.54,
+   "chim_cham_dat": 6.54,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.1,
+   "nang_max": null,
+   "toc_do": 180.0
+  },
+  {
+   "lan": 9,
+   "che_do": "di",
+   "pha": 3,
+   "chim_vao": 4.55,
+   "chim_cham_dat": 2.54,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.6,
+   "nang_max": null,
+   "toc_do": 180.0
+  },
+  {
+   "lan": 10,
+   "che_do": "di",
+   "pha": 4,
+   "chim_vao": 6.6,
+   "chim_cham_dat": 5.31,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.4,
+   "nang_max": null,
+   "toc_do": 180.0
+  },
+  {
+   "lan": 11,
+   "che_do": "di",
+   "pha": 5,
+   "chim_vao": 4.07,
+   "chim_cham_dat": 8.73,
+   "hong_cm_khung": 5.6,
+   "hong_giat": 3.3,
+   "nang_max": null,
+   "toc_do": 180.0
+  }
+ ],
+ "clip": {},
+ "chem_manh_camera": {}
+}
