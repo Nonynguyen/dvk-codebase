@@ -14,6 +14,7 @@ Cập nhật 25-12-2026, sau khi thêm chuỗi đòn mới, lướt né và hi�
 | [CAI_DAT.md](CAI_DAT.md) | Kéo 3 repo về, cài phần mềm, khai báo máy | Máy mới |
 | [CAU_TRUC.md](CAU_TRUC.md) | Thứ gì ở đâu, thuộc repo nào, bảng đường dẫn cũ sang mới | Tìm hoặc thêm tệp |
 | [giao/README.md](giao/README.md), [riu/README.md](riu/README.md) | Cây giáo, cây rìu và động tác của chúng | Đụng tới giáo, rìu |
+| [lang/README.md](lang/README.md) | Làng chợ cháy, chiến trường, cầu tàu, mini map: cách dựng lại, kết quả, việc còn lại | Đụng tới làng |
 | [04_TRANG_THAI.md](04_TRANG_THAI.md) | Đã xong gì, còn lỗi gì, làm tiếp theo thứ tự nào | Trước khi nhận việc |
 | [01_KIEN_TRUC.md](01_KIEN_TRUC.md) | Mã C++, điều khiển, camera, chuỗi đòn, tự chỉnh đồ họa | Sửa cách chơi |
 | [02_QUY_TRINH.md](02_QUY_TRINH.md) | Lệnh biên dịch, nhập tài nguyên, dựng map, đo, đóng gói | Chạy bất cứ thứ gì |
@@ -50,7 +51,7 @@ Hai bản cũ 0104 và 0118 đã xóa ngày 24-12-2026; manifest còn ở `kit/r
 ```
 dvk/                 repo dvk-codebase
   game/DaoVongKiem/  dự án UE: Source (C++), Shaders, Config, Content/DVK/V2 (đảo, kiếm), Content/DVK/Giao
-  vfx/               hiệu ứng: tài liệu, mockup, nguồn ảnh (mã C++ ở game/.../Source/DVKFXCore, DVKFire)
+  vfx/               hiệu ứng: tài liệu, mockup, nguồn ảnh (mã C++ ở game/.../Source/DVKFXCore, DVKFire, DVKWeather)
   audio/             tiếng và script sinh tiếng
   pipeline/          script tự động
     ue_final/        nhập tài nguyên, dựng map, biên dịch, khóa UE

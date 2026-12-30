@@ -26,6 +26,8 @@ Lướt né               Q hoặc Ctrl            B
 Bật, tắt lửa vũ khí   Caps Lock              (dùng bàn phím)
 Chống kiếm            F                      D-pad xuống
 Quay chậm             T                      View
+Đổi thời tiết         R                      D-pad trái
+Mini map, bản đồ đảo  M                      (dùng bàn phím)
 Ẩn, hiện bảng phím    H                      Menu
 Thoát                 Esc                    (dùng bàn phím)
 

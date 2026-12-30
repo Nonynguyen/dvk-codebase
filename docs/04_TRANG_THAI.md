@@ -2,6 +2,11 @@
 
 Cập nhật 25-12-2026. Đã tách hiệu ứng thành phần chung, lửa và hồ sơ vũ khí: [vfx/](../vfx/README.md). Bản đóng gói 16:17 dựng từ mã trước khi tách; hình và nhịp như nhau. Các mục khác **chờ lệnh**.
 
+## Mới ngày 31-12-2026
+
+- **Làng chợ cháy, chiến trường, cầu tàu, động vật, mini map (phím M)** đã vào map V2 và bản đóng gói `dvk_lang_bando_deve`: [lang/README.md](lang/README.md).
+- **Thời tiết (phím R):** [vfx/weather](../vfx/weather/docs/README.md).
+
 ## Tóm tắt
 
 - Thẻ đạt: **13 trên 26** (A01 đến A10, A14, A15, A16). Nguồn: `kit/state/status.json`.

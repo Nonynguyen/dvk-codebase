@@ -297,6 +297,16 @@ Lời giao đã cho kết quả tốt:
 - `khoa.sh` chưa chặn hai lượt cùng tên. Có thể ghi PID vào tệp khóa **(chưa kiểm)**.
 - Chưa đo được lợi ích của từng số lượng agent. Lúc 6 luồng cùng cần UE thì phần lớn thời gian là chờ khóa.
 
+## Bài học từ làng chợ cháy (31-12-2026)
+Một phiên làm làng, một phiên làm thời tiết, cùng một thư mục làm việc và một Unreal.
+
+- **Không dùng `git add -A` khi có phiên khác.** Mỗi bên gửi danh sách tệp của mình. Trước khi commit, tìm tên phần của bên kia trong `git diff --cached`.
+- **Mã chung chạy được không có nghĩa nhánh chạy được.** Tạo `git worktree` sạch với `GIT_LFS_SKIP_SMUDGE=1` rồi biên dịch ở đó, mất khoảng một phút.
+- **Đổi nhánh là đổi cho cả hai phiên.** Báo trước, và báo lại khi xong.
+- **Tệp lạ bị sửa thì tra dấu vết trước khi hỏi người dùng.** Tệp màu tóc bị ghi lại hóa ra do chính bước nhập texture của mình; giờ sửa và nhật ký nhập khớp nhau.
+- `khoa.sh` cho hai phiên cùng tên khóa vào một lúc. Mỗi phiên dùng một tên khóa.
+- **Trang tiến trình bắt buộc có ảnh mới đóng được bước** (`tien_do.py xong` từ chối nếu thiếu) giúp người dùng tự xem mà không phải hỏi.
+
 ## Nguồn
 
 - Hợp đồng: `pipeline/MOCK_CONTRACT.md`, `pipeline/PHASE2_CONTRACT.md`, `pipeline/PHASE2_ENV_CONTRACT.md`

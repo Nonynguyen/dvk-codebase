@@ -314,6 +314,14 @@ Số đạt là số đo trên bản editor `-game`, trừ khi ghi khác.
 - Trước lần sửa camera cuối còn 3/47 khung nhìn từ sau cắt mất chân lúc quỳ. Sau sửa chỉ đo độ êm, chưa đo lại khung hình.
 - Lượt đi ngược tuyến ở tốc độ thật, sau khi thêm va chạm rễ cây, chưa chạy.
 
+## Bài học từ làng chợ cháy (31-12-2026)
+- **Mini map không cần UMG hay render target.** `DVKMiniMap.cpp`: một `UWorldSubsystem` gắn một `SLeafWidget`; `OnPaint` vẽ quạt tam giác bằng `MakeCustomVerts`, tính UV từ tọa độ thế giới nên xoay theo camera không tốn thêm lượt vẽ cảnh. Ảnh nền do `pipeline/lang/ban_do.py` vẽ từ đúng dữ liệu bố trí.
+- Đặt tính năng phụ trong subsystem riêng thì không phải sửa `DVKKnight`, tránh đụng phiên khác đang sửa tệp đó.
+- `HighResShot` không chụp giao diện. Muốn thấy HUD thì dùng `Shot showui`.
+- **Bước chân theo mặt đang đứng:** bật `bReturnFaceIndex`, gọi `GetMaterialFromCollisionFaceIndex`. Lưới không có va chạm, như lớp đá lát phủ trên đất, thì tia không thấy; phải có bảng điểm riêng.
+- **Động vật bám mặt:** đặt đường đi theo khối thô rồi thay nhà chi tiết làm chuột nhô lên đồ vật và rơi 27 cm. Tia hạ xuống phải từ chối mặt cao hơn đường đi quá 8 cm.
+- Bài đi thử nên đếm cả lỗi của động vật (xuyên tường, hở sàn), không chỉ của người chơi.
+
 ## Nguồn
 
 - Mã: `<UE>\Source\DaoVongKiem\` gồm `DVKKnight.cpp`, `DVKKnight.h`, `DVKKnightSetup.h`, `DVKSpringArm.h`, `DVKLegend.cpp`, `DVKTestDriver.cpp`, `DVKGameMode.cpp`, `DVKWorldActors.cpp`, `DVKDash.cpp`, `DVKHeavyFX.cpp`.

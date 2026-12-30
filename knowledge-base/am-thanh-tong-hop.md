@@ -367,6 +367,14 @@ def tim(m, t, ten, cao, truoc=.06, sau=.25):
 - 8 tiếng hiệu ứng chém chưa ai nghe duyệt, chưa đo mức tổng khi chồng với tiếng đòn.
 - Bản đóng gói nạp đủ 38 âm, nhưng chưa ghi âm trên bản đó (cờ ghi không có trong Shipping).
 
+## Bài học từ làng chợ cháy (31-12-2026)
+Chủ dự án nghe 34 tiếng của làng, chia 10 nhóm: **chín nhóm tổng hợp bằng mã được chấm là thật**, gồm quạ, mòng biển, vỗ cánh, chuột, xích cọt kẹt, bước chân gỗ và đá, gió lùa.
+
+- **Sóng nhỏ vỗ cọc gỗ tổng hợp thì nghe giả**, dù mọi số đo đều đạt. Đã thay bằng bản thu CC0. Số đo không thay được tai người.
+- **Biến bản thu thành vòng lặp:** chọn đoạn đều, cắt dưới 75 Hz để bỏ ù gió, chồng 2 giây đầu và cuối theo đường cong công suất đều (`song_cau` trong `audio/lang/tao_am_lang.py`).
+- **Lấy giấy phép từ chính trang tải.** Kết quả tìm kiếm thường thiếu hoặc sai giấy phép. Giữ đoạn gốc và địa chỉ trong `NGUON.md`.
+- **Trang nghe thử có nút Thật, Giả và nút sao chép nhận xét** cho câu trả lời đủ mọi nhóm trong một lần: `tien_do.py am`.
+
 ## Nguồn
 
 - Script: `audio/_nguon/tao_am.py`, `audio/_nguon/kiem_am.py`, `audio/_nguon/tao_su_kien.py`, `audio/_nguon/tao_mat_dat.py`, `audio/_nguon/do_game.py`
