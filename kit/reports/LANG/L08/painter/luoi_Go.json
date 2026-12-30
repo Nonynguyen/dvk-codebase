@@ -1,0 +1,42 @@
+{
+ "ThungRuou": {
+  "tam_giac": 1848,
+  "dien_tich": 5.675,
+  "mat_do_nhin": 466.1,
+  "mat_do_khuat": 138.9,
+  "manh": 27,
+  "ucx": 1
+ },
+ "ThungGo": {
+  "tam_giac": 1256,
+  "dien_tich": 5.718,
+  "mat_do_nhin": 462.4,
+  "mat_do_khuat": 168.9,
+  "manh": 30,
+  "ucx": 1
+ },
+ "Ban": {
+  "tam_giac": 572,
+  "dien_tich": 5.965,
+  "mat_do_nhin": 463.6,
+  "mat_do_khuat": 230.0,
+  "manh": 13,
+  "ucx": 1
+ },
+ "GheDau": {
+  "tam_giac": 292,
+  "dien_tich": 0.355,
+  "mat_do_nhin": 468.4,
+  "mat_do_khuat": 173.3,
+  "manh": 4,
+  "ucx": 0
+ },
+ "GheNguyen": {
+  "tam_giac": 544,
+  "dien_tich": 4.749,
+  "mat_do_nhin": 463.8,
+  "mat_do_khuat": 256.2,
+  "manh": 12,
+  "ucx": 2
+ }
+}

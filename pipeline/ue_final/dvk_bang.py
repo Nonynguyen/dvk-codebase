@@ -95,6 +95,8 @@ import l03_vat_lieu_ue as L3
 MI.update(L3.mi_lang()); SLOT['Village'].update(L3.SLOT_LANG)
 for _n, _m in (('QuanAn', (1.12, .95, .68)), ('TiemDuoc', (.80, .97, .95))): MI['MI_LangVach_'+_n] = (*MI['MI_LangVach'][:2], dict(MI['MI_LangVach'][2], Tint=_m), {})      # vữa vàng đất, xanh xám
 MI['MI_LangDo'] = ('M_Lang', dict(MI['MI_LangSat'][1], **_bo('T_LangDo')), dict(ThanHinh=0, SootAmount=.8, VarAmount=.12), {}); SLOT['Village']['M_LangDo'] = 'MI_LangDo'
+for _b, _t, _v, _w in (('Go', .85, .10, .30), ('KimLoaiGom', .9, .06, .25), ('VaiDa', 1, .06, .15), ('Thuyen', .9, .10, .40)):     # đồ nhìn gần, vẽ bằng Painter: cháy, muội, rêu đã nằm trong ảnh
+    MI['MI_LangHero'+_b] = ('M_Lang', dict(MI['MI_LangSat'][1], **_bo('T_LangHero'+_b)), dict(BurnAmount=0, ThanHinh=0, SootAmount=0, MossAmount=0, AOVaoMau=.25, Tint=(_t, _t, _t), VarAmount=_v, Wetness=_w), {}); SLOT['Village']['M_LangHero'+_b] = 'MI_LangHero'+_b
 MI['MI_Fauna'] = ('M_Fauna', _bo('T_Fauna'), {}, {}); SLOT['Fauna'] = {'M_Fauna': 'MI_Fauna'}
 
 def srgb(h): return tuple(((c/12.92) if c <= .04045 else ((c+.055)/1.055)**2.4) for c in (int(h[i:i+2], 16)/255 for i in (1, 3, 5)))
@@ -125,7 +127,7 @@ def ds_luoi():
     for g, dich in (('Castle', 'Environment/Castle'), ('Island', 'Environment/Island'), ('Weapons', 'Environment/Weapons'), ('Village', 'Environment/Village'), ('Fauna', 'Environment/Fauna'), ('Sword', 'Character'), ('Hair', 'Character')):
         tep = {os.path.splitext(os.path.basename(f))[0]: f.replace('\\', '/') for f in glob.glob(thu_fbx(g)+'/SM_*.fbx')}
         if g == 'Village':      # bản chi tiết trùng tên thay khối thô
-            for h in ('VillageProps', 'VillageHouse'): tep.update({os.path.splitext(os.path.basename(f))[0]: f.replace('\\', '/') for f in glob.glob(MT+'/fbx/'+h+'/SM_*.fbx')})
+            for h in ('VillageProps', 'VillageHouse', 'VillageHero'): tep.update({os.path.splitext(os.path.basename(f))[0]: f.replace('\\', '/') for f in glob.glob(MT+'/fbx/'+h+'/SM_*.fbx')})
         for n in sorted(tep):
             if re.search(r'_LOD\d+$', n): continue
             l = [tep[n]]

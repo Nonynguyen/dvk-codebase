@@ -1,0 +1,34 @@
+{
+ "BaoTai": {
+  "tam_giac": 1192,
+  "dien_tich": 1.039,
+  "mat_do_nhin": 760.7,
+  "mat_do_khuat": 567.7,
+  "manh": 3,
+  "ucx": 0
+ },
+ "YenNgua": {
+  "tam_giac": 1408,
+  "dien_tich": 3.388,
+  "mat_do_nhin": 743.9,
+  "mat_do_khuat": 377.6,
+  "manh": 12,
+  "ucx": 0
+ },
+ "KhienVo": {
+  "tam_giac": 1064,
+  "dien_tich": 1.141,
+  "mat_do_nhin": 735.3,
+  "mat_do_khuat": 340.8,
+  "manh": 15,
+  "ucx": 0
+ },
+ "BienHieu": {
+  "tam_giac": 1372,
+  "dien_tich": 1.143,
+  "mat_do_nhin": 743.5,
+  "mat_do_khuat": 263.7,
+  "manh": 26,
+  "ucx": 0
+ }
+}
