@@ -1,0 +1,56 @@
+--- a/game/DaoVongKiem/Source/DaoVongKiem/DVKWeather.h
++++ b/game/DaoVongKiem/Source/DaoVongKiem/DVKWeather.h
+@@ -77,6 +77,10 @@
+ 	UPROPERTY(Transient) TArray<TObjectPtr<AActor>> Swinging;
+ 	TArray<FQuat> SwingBase;
+ 	void Swing();
++	// Đèn chậu than (nhãn DVKLua, d11_anh_sang_ue.py): bập bùng. Xa hơn 45 m thì giữ nguyên.
++	UPROPERTY(Transient) TArray<TObjectPtr<class ULocalLightComponent>> Braziers;
++	TArray<float> BrazierBase;
++	void Flicker();
+ 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Leaves;
+ 	TArray<float> LeafSway;
+ 
+--- a/game/DaoVongKiem/Source/DaoVongKiem/DVKWeather.cpp
++++ b/game/DaoVongKiem/Source/DaoVongKiem/DVKWeather.cpp
+@@ -151,6 +151,10 @@
+ 	for (TActorIterator<AActor> It(W); It; ++It)
+ 	{
+ 		if (It->ActorHasTag(TEXT("DVKDungDua"))) { Swinging.Add(*It); SwingBase.Add(It->GetActorQuat()); }
++		if (It->ActorHasTag(TEXT("DVKLua")))
++		{
++			if (ULocalLightComponent* L = It->FindComponentByClass<ULocalLightComponent>()) { Braziers.Add(L); BrazierBase.Add(L->Intensity); }
++		}
+ 		if (!It->ActorHasTag(TEXT("DVKSangTroi"))) { continue; }
+ 		if (ULocalLightComponent* L = It->FindComponentByClass<ULocalLightComponent>()) { SkyHoles.Add(L); SkyHoleBase.Add(L->Intensity); }
+ 	}
+@@ -226,6 +230,21 @@
+ 	}
+ }
+ 
++void UDVKWeather::Flicker()
++{
++	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
++	if (!Cam) { return; }
++	const FVector Look = Cam->GetCameraLocation();
++	const double T = GetWorld()->GetTimeSeconds();
++	for (int32 I = 0; I < Braziers.Num(); ++I)
++	{
++		ULocalLightComponent* L = Braziers[I];
++		if (!L || FVector::DistSquared(Look, L->GetComponentLocation()) > FMath::Square(4500.0)) { continue; }
++		const float P = I * 17.3f;
++		L->SetIntensity(BrazierBase[I] * (1.f + 0.16f * FMath::PerlinNoise1D((float)FMath::Fmod(T * 2.3, 256.0) + P) + 0.14f * FMath::PerlinNoise1D((float)FMath::Fmod(T * 7.9, 256.0) + P * 1.7f)));
++	}
++}
++
+ void UDVKWeather::Light()
+ {
+ 	const float Cloud = V[FKind::Cloud], Mist = V[FKind::Fog] * (1.f - 0.85f * CoverNow);
+@@ -306,6 +325,7 @@
+ {
+ 	Super::Tick(Dt);
+ 	Swing();
++	Flicker();
+ 	if (!bAwake) { return; }
+ 	Clock = FMath::Fmod(Clock + Dt, 600.f);
+ 	bool bMoving = false;

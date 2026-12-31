@@ -43,7 +43,7 @@ def nhap_wav(m, sa, sc):
     w = nap(p)
     if not isinstance(w, unreal.SoundWave): N.loi('không nhập được', tep); return
     dat(w, looping=m['lap'], volume=float(m['am_luong_goi_y']))
-    if m['lap']: dat(w, attenuation_settings=None, virtualization_mode=unreal.VirtualizationMode.PLAY_WHEN_SILENT)      # âm lượng về 0 rồi lên lại không quay về đầu tệp
+    if m['lap']: dat(w, attenuation_settings=None, virtualization_mode=unreal.VirtualizationMode.SEEK_RESTART if m['nhom'] in ('lua_chau', 'ruoi') else unreal.VirtualizationMode.PLAY_WHEN_SILENT)      # hai chục chậu lửa: ngoài tầm nghe thì nhả kênh      # âm lượng về 0 rồi lên lại không quay về đầu tệp
     else:
         dat(w, attenuation_settings=sa); c = sc.get(m['nhom'])
         if c: s = w.get_editor_property('concurrency_set'); s.clear(); s.add(c); w.set_editor_property('concurrency_set', s)

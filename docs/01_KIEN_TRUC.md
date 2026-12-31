@@ -56,6 +56,7 @@ Log đúng khi vào game: `Bo nhan vat: /Game/DVK/V2/Character/DA_KnightSetup...
 | Lướt né 8 hướng | Q hoặc Ctrl trái | B |
 | Chống kiếm, nhấc kiếm | F | D-pad xuống |
 | Quay chậm (100, 50, 20%) | T | View |
+| Đổi chế độ kiếm, phép | P | |
 | Đổi thời tiết | R | D-pad trái |
 | Mini map: nhỏ, cả đảo, tắt | M | |
 | Ẩn, hiện bảng phím | H | Menu |
@@ -64,7 +65,7 @@ Log đúng khi vào game: `Bo nhan vat: /Game/DVK/V2/Character/DA_KnightSetup...
 | Đảo camera trái phải | | D-pad phải |
 | Thoát | Esc | |
 
-Phím 1 đến 0 phát từng clip để xem, có ở bản editor và Development, không có ở Shipping.
+Phím 1 đến 0 phát từng clip để xem, có ở bản editor và Development, không có ở Shipping. Phím V đổi tốc độ chạy 1, 3, 6 lần để soát map (hoặc mở game với `-DVKChayNhanh=6`), cũng không có ở Shipping.
 
 Thêm nút mới: khai trong `BuildInput()` và `SetupPlayerInputComponent()`, rồi thêm dòng vào `DVKLegend.cpp` và `pipeline/dong_goi/HUONG_DAN_CHOI.txt`.
 

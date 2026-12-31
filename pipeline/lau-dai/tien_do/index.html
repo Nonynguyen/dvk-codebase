@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Theo dõi dựng lâu đài</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1c18;--up:#262721;--up2:#33342c;--ln:#45463c;--ink:#ece5d3;--mut:#b3ad9b;--am:#d8b04a;--ok:#8dbb7c;--er:#ef8468}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Alegreya Sans",system-ui,sans-serif}
+.w{max-width:1360px;margin:auto;padding:20px 20px 60px}h1,h2{font-family:"Grenze Gotisch",serif;font-weight:500;line-height:1.15;margin:0}h1{font-size:40px}h2{font-size:27px;margin-bottom:12px}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between;margin-bottom:18px}#may{color:var(--mut)}
+button,select{font:inherit;color:var(--ink);background:var(--up);border:1px solid var(--ln);border-radius:4px;min-height:44px;padding:6px 14px;cursor:pointer}button:hover{background:var(--up2)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+#nay{background:var(--up);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:6px 30px;align-items:center}#nay.doi{background:#4a3b14}#nay.mat{background:#4a231b}#viec{font-size:23px;font-weight:500;line-height:1.3}#nay small,.mo{color:var(--mut)}#pt{font:500 46px/1 "Grenze Gotisch",serif;font-variant-numeric:tabular-nums;text-align:right}
+.bar{grid-column:1/-1;height:8px;background:var(--bg);margin-top:8px}.bar i{display:block;height:100%;background:var(--am);transition:width .5s}
+.dk{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px}
+.g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:34px;align-items:start}
+.b{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);border-radius:0;padding:9px 10px}.b[aria-pressed=true]{background:var(--up2);color:var(--ink)}.b .tt{color:var(--mut);white-space:nowrap}.b.xong .tt{color:var(--ok)}.b.loi .tt{color:var(--er)}.b.lam .tt,.b.doi .tt{color:var(--am)}
+.b .l{grid-column:2/-1;height:6px;background:var(--up2);position:relative}.b[aria-pressed=true] .l{background:var(--bg)}.b .l i{position:absolute;top:0;bottom:0;background:#77765f}.b.xong .l i{background:var(--ok)}.b.lam .l i,.b.doi .l i{background:var(--am)}.b.loi .l i{background:var(--er)}
+#ct ul{list-style:none;padding:0;margin:12px 0}#ct li{padding:5px 0;display:flex;gap:10px}#ct li span{width:18px;flex:none;color:var(--mut)}#ct li.xong span{color:var(--ok)}#ct li.loi span{color:var(--er)}.ket{border-top:1px solid var(--ln);padding-top:10px}
+.anh{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.anh button{padding:0;border:0;background:none;text-align:left;font-size:15px;line-height:1.35}.anh img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:5px;background:var(--up)}
+#log{max-height:330px;overflow:auto;background:var(--up);padding:8px 14px}#log div{display:grid;grid-template-columns:76px 42px 1fr;gap:8px;padding:5px 0;font-size:16px}#log time,#log i{color:var(--mut);font-style:normal;font-variant-numeric:tabular-nums}.dat{color:var(--ok)}.loi_{color:var(--er)}
+section{margin-top:34px}.hd{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}.hd h2{margin:0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 14px 8px 0;border-top:1px solid var(--ln);vertical-align:top}th{color:var(--mut);font-weight:500;border:0}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:96vw;max-height:96vh}dialog::backdrop{background:#000c}dialog img{max-width:96vw;max-height:80vh;display:block;margin:auto}dialog div{display:flex;flex-wrap:wrap;gap:8px;padding:12px;align-items:center}dialog p{flex:1;margin:0;min-width:200px}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}h1{font-size:32px}#viec{font-size:20px}#pt{font-size:36px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<header><h1>Theo dõi dựng lâu đài</h1><span id="may">Đang kết nối</span></header>
+<div id="nay"><div><div id="viec" aria-live="polite">Đang tải</div><small id="phu"></small></div><div><div id="pt"></div><small id="con"></small></div><div class="bar"><i id="thanh"></i></div></div>
+<div class="dk"><button id="theo" aria-pressed="true">Tự chuyển tới bước đang chạy</button><button id="bao" aria-pressed="false">Báo khi cần tôi duyệt</button></div>
+<div class="g"><div><h2>Mười hai bước</h2><div id="bs"></div></div><div id="ct"></div></div>
+<section><div class="hd"><h2>Nhật ký</h2><select id="loc" aria-label="Lọc nhật ký"><option value="">Mọi bước</option></select></div><div id="log" tabindex="0"></div></section>
+<section><h2>Số đo</h2><table><thead><tr><th>Phép đo</th><th>Kết quả</th><th>Ngưỡng</th></tr></thead><tbody id="so"></tbody></table></section>
+<section><div class="hd"><h2>Ảnh mới nhất</h2><button id="them" aria-pressed="false">Xem tất cả ảnh</button></div><div class="anh" id="moi"></div></section></div>
+<dialog id="xem"><img alt=""><div><p></p><button data-d="-1">Ảnh trước</button><button data-d="1">Ảnh sau</button><button data-d="0">Đóng</button></div></dialog>
+<script>
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TT={cho:'Chưa làm',lam:'Đang làm',xong:'Xong',loi:'Lỗi',doi:'Chờ bạn duyệt'},dur=s=>s<60?Math.max(0,Math.floor(s))+' giây':s<3600?Math.floor(s/60)+' phút':Math.floor(s/3600)+' giờ '+Math.floor(s%3600/60)+' phút',gio=t=>new Date(t*1000).toLocaleTimeString('vi-VN',{hour12:false});
+let J,M,ver,lech=0,mat=false,chon='D01',theo=true,het=false,bao=false,cuDoi='',ds=[],di=0;
+const now=()=>Date.now()/1000+lech,ty=b=>b.tt==='xong'?1:b.tt==='cho'?0:b.viec.length?b.viec.filter(v=>v.tt==='xong').length/b.viec.length:0;
+function lich(){const m={};for(const b of J.buoc){b.s=Math.max(0,...(b.can||[]).map(c=>m[c]||0));m[b.ma]=b.f=b.s+(b.phut||30)}return Math.max(...J.buoc.map(b=>b.f))}
+function nong(){if(!J)return;const n=now(),d=J.dang||[],cho=J.buoc.find(b=>b.tt==='doi'),T=J.buoc.reduce((a,b)=>a+(b.phut||30),0),x=J.buoc.reduce((a,b)=>a+(b.phut||30)*ty(b),0);
+ $('nay').className=mat?'mat':cho?'doi':'';$('viec').textContent=mat?'Mất kết nối. Trang sẽ tự nối lại.':cho&&!d.length?`Cần bạn duyệt: ${cho.ten}`:d.length?d.map(v=>`${v.ma}: ${v.noi}`).join('. '):J.nghi||'Không có việc nào đang chạy';
+ $('phu').textContent=(d.length?`Đã chạy ${dur(n-d[0].tu)}. `:'')+`Cập nhật ${dur(n-J.cap_nhat)} trước`;$('pt').textContent=Math.round(x/T*100)+'%';$('con').textContent=`${J.buoc.filter(b=>b.tt==='xong').length} trên ${J.buoc.length} bước xong`;$('thanh').style.width=x/T*100+'%';
+ $('may').textContent=M?(M.chay.length?'Đang mở: '+M.chay.join(', '):'Unreal và Blender đang đóng')+(M.gpu==null?'':`. Card đồ họa ${M.gpu}%`):''}
+const hinh=a=>`<button data-a="${e(a.tep)}"><img loading="lazy" src="anh/${encodeURIComponent(a.tep)}?${a.luc}" alt="">${e(a.ten)}<br><span class="mo">${e(a.ma)}, ${gio(a.luc)}</span></button>`;
+function ve(){const E=lich();if(theo){const d=J.dang?.at(-1)?.ma||J.buoc.find(b=>b.tt==='doi')?.ma;if(d)chon=d}
+ $('bs').innerHTML=J.buoc.map(b=>`<button class="b ${b.tt}" data-b="${b.ma}" aria-pressed="${b.ma===chon}"><b>${b.ma}</b><span>${e(b.ten)}</span><span class="tt">${b.tt==='xong'&&b.bat?dur(b.het-b.bat):TT[b.tt]}</span><span class="l" title="Vị trí trong lịch dự kiến"><i style="left:${b.s/E*100}%;width:${(b.f-b.s)/E*100}%"></i></span></button>`).join('');
+ const b=J.buoc.find(b=>b.ma===chon),A=J.anh.filter(a=>a.ma===chon).reverse();
+ $('ct').innerHTML=`<h2>${b.ma}. ${e(b.ten)}</h2><span class="mo">${TT[b.tt]}. Dự kiến ${b.phut||'?'} phút${b.bat?`, thực tế ${dur((b.het||now())-b.bat)}`:''}.${(b.can||[]).length?` Làm sau ${b.can.join(', ')}.`:''}${b.duyet?' Bước này cần bạn duyệt.':''}</span><ul>${b.viec.map(v=>`<li class="${v.tt||''}"><span>${v.tt==='xong'?'✓':v.tt==='loi'?'✕':'○'}</span>${e(v.t)}</li>`).join('')}</ul>${b.ket?`<p class="ket">${e(b.ket)}</p>`:''}<p class="mo">Đạt khi: ${e(b.dat||'')}</p><div class="anh">${A.map(hinh).join('')||'<span class="mo">Bước này chưa có ảnh.</span>'}</div>`;
+ const l=$('loc').value;if($('loc').options.length<2)J.buoc.forEach(b=>$('loc').add(new Option(b.ma+' '+b.ten,b.ma)));
+ $('log').innerHTML=J.nhat_ky.filter(q=>!l||q.ma===l).slice(-300).reverse().map(q=>`<div><time>${gio(q.luc)}</time><i>${e(q.ma)}</i><span class="${q.loai==='loi'?'loi_':q.loai}">${e(q.noi)}</span></div>`).join('')||'Chưa có gì.';
+ $('so').innerHTML=J.so.map(s=>`<tr><td>${e(s.ten)}</td><td class="${s.kq==='loi'?'loi_':s.kq}">${e(s.gia)}</td><td>${e(s.muc)}</td></tr>`).join('')||'<tr><td colspan="3">Chưa đo.</td></tr>';
+ $('moi').innerHTML=J.anh.slice().sort((a,b)=>b.luc-a.luc).slice(0,het?999:8).map(hinh).join('')||'<span class="mo">Ảnh sẽ hiện ở đây khi có.</span>';
+ const c=J.buoc.find(b=>b.tt==='doi')?.ma||'';document.title=(c?'Cần duyệt: ':'')+'Theo dõi dựng lâu đài';if(c&&c!==cuDoi&&bao)new Notification('Lâu đài cần bạn duyệt',{body:J.buoc.find(b=>b.ma===c).ten});cuDoi=c}
+async function lay(){try{J=await(await fetch('tien_do.json')).json();mat=false;if(J.cap_nhat!==ver){ver=J.cap_nhat;ve()}}catch{mat=true}nong();setTimeout(lay,2000)}
+async function hoi(){try{M=await(await fetch('may.json')).json();lech=M.gio-Date.now()/1000}catch{}setTimeout(hoi,5000)}
+function hien(){const a=ds[di],m=$('xem').querySelector('img');m.src=`anh/${encodeURIComponent(a.tep)}?${a.luc}`;m.alt=a.ten;$('xem').querySelector('p').textContent=`${a.ten} (${di+1}/${ds.length})`}
+document.onclick=v=>{const b=v.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.b){chon=D.b;theo=false;$('theo').setAttribute('aria-pressed',false);ve()}
+ else if(D.a){const o=b.closest('#ct');ds=J.anh.filter(a=>!o||a.ma===chon).sort((a,b)=>b.luc-a.luc);di=ds.findIndex(a=>a.tep===D.a);hien();$('xem').showModal()}
+ else if(D.d){+D.d?(di=(di+ +D.d+ds.length)%ds.length,hien()):$('xem').close()}
+ else if(b.id==='theo'){theo=!theo;b.setAttribute('aria-pressed',theo);ve()}
+ else if(b.id==='them'){het=!het;b.setAttribute('aria-pressed',het);ve()}
+ else if(b.id==='bao')Notification.requestPermission().then(p=>{bao=p==='granted'&&!bao;b.setAttribute('aria-pressed',bao);if(p!=='granted')b.textContent='Trình duyệt đang chặn thông báo'})};
+$('loc').onchange=()=>ve();$('xem').onkeydown=v=>{const k={ArrowLeft:-1,ArrowRight:1}[v.key];if(k){di=(di+k+ds.length)%ds.length;hien()}};
+hoi();lay();setInterval(nong,1000);
+</script></body></html>

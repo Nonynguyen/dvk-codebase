@@ -1,0 +1,8 @@
+DaoVongKiem/Content/Paks/DaoVongKiem-Windows.pak tep trong goi: 1873 ma 0
+DaoVongKiem/Content/Paks/DaoVongKiem-Windows.utoc tep trong goi: 3090 ma 0
+DaoVongKiem/Content/Paks/global.utoc tep trong goi: 0 ma 3
+tep roi 43 | cam: 0 [] | chi con mo ta: 0
+trong pak va manifest 9059 | cam: 0 [] | chi con mo ta: 6
+noi dung ngoai V2 hoac map thu lot vao ban game: 0 []
+goi V2 trong ban game: 1634
+DAT

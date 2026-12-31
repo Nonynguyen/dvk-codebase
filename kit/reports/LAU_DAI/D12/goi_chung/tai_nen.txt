@@ -1,0 +1,1 @@
+nen: 0 %, 1751 MiB, 1710 MHz, 58 CPU 1%, RAM trong 21.5 GB 

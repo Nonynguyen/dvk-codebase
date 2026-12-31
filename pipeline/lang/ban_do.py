@@ -8,6 +8,13 @@ N = 2048; R = lambda f: [(float(r['ue_x_cm'])/100, float(r['ue_y_cm'])/100, r) f
 px = lambda p: ((p[1]+300)/600*N, (300-p[0])/600*N)
 def duong(d, ps, mau, day):
     q = [px(p) for p in ps]; d.line(q, fill=mau, width=day, joint='curve'); [d.ellipse((x-day/2, y-day/2, x+day/2, y+day/2), fill=mau) for x, y in q]
+def lau_dai(d, tu):
+    """Nền lâu đài theo pipeline/lau-dai/bo_cuc.py (nạp theo đường dẫn vì trùng tên bo_cuc): hai cánh, thân cao, phòng ngai, lối từ cổng vào cửa."""
+    import importlib.util as iu; k = iu.spec_from_file_location('bo_cuc_lau_dai', L.DVK+'/pipeline/lau-dai/bo_cuc.py'); C = iu.module_from_spec(k); k.loader.exec_module(C); D = (24, 22, 18)
+    o = lambda u0, v0, u1, v1: [px(C.dao(u, v)[:2]) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+    for q in ([(-22, 0, 22, 28)], [p[4:] for p in C.PHONG if p[2] == 0]): [d.polygon(o(*h), fill=(150, 146, 136), outline=D, width=2) for h in q]
+    d.polygon(o(-8, 0, 8, 28), fill=(196, 190, 174), outline=D, width=3); d.polygon(o(-12, 0, -8, 8), fill=(196, 190, 174), outline=D, width=2); d.line([p for p in o(-22, 0, 22, 28)]+[o(-22, 0, 22, 28)[0]], fill=D, width=5)
+    duong(d, [tu, C.dao(0, 0)[:2]], D, 15); duong(d, [tu, C.dao(0, 0)[:2]], (214, 205, 180), 8); d.line([px(C.dao(0, v)[:2]) for v in (1, C.THAM[2])], fill=(170, 40, 34), width=8); x, y = px(C.dao(*C.NGAI[:2])[:2]); d.ellipse((x-8, y-8, x+8, y+8), fill=(255, 196, 70), outline=D, width=2)
 def ve():
     s = open(L.DVK+'/docs/lang/ke_hoach_lang.html', encoding='utf-8').read(); b = re.search(r'"?img"?\s*:\s*"([A-Za-z0-9+/=]{1000,})"', s).group(1)
     im = Image.open(io.BytesIO(base64.b64decode(b))).convert('RGB').resize((N, N), Image.LANCZOS); d = ImageDraw.Draw(im)
@@ -18,7 +25,7 @@ def ve():
     for p in t: x, y = px((p['x']/100, p['y']/100)); d.ellipse((x-6, y-6, x+6, y+6), fill=(205, 84, 60), outline=(24, 22, 18))
     for h in L.NHA:
         b = L.nha(h[0]); g = [px(b['tam']+b['t']*b['w']/2*i+b['f']*b['d']/2*j) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; d.polygon(g, fill=(176, 74, 52), outline=(24, 22, 18))
-    return im, P, V
+    lau_dai(d, P[-1][:2]); return im, P, V
 def trang(im, P, V):
     k = 2; o = im.crop((330, 640, 2048, 1700)); W, H = o.size; d = ImageDraw.Draw(o); f = ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', 34); g = {r['id']: (x, y) for x, y, r in P+V}
     def nhan(p, t, dx, dy, so=None):

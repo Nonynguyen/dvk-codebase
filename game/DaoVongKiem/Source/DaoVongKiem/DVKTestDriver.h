@@ -56,7 +56,8 @@ private:
 	float BallMin = 1e9f;
 	void AddWallTests();
 	void AddDashTests(); void AddSpearTests(); // DVKDash.cpp
-	void AddLangTests(); // DVKLangTest.cpp
+	void AddLangTests();
+	void AddSwapTests(); // DVKLangTest.cpp
 	void AddPortraits();
 	void GroundCheck();
 	float SlashLen() const;

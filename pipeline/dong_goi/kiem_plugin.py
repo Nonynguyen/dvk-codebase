@@ -26,7 +26,7 @@ else:
         if re.search(r'Manifest_.*\.txt$', f): trong += [l.split('\t')[0] for l in open(os.path.join(B, f), encoding='utf-8', errors='replace').read().split('\n')]
     for ten, L in (('tep roi', ds), ('trong pak va manifest', trong)):
         x = [f for f in L if not qua(f) and (re.search(r'(^|[/\\])(%s)([/\\.]|$)' % '|'.join(sorted(set(CAM) | NR)), f) or 'NoRedist' in f or 'DefaultRemoteControl' in f or re.search(r'python3?\d*\.dll', f, re.I))]; m = [f for f in L if qua(f)]; print(ten, len(L), '| cam:', len(x), x[:12], '| chi con mo ta:', len(m)); loi += bool(x)
-    ngoai = sorted({f for f in trong if re.search(r'Content/DVK/(?!V2/)', f) or 'LV_TestAnim' in f}); print('noi dung ngoai V2 hoac map thu lot vao ban game:', len(ngoai), ngoai[:15]); loi += bool(ngoai)
+    ngoai = sorted({f for f in trong if re.search(r'Content/DVK/(?!(?:V2|Giao|Phep)/)', f) or 'LV_TestAnim' in f}); print('noi dung ngoai V2 hoac map thu lot vao ban game:', len(ngoai), ngoai[:15]); loi += bool(ngoai)
     print('goi V2 trong ban game:', len({f.rsplit('.', 1)[0] for f in trong if 'Content/DVK/V2/' in f}))
     if not trong: print('KHONG DOC DUOC DANH SACH TRONG PAK'); loi += 1
 print('DAT' if not loi else 'KHONG DAT'); sys.exit(bool(loi))

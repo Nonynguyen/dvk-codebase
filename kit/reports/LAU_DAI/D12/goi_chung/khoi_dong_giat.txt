@@ -1,0 +1,14 @@
+khung 1500 tong 16.8 s, khung tren 50 ms: 7, trung vi 300 khung cuoi 8.5 ms
+(khung, giay, ms): [(0, 2.5, 2466), (1, 2.7, 191), (2, 3.0, 333), (30, 3.5, 275), (120, 4.5, 247), (300, 6.3, 255), (900, 11.7, 252)]
+  TextureStreaming/StreamingPool: dau [0.0], lon nhat 143.4, cuoi 143.4
+  TextureStreaming/SafetyPool: dau [0.0], lon nhat 5.0, cuoi 5.0
+  TextureStreaming/TemporaryPool: dau [0.0], lon nhat 50.0, cuoi 50.0
+  TextureStreaming/WantedMips: dau [0.0], lon nhat 143.4, cuoi 143.4
+  TextureStreaming/NonStreamingMips: dau [0.0], lon nhat 53.3, cuoi 29.6
+  TextureStreaming/PendingStreamInData: dau [0.0], lon nhat 47.6, cuoi 0.0
+  TextureStreaming/DesiredDataLoadedPercent: dau [0.0], lon nhat 100.0, cuoi 100.0
+  TextureStreaming/RenderAssetStreamingUpdate: dau [0.0], lon nhat 0.7, cuoi 0.1
+  PSO/PSOMisses: dau [0.0], lon nhat 92.0, cuoi 0.0
+  PSO/PSOComputeMisses: dau [0.0], lon nhat 301.0, cuoi 0.0
+  PSO/ComputePSOHitch: dau [0.0], lon nhat 1.0, cuoi 0.0
+  PSO/ComputePSOHitchTime: dau [0.0], lon nhat 21.5, cuoi 0.0

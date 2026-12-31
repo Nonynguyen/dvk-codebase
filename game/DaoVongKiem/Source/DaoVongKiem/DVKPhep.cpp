@@ -219,6 +219,8 @@ void UDVKPhep::EndPlay(const EEndPlayReason::Type Reason)
 {
 	if (UGameViewportClient* VC = GetWorld() ? GetWorld()->GetGameViewport() : nullptr) { if (Cross) { VC->RemoveViewportWidgetContent(Cross.ToSharedRef()); } }
 	Cross.Reset();
+	if (Reason == EEndPlayReason::Destroyed) { for (ADVKBuNhin* B : Dummies) { if (IsValid(B)) { B->Destroy(); } } } // đổi về kiếm
+	Dummies.Reset();
 	Super::EndPlay(Reason);
 }
 

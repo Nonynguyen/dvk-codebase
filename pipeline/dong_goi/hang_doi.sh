@@ -7,7 +7,7 @@ nguon_on() { local d=$G/game/DaoVongKiem/Binaries/Win64/UnrealEditor-DaoVongKiem
 # xep_hang <ten> [toi da giay] [1 = can nguon C++ khop DLL]. Tao tep pipeline/dong_goi/DUNG de chan.
 xep_hang() { local het=$(( $(date +%s) + ${2:-3600} ))
   while [ $(date +%s) -lt $het ]; do [ -e $DUNG ] && { echo "co tep DUNG"; return 1; }
-    if [ "$3" = 1 ] && ! nguon_on; then sleep 5; continue; fi
+    if [ "$3" = 1 ] && ! nguon_on; then [ -n "$_nhac" ] || { _nhac=1; echo "DANG CHO: C++ moi hon DLL editor, hay bien dich editor truoc (pipeline/ue_build.bat)"; }; sleep 5; continue; fi
     bash $KHOA lay $1 120 >/dev/null || continue
     [ ! -e $DUNG ] && [ "$(game_mo)" = 0 ] && { [ "$3" != 1 ] || nguon_on; } && { echo "co khoa $1 $(date +%T)"; return 0; }
     bash $KHOA nha $1; echo "tra khoa: con cua so DaoVongKiem hoac nguon C++ dang doi $(date +%T)"; sleep 20; done; return 1; }

@@ -1,0 +1,18 @@
+===== kit/reports/LAU_DAI/D12/goi_chung/lan1/game.log 581465
+ResolutionLodBiasDirectional [('-0.5', '      LastSetBy: ProjectSetting')]
+map ['/Game/DVK/V2/Maps/LV_DaoVongKiem_V2'] | pawn {'DVKKnight_2147482214'} | kiem 1 | am thanh [('48', '0')] bang co 48 | bo ['/Game/DVK/V2/Character/DA_KnightSetup.DA_KnightSetup']
+
+{'map_dung': True, 'mot_pawn': True, 'mot_kiem': True, 'bo_v2': True, 'toc_co_xuong': True, 'am_du': True, 'khong_loi': True, 'khong_remote': True, 'thoat_sach': True, 'bong_lod_-0.5': True}
+===== kit/reports/LAU_DAI/D12/goi_chung/lan2/game.log 592181
+map ['/Game/DVK/V2/Maps/LV_DaoVongKiem_V2'] | pawn {'DVKKnight_2147482214'} | kiem 1 | am thanh [('48', '0')] bang co 48 | bo ['/Game/DVK/V2/Character/DA_KnightSetup.DA_KnightSetup']
+DVKTEST Pawn DVKKnight_2147482214 mesh_that=1 kiem=SM_KiemVong vi_tri=X=-16200.000 Y=-16800.000 Z=300.388
+{'map_dung': True, 'mot_pawn': True, 'mot_kiem': True, 'bo_v2': True, 'toc_co_xuong': True, 'am_du': True, 'khong_loi': True, 'khong_remote': True, 'thoat_sach': True}
+===== kit/reports/LAU_DAI/D12/goi_chung/dieu_khien/game.log 137283
+map ['/Game/DVK/V2/Maps/LV_DaoVongKiem_V2'] | pawn set() | kiem 0 | am thanh [('48', '0')] bang co 48 | bo ['/Game/DVK/V2/Character/DA_KnightSetup.DA_KnightSetup']
+DVKTEST Pawn DVKKnight_2147482214 mesh_that=1 kiem=SM_KiemVong vi_tri=X=-16200.000 Y=-16800.000 Z=300.388
+{'map_dung': True, 'mot_pawn': 'chi thay 1 pawn cua may thu', 'mot_kiem': 'khong liet ke o luot nay', 'bo_v2': True, 'toc_co_xuong': True, 'am_du': True, 'khong_loi': True, 'khong_remote': True, 'thoat_sach': True}
+===== kit/reports/LAU_DAI/D12/goi_chung/phim_F/game.log 145761
+map ['/Game/DVK/V2/Maps/LV_DaoVongKiem_V2'] | pawn set() | kiem 0 | am thanh [('48', '0')] bang co 48 | bo ['/Game/DVK/V2/Character/DA_KnightSetup.DA_KnightSetup']
+DVKTEST Pawn DVKKnight_2147482214 mesh_that=1 kiem=SM_KiemVong vi_tri=X=-16200.000 Y=-16800.000 Z=300.388
+{'map_dung': True, 'mot_pawn': 'chi thay 1 pawn cua may thu', 'mot_kiem': 'khong liet ke o luot nay', 'bo_v2': True, 'toc_co_xuong': True, 'am_du': True, 'khong_loi': True, 'khong_remote': True, 'thoat_sach': True}
+DAT 0

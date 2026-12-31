@@ -1,17 +1,17 @@
-# Graph Report - dvk-codebase  (2026-12-31)
+# Graph Report - dvk  (2027-01-01)
 
 ## Corpus Check
-- 479 files · ~477,834 words
+- 620 files · ~610,947 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 37 file(s) not represented in the graph (top: .bat 12, .csv 10, (none) 4)
+- Unclassified: 52 file(s) not represented in the graph (top: .csv 21, .bat 13, (none) 4)
 
 ## Summary
-- 4243 nodes · 7169 edges · 330 communities (248 shown, 82 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 427 edges (avg confidence: 0.86)
+- 4430 nodes · 7474 edges · 316 communities (245 shown, 71 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 438 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `09c19ad6`
+- Built from commit: `2f96d793`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,11 +21,11 @@
 - ADVKTestDriver
 - FDVKAudio
 - kiem_truoc.py
-- pil
+- DVKFireSim.cpp
 - DVKLegend.cpp
-- csv
+- giay
 - DVKPhep.cpp
-- sys
+- FStroke
 - numpy
 - dvk_bang.py
 - tao_am.py
@@ -40,61 +40,62 @@
 - Trạng thái, 25-12-2026
 - Từng thẻ
 - FDVKFireSim
-- Công thức dùng lại
+- ADVKTestDriver::BeginPlay
 - Quy trình
 - re
 - _nguon/do_game.py
-- server.py
-- DVKTestDriver.cpp
+- DVKFauna.h
+- .Add
 - UDVKKnightSetup
 - kiem_am.py
 - dvk_ue.py
 - Kiểm chứng và bằng chứng
 - FDVKBladePath
-- Nhân vật góc nhìn thứ ba chỉ bằng C++, có máy thử tự động
-- Nét chém, nhịp đòn và cách làm mockup
-- UDVKPhep
+- DVKKnight.h
+- FRow
+- SDVKMiniMap
 - Kiểm animation A10, 2026-12-23 19:43:47
 - quay.py
 - Dựng animation từ video mẫu
-- Quy trình
+- Môi trường dựng hoàn toàn bằng script
 - W
 - 3_ue.py
-- DVKWorldActors.h
+- DVKTestDriver.h
 - UDVKAnimInstance
-- .Tick
-- Đạo cụ dựng từ ảnh concept
-- .Build
-- Kiểm animation A10, 2026-12-23 21:02:30
-- hashlib
 - .Frame
+- Đạo cụ dựng từ ảnh concept
+- coreminimal
+- Kiểm animation A10, 2026-12-23 21:02:30
+- UDVKWeather
+- DVKWeather.cpp
 - A10 / 01 / bản v3, đợt 1 / 2026-12-23
 - Kiểm animation A10, 2026-12-23 21:26:43
-- json
-- cau_hinh.py
+- csv
+- glob
 - fps/do_game.py
 - Kiểm animation A10, 2026-12-23 21:03:41
-- nhay.py
+- pickle
+- FLayer
 - FDVKNode_Locomotion
-- FBit
-- Điều khiển Substance Painter 9.1.1 bằng script
-- FDVKAnimProxy
+- FBuf
+- dat
+- math
 - Quy trình
-- Màu và vật liệu nhân vật theo concept
-- py
+- UDVKMiniMap
+- 2_spp.py
 - ab.sh
 - b2_vat_lieu.py
 - .BindTestKeys
-- FDVKNode_FloorLift
-- FDVKMove
-- DVKWeaponFX_Kiem.cpp
-- FStroke
-- Tóc bằng hair card, dựng và kiểm bằng script
 - 2_spp.py
+- DVKAudio.cpp
+- DVKWeaponFX_Kiem.cpp
+- DVKTestDriver.cpp
+- Tóc bằng hair card, dựng và kiểm bằng script
+- bpy
 - VatLieu
-- DVKKnight.h
-- coreminimal
-- FBuf
+- DVKWeather.h
+- FAuraLayer
+- .Frame
 - FDVKElementStrike
 - Phần 2: combo nhiều đòn từ clip nhiều góc máy (dự án giáo)
 - vfx/README.md
@@ -104,42 +105,41 @@
 - FDVKElementFX
 - Ánh sáng sau mưa, phơi sáng theo vùng, và đo rồi tối ưu tốc độ khung
 - game.sh
-- b5_canh.py
+- Trạng thái và việc tiếp theo
 - .Notify
-- DVKKnightSetup.h
-- .FinishSlash
+- Ghép animation: từ clip nguồn tới clip chạy trong game
 - FDVKCue
-- ADVKTestDriver::BeginPlay
-- Các bước
-- b3_luoi.py
+- FBit
+- audit_blender.py
+- dvk_ue.py
 - hang.sh script
 - DVKEditorTools.h
 - docs/README.md
 - DVKFire
 - FDVKFireSim::FCam
-- FLayer
+- Cài đặt trên máy mới
 - Kiểm animation A10, 2026-12-23 21:09:48
 - Kiểm animation A10, 2026-12-23 21:46:54
 - Kiểm animation A10, 2026-12-23 20:53:39
-- FPuff
+- FDVKStrike
 - Kiến trúc mã
 - traceback
 - Lưới, UV và bake cho nhân vật giáp
 - chup_nhan_vat.py
-- Trạng thái và việc tiếp theo
+- Quy trình
 - FDVKFireView
 - unrealbuildtool
 - FDVKFireSim::FNode
 - A06 / 02 / 2026-12-23
 - Nhận định của người kiểm
 - Mô phỏng váy và khăn trên chuỗi xương
-- b11_net_tron.py
-- DVKPhepLon.cpp
+- b5_canh.py
+- json
 - b8_heavy_fx.py
-- unreal
+- b9_net_chem.py
 - choose.py
 - Quy trình chạy
-- ADVKBuNhin
+- Các bước
 - Đảo Vọng Kiếm, hướng dẫn thực hiện
 - A03 / 02 / 2026-12-23
 - A10 / full / 23-12-2026: nhân vật hoàn chỉnh trên rig cuối
@@ -170,10 +170,10 @@
 - Hợp đồng chung cho bản MOCK (Đảo Vọng Kiếm)
 - Nhom
 - Lửa trên vũ khí
-- .Jag
-- FDraw
-- FDVKFireVert
-- FAuraLayer
+- FDVKThuSoLieu
+- DVKWeather.h
+- FDVKWeatherFrame
+- kiem_fbx.py
 - FHeat
 - A09/01/report.md
 - Nhận định của người kiểm (dot1, SUA 1)
@@ -183,47 +183,45 @@
 - A08 · Dựng bộ xương và kiểm tra trục khớp
 - A09 · Gán trọng số cho da, giáp, xích và vải
 - A25 · Kiểm tra hồi quy và phân loại lỗi
-- .Play
+- FPoint
 - Harness: cách chạy một dự án
-- a03/1_luoi.py
+- 02/script/lib.py
 - Backlog Đảo Vọng Kiếm, dừng lúc 00:16 ngày 24-12-2026
 - b7_am_thanh.py
 - thu_tuy_chinh.py
 - Giai đoạn 2: môi trường (từ 2026-12-23)
-- u2_nhap.py
+- unreal
 - Sét lan trên vũ khí
-- 03/script/uvcheck.py
+- Công thức dùng lại
 - ao_hai_mat.py
 - Tài sản: hình ảnh, chuyển động, âm thanh
-- Bẫy đã gặp
-- Cài đặt trên máy mới
-- DVKPhep.h
-- FPoint
+- FBase
+- Chuỗi đòn mới và lướt né
+- Âm thanh tổng hợp bằng mã và gắn vào UE
+- FSpark
 - kit/README.md
 - A03 / 03 / 2026-12-23
-- 02/script/lib.py
+- b1_texture.py
 - A06 / 03 / 2026-12-23
-- 03/script/lib.py
+- DVKHeavyFX.cpp
 - A09 / 02 / 2026-12-23
 - A17 (và phần đá xây A20) / 01, lượt 2 / 2026-12-23
 - A21, lần 03: số đo cuối của U3 (cháy trắng ở đồng cỏ)
 - moi_truong.sh
-- a20/1_luoi.py
-- Nhập bộ hoàn thiện vào UE 5.9
+- FDVKNode_FloorLift
+- chup_trang.mjs
 - chay_kiem.sh
-- Cấu trúc và bảng đường dẫn cũ sang mới
-- ADVKKnight::BeginPlay
-- .OptionsVisible
+- FAtlas
+- EViec
 - FStep
 - A06 / 01 / 2026-12-23
-- tex.py
+- ev
 - A22 / 01 / 2026-12-23
 - thu_editor.sh
-- Chuỗi đánh thường mới AS_Light1..4 (25-12-2026)
 - Giai đoạn 2: hoàn thiện nhân vật (từ 2026-12-23 18:00)
-- Phần chung: nét chém, nhịp, tiếng, cách quay
+- EHinh
 - Tiếng lửa cho vũ khí
-- FRender
+- Đảo Vọng Kiếm: tài liệu bàn giao
 - A03: thông số đã biết, chưa đủ để chốt thẻ
 - A05 / 01 / 2026-12-23
 - A07 / 01 / 2026-12-23
@@ -233,23 +231,21 @@
 - A12 / 01 / 2026-12-23
 - phim.sh
 - A19 / 01 / 2026-12-23, lượt 2 (đặt lại theo địa hình và thành đã chốt)
-- Knowledge-base: làm game 3D bằng agent, từ concept tới bản đóng gói
+- FDVKAnimProxy
 - chay_ue.sh
 - a07/chup.sh
-- tai.py
+- subprocess
 - hang_doi.sh
 - Chuẩn mỹ thuật nữ hiệp sĩ (chủ dự án chốt 2026-12-23)
-- b1_texture.py
 - b7_bong.py
 - dung_va_thu.sh
 - dung_va_thu_tex.sh
-- FDVKStrike
+- tao_am_thoi_tiet.py
 - chay_b7.sh
 - FDVKFireSim::FDVKFireSim
-- FAtlas
 - Năng lực công cụ, đo ngày 2026-12-23
 - A01 / 01 / 2026-12-23
-- export
+- .Draw
 - A04 / 01 / 2026-12-23
 - A07 / 02 / 2026-12-23
 - A08 / 01 / 2026-12-23
@@ -270,8 +266,8 @@
 - hoi_quy.sh
 - chup.sh script
 - Đảo Vọng Kiếm
-- p2_nhap.py
-- FDVKFireModule
+- .FinishSlash
+- .OnMontageStarted
 - hair_selection.md
 - Cấu hình máy và bản đo A24 (mẫu, chưa đo)
 - Danh sách lỗi, bản chưa có
@@ -285,10 +281,10 @@
 - quay_fx.sh
 - quay_phim.sh
 - thu_a14_a15.sh
-- ue_giao/dich.sh
-- ue_giao/thu.sh
+- dich.sh
+- thu.sh
 - chon.sh
-- .Sound
+- Quy trình
 - A02/01/report.md
 - painter_request.md
 - lay_ve.sh
@@ -307,115 +303,110 @@
 - cho_combo_tho.sh
 - ghep_light.sh
 - anh.sh
-- FDVKWeaponFX
-- Điều phối nhiều agent trên một máy
-- .IsValid
-- FBolt
-- FChunk
-- FLocDang
-- Quy trình
-- DVKTestDriver.h
-- Môi trường dựng hoàn toàn bằng script
-- p0_bu_nhin.py
-- DVKGameMode.h
-- FDVKBeat
-- Công thức dùng lại
-- DVKAudio.h
-- why.py
-- DVKWeaponFX.h
-- Công thức dùng lại
-- Công thức dùng lại
-- Thêm hiệu ứng cho một vũ khí mới
-- DVKFire.h
-- A10 / 02 / 2026-12-23
-- ue_phep/dich.sh
-- nhap.sh
-- ue_phep/thu.sh
+- FPoint
+- tao_fx.py
+- b11_net_tron.py
+- collections
+- DVKAnimInstance.cpp
+- Đảo Vọng Kiếm: tài liệu bàn giao
+- .Tick
+- Bẫy đã gặp
+- DVKGameMode.cpp
+- Nhập bộ hoàn thiện vào UE 5.9
+- 02/script/lib.py
+- UDVKSpringArm
+- DVKAnimInstance.h
+- kiem.py
+- script/chup.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `ADVKKnight` - 232 edges
+1. `ADVKKnight` - 245 edges
 2. `UDVKPhep` - 147 edges
-3. `ADVKTestDriver` - 136 edges
+3. `ADVKTestDriver` - 126 edges
 4. `FDVKHeavyFX` - 104 edges
-5. `FDVKFireSim` - 56 edges
-6. `FDVKAudio` - 48 edges
-7. `ADVKBuNhin` - 40 edges
-8. `UDVKAnimInstance` - 38 edges
-9. `UDVKKnightSetup` - 35 edges
-10. `giay()` - 31 edges
+5. `UDVKWeather` - 92 edges
+6. `FDVKFireSim` - 56 edges
+7. `FDVKAudio` - 48 edges
+8. `ADVKBuNhin` - 40 edges
+9. `UDVKAnimInstance` - 38 edges
+10. `UDVKKnightSetup` - 35 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `1. Bộ khung `DVKHeavyFX.h/.cpp`` --references--> `FDVKAudio`  [INFERRED]
   pipeline/PLAN_HEAVY_FX.md → game/DaoVongKiem/Source/DaoVongKiem/DVKAudio.h
-- `Đã thử và bỏ` --references--> `FDVKBladePath`  [INFERRED]
-  vfx/chung/knowledge-base/net-chem-va-mockup.md → game/DaoVongKiem/Source/DVKFXCore/DVKBladePath.h
 - `Công thức dùng lại` --references--> `FDVKBeat`  [INFERRED]
   vfx/chung/knowledge-base/net-chem-va-mockup.md → game/DaoVongKiem/Source/DaoVongKiem/DVKWeaponFX.h
+- `Đã thử và bỏ` --references--> `FDVKBladePath`  [INFERRED]
+  vfx/chung/knowledge-base/net-chem-va-mockup.md → game/DaoVongKiem/Source/DVKFXCore/DVKBladePath.h
 - `Chưa làm trong game` --references--> `FDVKElementFX`  [INFERRED]
   vfx/lightning/knowledge-base/set-lan-tren-vu-khi.md → game/DaoVongKiem/Source/DVKFXCore/DVKElementFX.h
-- `Lửa kiểu 7 vào game (25-12-2026)` --references--> `DVKFire`  [INFERRED]
-  pipeline/LIGHT_COMBO.md → game/DaoVongKiem/Source/DVKFire/DVKFire.Build.cs
+- `4. Hình theo dáng đòn` --references--> `EDVKStrikeShape`  [INFERRED]
+  vfx/chung/knowledge-base/net-chem-va-mockup.md → game/DaoVongKiem/Source/DVKFXCore/DVKElementFX.h
 
 ## Import Cycles
 - None detected.
 
-## Communities (330 total, 82 thin omitted)
+## Communities (316 total, 71 thin omitted)
 
 ### Community 0 - "ADVKKnight"
 Cohesion: 0.02
-Nodes (81): ADVKKnight::EndDash(), ADVKKnight::LoadDash(), ADVKKnight::OnDash(), ADVKKnight, Accessories, ActiveSlash, Arm, ArmRate (+73 more)
+Nodes (82): ADVKKnight, Accessories, ActiveSlash, Arm, ArmRate, Audio, bComboQueued, bDashLanded (+74 more)
 
 ### Community 1 - "FDVKHeavyFX"
 Cohesion: 0.03
 Nodes (61): ADVKKnight, FDVKHeavyFX, bArc, Base, bDrawn, bElem, bFireOn, Bits (+53 more)
 
 ### Community 2 - "ADVKTestDriver"
-Cohesion: 0.02
+Cohesion: 0.03
 Nodes (68): ADVKTestDriver, ArmHi, ArmJump, ArmLast, ArmLo, ArmShort, BallMin, bClicked (+60 more)
 
 ### Community 4 - "FDVKAudio"
-Cohesion: 0.07
-Nodes (20): FDVKAudio, BedLevel, Beds, bUpper, Cur, CurPos, Footsteps, Ground (+12 more)
+Cohesion: 0.06
+Nodes (25): ADVKKnight, FDVKAudio, BedLevel, Beds, bUpper, Cur, CurPos, Footsteps (+17 more)
 
 ### Community 5 - "kiem_truoc.py"
 Cohesion: 0.08
 Nodes (41): API: cái nào chạy, cái nào không, Bản sao riêng cho một bộ vũ khí (giáo), Chưa giải quyết, Chạy biến thể mà không đụng bản chính, Công thức dùng lại, Cổng kiểm, Dùng khi nào, Lệnh chạy (+33 more)
 
+### Community 6 - "DVKFireSim.cpp"
+Cohesion: 0.18
+Nodes (8): FDVKFireSim::Cancel(), FDVKFireSim::IsReady(), FDVKFireSim::Kick(), FDVKFireSim::SpreadTime(), Mix(), Or(), Rnd(), Sm()
+
 ### Community 7 - "DVKLegend.cpp"
 Cohesion: 0.06
-Nodes (23): APlayerController, ChipOff(), ChipOn(), SDVKLegend::IsPad(), EOpt, Mouse, None, PadX (+15 more)
+Nodes (24): APlayerController, ChipOff(), ChipOn(), SDVKLegend::IsPad(), EOpt, Mouse, None, PadX (+16 more)
 
-### Community 8 - "csv"
+### Community 8 - "giay"
 Cohesion: 0.05
-Nodes (4): do(), ptri(), nap(), doc()
+Nodes (5): do(), ptri(), analyze(), nap(), doc()
 
 ### Community 9 - "DVKPhep.cpp"
 Cohesion: 0.07
-Nodes (5): ADVKKnight::DashSound(), ADVKBuNhin::Body(), UDVKPhep::BeginPlay(), Get(), UAnimSequence
+Nodes (7): ADVKKnight::DashSound(), ADVKKnight::EndDash(), ADVKKnight::LoadDash(), ADVKKnight::OnDash(), UDVKEditorTools::SyncMontage(), FDVKHeavyFX::Events(), UAnimSequence
 
-### Community 10 - "sys"
-Cohesion: 0.05
-Nodes (12): d(), ev(), g(), cen(), pose(), co(), cen(), pose() (+4 more)
+### Community 10 - "FStroke"
+Cohesion: 0.12
+Nodes (13): FPast, B, P, T, FStroke, bDone, C, D (+5 more)
 
 ### Community 11 - "numpy"
 Cohesion: 0.05
 Nodes (30): lop(), dinh_that(), hoan_thien(), dat_chan(), nhat(), d(), g(), g() (+22 more)
 
 ### Community 12 - "dvk_bang.py"
-Cohesion: 0.09
-Nodes (23): Bẫy, anim_info(), blend(), _bo(), doc_json(), DoCao, ds_dat(), ds_luoi() (+15 more)
+Cohesion: 0.08
+Nodes (24): Bẫy, anim_info(), blend(), _bo(), doc_json(), DoCao, ds_dat(), ds_luoi() (+16 more)
 
 ### Community 13 - "tao_am.py"
-Cohesion: 0.10
-Nodes (38): bao(), dap(), gam(), tan(), xe(), bot(), buoc(), cam_kiem() (+30 more)
+Cohesion: 0.13
+Nodes (31): bot(), buoc(), cam_kiem(), cham(), chum_xich(), chuong(), dai(), dap() (+23 more)
 
 ### Community 14 - "DVKKnight.cpp"
 Cohesion: 0.05
-Nodes (20): ADVKKnight::BuildInput(), ADVKKnight::InterruptSlash(), ADVKKnight::LoadOptions(), ADVKKnight::LoadVisuals(), ADVKKnight::OnFire(), ADVKKnight::OnHeavyOff(), ADVKKnight::OnLoc(), ADVKKnight::OnMoveStop() (+12 more)
+Nodes (25): ADVKKnight::BeginPlay(), ADVKKnight::BuildInput(), ADVKKnight::InterruptSlash(), ADVKKnight::LoadOptions(), ADVKKnight::LoadVisuals(), ADVKKnight::OnFire(), ADVKKnight::OnHeavyOff(), ADVKKnight::OnLoc() (+17 more)
 
 ### Community 15 - "loc"
-Cohesion: 0.15
-Nodes (14): bat(), chay(), cui(), doc(), hop_xuong(), lat(), ngan(), phang() (+6 more)
+Cohesion: 0.18
+Nodes (13): bat(), chay(), cui(), doc(), hop_xuong(), lat(), ngan(), phang() (+5 more)
 
 ### Community 16 - "Tài sản"
 Cohesion: 0.05
@@ -434,12 +425,12 @@ Cohesion: 0.07
 Nodes (16): ADVKKnight, FAudioDevice, FDVKAudioLog, bRecording, Clock0, Dir, Events, FCounts (+8 more)
 
 ### Community 20 - "sp91_layers.py"
-Cohesion: 0.16
-Nodes (24): add_effect(), add_fill(), add_generator(), add_mask(), add_smart_material(), _click(), close_popup(), _count() (+16 more)
+Cohesion: 0.08
+Nodes (42): API 9.1.1: được gì, không được gì, Bẫy, Chưa giải quyết, Công thức dùng lại, Cổng kiểm, Dùng khi nào, Hai dự án, hai cửa sổ Painter (giáo), Nguồn (+34 more)
 
 ### Community 21 - "math"
 Cohesion: 0.07
-Nodes (6): analyze(), ghi(), chieu(), khung(), ma(), vong()
+Nodes (13): cam(), dung(), dung_nha(), lap(), nha(), tran(), ma_tran(), the_gioi() (+5 more)
 
 ### Community 22 - "Trạng thái, 25-12-2026"
 Cohesion: 0.07
@@ -451,43 +442,43 @@ Nodes (30): A03. Thử tỷ lệ và đồng bộ vật liệu: ACTIVE, A04. B�
 
 ### Community 24 - "FDVKFireSim"
 Cohesion: 0.06
-Nodes (18): FDVKFireSim::Cancel(), FDVKFireSim::IsReady(), FDVKFireSim, bIdle, Flow, FlowRate, Heats, IdleAt (+10 more)
+Nodes (16): FDVKFireSim, bIdle, Flow, FlowRate, Heats, IdleAt, IdleOff, K (+8 more)
 
-### Community 25 - "Công thức dùng lại"
-Cohesion: 0.07
-Nodes (26): 1. Tổng hợp: `python tao_am.py [tên lọc]`, 2. Kiểm tệp và tính âm lượng: `python kiem_am.py`, 3. Mốc phát theo clip: `do_clip.py` rồi `tao_su_kien.py`, 4. Bản đồ mặt đất: `tao_mat_dat.py`, 5. Nhập UE: `pipeline/ue_final/b7_am_thanh.py`, 7. Ghi âm trong game rồi đo, 8. Lớp tiếng cho hiệu ứng chém (thử nghiệm), Bẫy (+18 more)
+### Community 25 - "ADVKTestDriver::BeginPlay"
+Cohesion: 0.11
+Nodes (17): Bẫy, Chưa giải quyết, Công thức dùng lại, Cổng kiểm, Dòng lệnh chạy game có tiếng, không phát ra loa, Dùng khi nào, Kim loại bị gõ, Nguồn (+9 more)
 
 ### Community 26 - "Quy trình"
-Cohesion: 0.18
-Nodes (11): 1. Viết hợp đồng (30 dòng tới 1 trang, trước khi mở agent), 2. Bản khối thô, không chờ nhau, 3. Bàn giao bằng READY.txt, 4. Khóa Unreal, 5. C++ một người sửa, 6. Tài nguyên máy, 6b. Làm song song khi chỉ có một Unreal, 7. Dừng cho sạch (+3 more)
+Cohesion: 0.07
+Nodes (27): 1. Viết hợp đồng (30 dòng tới 1 trang, trước khi mở agent), 2. Bản khối thô, không chờ nhau, 3. Bàn giao bằng READY.txt, 4. Khóa Unreal, 5. C++ một người sửa, 6. Tài nguyên máy, 6b. Làm song song khi chỉ có một Unreal, 7. Dừng cho sạch (+19 more)
 
 ### Community 27 - "re"
-Cohesion: 0.10
-Nodes (5): tong(), z(), qua(), doc(), so()
+Cohesion: 0.06
+Nodes (7): dat(), muc(), tong(), z(), qua(), doc(), so()
 
 ### Community 28 - "_nguon/do_game.py"
 Cohesion: 0.18
 Nodes (9): ham(), buoc(), db(), do(), doc(), nguon(), tim(), tk() (+1 more)
 
-### Community 29 - "server.py"
+### Community 29 - "DVKFauna.h"
 Cohesion: 0.10
 Nodes (16): Bẫy, Chưa giải quyết, Công thức dùng lại, Cổng kiểm, Dùng khi nào, Luật quay xương phụ, Luật trọng số theo loại vật, Nguồn (+8 more)
 
-### Community 30 - "DVKTestDriver.cpp"
-Cohesion: 0.13
-Nodes (14): ADVKTestDriver::AddDashTests(), ADVKTestDriver::AddSpearTests(), StepGame, ADVKTestDriver::AddAnimTests(), ADVKTestDriver::AddAudio(), ADVKTestDriver::AddClip(), ADVKTestDriver::AddControlTests(), ADVKTestDriver::AddPortraits() (+6 more)
+### Community 30 - ".Add"
+Cohesion: 0.21
+Nodes (11): ADVKTestDriver::AddDashTests(), ADVKTestDriver::AddSpearTests(), ADVKTestDriver::AddSwapTests(), StepGame, ADVKTestDriver::AddAnimTests(), ADVKTestDriver::AddAudio(), ADVKTestDriver::AddClip(), ADVKTestDriver::AddControlTests() (+3 more)
 
 ### Community 31 - "UDVKKnightSetup"
-Cohesion: 0.08
-Nodes (24): UDVKKnightSetup, bSpear, Combo, Hair, HairSkel, HeavyEntry, Idle, Jump (+16 more)
+Cohesion: 0.04
+Nodes (46): FDVKAccessory, Bone, bVisible, Mesh, Relative, FDVKMove, BlendIn, BlendOut (+38 more)
 
 ### Community 32 - "kiem_am.py"
 Cohesion: 0.13
 Nodes (14): anh_pho(), bang_mau(), chinh(), doc(), K(), khac(), khoi(), lufs() (+6 more)
 
 ### Community 33 - "dvk_ue.py"
-Cohesion: 0.15
-Nodes (26): cay(), chinh(), cay(), chinh(), chinh(), instance(), nhap_lod0(), chinh() (+18 more)
+Cohesion: 0.21
+Nodes (16): cay(), chinh(), cay(), chinh(), chinh(), instance(), nhap_sk(), chinh() (+8 more)
 
 ### Community 34 - "Kiểm chứng và bằng chứng"
 Cohesion: 0.08
@@ -495,19 +486,19 @@ Nodes (24): 1. Thẻ việc và trạng thái, 2. Đặt phép đo, 3. Lỗi s�
 
 ### Community 35 - "FDVKBladePath"
 Cohesion: 0.10
-Nodes (8): UDVKEditorTools::SyncMontage(), FDVKBladePath, Base, Bend, F, Len, Tip, U
+Nodes (8): FDVKBladePath, Base, Bend, F, Len, Tip, U, 2. Bản nháp trong game
 
-### Community 36 - "Nhân vật góc nhìn thứ ba chỉ bằng C++, có máy thử tự động"
-Cohesion: 0.09
-Nodes (17): USpringArmComponent, UDVKSpringArm, Ratio, ReturnSpeed, A14 / 01 / 2026-12-23, Vấn đề còn lại, Bẫy, Chuỗi đòn, nhảy và quỳ (+9 more)
+### Community 36 - "DVKKnight.h"
+Cohesion: 0.06
+Nodes (24): UAnimMontage, UAnimSequence, UCameraComponent, UInputAction, UInputMappingContext, USoundBase, USpringArmComponent, UDVKSpringArm (+16 more)
 
-### Community 37 - "Nét chém, nhịp đòn và cách làm mockup"
+### Community 37 - "FRow"
 Cohesion: 0.17
-Nodes (12): 1. Đọc video mẫu, 2. Bản nháp trong game, 3. Chụp nền cho mockup, 5. Co giãn thời gian ngay trên trang, Bẫy, Chưa giải quyết, Công thức dùng lại, Cổng kiểm (+4 more)
+Nodes (12): 1. Đọc video mẫu, 3. Chụp nền cho mockup, 4. Hình theo dáng đòn, 5. Co giãn thời gian ngay trên trang, Bẫy, Chưa giải quyết, Công thức dùng lại, Cổng kiểm (+4 more)
 
-### Community 38 - "UDVKPhep"
+### Community 38 - "SDVKMiniMap"
 Cohesion: 0.03
-Nodes (77): UDVKPhep::SelfTest(), UDVKPhep::SelfTestBig(), UDVKPhep::SelfTestCombo(), Ss(), UDVKPhep, ArmLen, ArmOff, Beam (+69 more)
+Nodes (73): UDVKPhep, ArmLen, ArmOff, Beam, bFired, Big, BigClips, BigHits (+65 more)
 
 ### Community 39 - "Kiểm animation A10, 2026-12-23 19:43:47"
 Cohesion: 0.08
@@ -518,12 +509,12 @@ Cohesion: 0.21
 Nodes (22): anh(), bom(), con(), dau(), ghi(), ghi_kiem(), ket(), lod() (+14 more)
 
 ### Community 41 - "Dựng animation từ video mẫu"
-Cohesion: 0.20
-Nodes (10): Bẫy, Chưa giải quyết, Cổng kiểm, Dùng khi nào, Dựng animation từ video mẫu, Lời chê đã gặp và phép đo tương ứng, Nguồn, Tóm tắt (+2 more)
+Cohesion: 0.08
+Nodes (24): 1. Đọc video, 2. Nhận dáng 2D, 3. Soi chỗ khuất bằng agent độc lập, 4. Nâng lên 3D, 5. Áp vào nhân vật, 6. Tạo lực, 7. Vải, 8. Cho xem (+16 more)
 
-### Community 42 - "Quy trình"
-Cohesion: 0.22
-Nodes (9): 1. Viết hợp đồng trước khi dựng, 2. Bản khối thô và cổng "đi được", 3. Địa hình (`a16_lib.py`, `a16_island.py -- --hf50`), 4. Texture (`a16_fetch.py`, `a16_tex.py`, `a18_atlas.py`, `a17_01_texture.py`), 5. Cây, rễ, cỏ (`a18_trees.py`, chạy sau texture), 6. Phế thành mô-đun (`a17_run.sh`), 7. Rải cỏ và vật nhỏ, 8. Giao cho UE (+1 more)
+### Community 42 - "Môi trường dựng hoàn toàn bằng script"
+Cohesion: 0.08
+Nodes (24): 1. Viết hợp đồng trước khi dựng, 2. Bản khối thô và cổng "đi được", 3. Địa hình (`a16_lib.py`, `a16_island.py -- --hf50`), 4. Texture (`a16_fetch.py`, `a16_tex.py`, `a18_atlas.py`, `a17_01_texture.py`), 5. Cây, rễ, cỏ (`a18_trees.py`, chạy sau texture), 6. Phế thành mô-đun (`a17_run.sh`), 7. Rải cỏ và vật nhỏ, 8. Giao cho UE (+16 more)
 
 ### Community 43 - "W"
 Cohesion: 0.19
@@ -533,37 +524,37 @@ Nodes (15): W(), ap(), _gia(), tham_so_troi(), con(), do_re(), tia(), ket() (+7 
 Cohesion: 0.17
 Nodes (14): buoc1(), buoc2(), buoc3(), buoc4(), canh(), cho_giay(), chup(), dem() (+6 more)
 
-### Community 45 - "DVKWorldActors.h"
-Cohesion: 0.17
+### Community 45 - "DVKTestDriver.h"
+Cohesion: 0.16
 Nodes (6): ADVKInstances, Instances, ADVKInvisibleWall, Box, UBoxComponent, UHierarchicalInstancedStaticMeshComponent
 
 ### Community 46 - "UDVKAnimInstance"
-Cohesion: 0.08
-Nodes (22): UDVKAnimInstance, bHoldIdle, bReverse, bTuck, bUpperDriven, Run, RunClipSpeed, RunSpeed (+14 more)
+Cohesion: 0.07
+Nodes (24): UDVKAnimInstance, bHoldIdle, bReverse, bTuck, bUpperDriven, Run, RunClipSpeed, RunSpeed (+16 more)
 
-### Community 47 - ".Tick"
-Cohesion: 0.18
-Nodes (4): ADVKKnight::OnHeavy(), ADVKKnight::OnJump(), ADVKKnight::UpperNext(), Bẫy
+### Community 47 - ".Frame"
+Cohesion: 0.07
+Nodes (10): ADVKKnight::LeaveDash(), ADVKKnight::TickDash(), ADVKKnight::TryDash(), ADVKKnight::OnHeavy(), ADVKKnight::OnJump(), ADVKKnight::OnSlash(), ADVKKnight::OnSlashWatchdog(), A15 / 03 / 2026-12-23 (+2 more)
 
 ### Community 48 - "Đạo cụ dựng từ ảnh concept"
-Cohesion: 0.09
-Nodes (21): A. Vũ khí chính, B. Phụ kiện ôm đầu (vương miện, lông vũ tai, hoa sen), Bake AO nhiều món vào một atlas (`a19_build.py`), Bẫy, C. Bộ vũ khí bỏ lại (nhiều mẫu, một atlas), Chưa giải quyết, Công thức dùng lại, Cổng kiểm (+13 more)
+Cohesion: 0.13
+Nodes (14): A. Vũ khí chính, B. Phụ kiện ôm đầu (vương miện, lông vũ tai, hoa sen), Bẫy, C. Bộ vũ khí bỏ lại (nhiều mẫu, một atlas), Chưa giải quyết, Cổng kiểm, D. Vũ khí thứ hai cùng bộ (rìu hai tay), Dùng khi nào (+6 more)
 
-### Community 49 - ".Build"
-Cohesion: 0.17
-Nodes (6): FDVKFireSim::Kick(), FDVKFireSim::SpreadTime(), Mix(), Or(), Rnd(), Sm()
+### Community 49 - "coreminimal"
+Cohesion: 0.33
+Nodes (6): AActor, FDVKFireFrame, FDVKFireView, FSceneView, UMeshComponent, UTexture2D
 
 ### Community 50 - "Kiểm animation A10, 2026-12-23 21:02:30"
 Cohesion: 0.10
 Nodes (20): Bảng đầy đủ, Bảy mục Lỗi trong lượt tự chạy của người làm, Chưa kiểm, Chưa đo được, Chạy lại, Cảnh báo, Khung nối, xoắn, kiếm, Kiểm animation A10, 2026-12-23 21:02:30 (+12 more)
 
-### Community 51 - "hashlib"
-Cohesion: 0.16
-Nodes (9): chon(), _info(), sha(), main(), sha(), tep(), van_tay(), sha() (+1 more)
+### Community 51 - "UDVKWeather"
+Cohesion: 0.03
+Nodes (43): UDVKWeather, Base, bAwake, bGrabbed, bMovers, BoltSeed, BoltYaw, BrazierBase (+35 more)
 
-### Community 52 - ".Frame"
-Cohesion: 0.15
-Nodes (3): LightBeat(), ToFrame(), UStaticMeshComponent
+### Community 52 - "DVKWeather.cpp"
+Cohesion: 0.07
+Nodes (13): UDVKWeather::FindMovers(), UDVKWeather::Flicker(), UDVKWeather::GetStatId(), UDVKWeather::Grab(), UDVKWeather::Label(), UDVKWeather::Light(), UDVKWeather::Next(), UDVKWeather::Shelter() (+5 more)
 
 ### Community 53 - "A10 / 01 / bản v3, đợt 1 / 2026-12-23"
 Cohesion: 0.10
@@ -573,13 +564,13 @@ Nodes (19): A10 / 01 / 2026-12-23, A10 / 01 / bản v3, đợt 1 / 2026-12-23, A
 Cohesion: 0.10
 Nodes (19): Bảng đầy đủ, Chưa đo được, Chạy lại, Cảnh báo, Giới hạn, Jump, Kiểm animation A10, 2026-12-23 21:26:43, Lỗi (+11 more)
 
-### Community 55 - "json"
-Cohesion: 0.07
-Nodes (11): g(), put(), main(), scan(), use_image(), load(), resolve(), kh() (+3 more)
+### Community 55 - "csv"
+Cohesion: 0.06
+Nodes (18): chon(), _info(), sha(), di(), main(), scan(), use_image(), load() (+10 more)
 
-### Community 56 - "cau_hinh.py"
-Cohesion: 0.13
-Nodes (4): dat(), muc(), doc(), main()
+### Community 56 - "glob"
+Cohesion: 0.09
+Nodes (12): g(), put(), main(), sha(), tep(), van_tay(), dieu_kien(), liet() (+4 more)
 
 ### Community 57 - "fps/do_game.py"
 Cohesion: 0.25
@@ -589,37 +580,41 @@ Nodes (16): ap(), bat(), buoc_moi(), con(), dat(), dat_nhom(), dem(), diem() (+8
 Cohesion: 0.11
 Nodes (18): AS_Slash: Đạt có cảnh báo, Bảng đầy đủ, Chưa kiểm, Chưa đo được, Chạy lại, Cảnh báo, Cẳng tay phải, Kiểm animation A10, 2026-12-23 21:03:41 (+10 more)
 
-### Community 59 - "nhay.py"
-Cohesion: 0.42
-Nodes (8): bom(), clip(), ket(), log(), man(), may_dx(), nhip(), tim()
+### Community 59 - "pickle"
+Cohesion: 0.19
+Nodes (6): cen(), pose(), co(), cen(), pose(), co()
+
+### Community 60 - "FLayer"
+Cohesion: 0.17
+Nodes (12): FLayer, Bay, H, Hep, Life, Mode, N, Nong (+4 more)
 
 ### Community 61 - "FDVKNode_Locomotion"
 Cohesion: 0.09
 Nodes (21): FDVKNode_Locomotion, bHoldIdle, bReverse, Idle, IdleTime, MoveAlpha, Phase, Run (+13 more)
 
-### Community 62 - "FBit"
-Cohesion: 0.11
-Nodes (17): EKind, Dust, Ember, Spark, FBit, Age, Kind, Life (+9 more)
+### Community 62 - "FBuf"
+Cohesion: 0.07
+Nodes (23): EKind, Dust, Ember, Spark, FBit, Age, Kind, Life (+15 more)
 
-### Community 63 - "Điều khiển Substance Painter 9.1.1 bằng script"
-Cohesion: 0.12
-Nodes (16): API 9.1.1: được gì, không được gì, Bẫy, Chưa giải quyết, Công thức dùng lại, Cổng kiểm, Dùng khi nào, Hai dự án, hai cửa sổ Painter (giáo), Nguồn (+8 more)
+### Community 63 - "dat"
+Cohesion: 0.32
+Nodes (8): chinh(), dau_tep(), dong_tac(), kiem_retarget(), montage(), nhap_clip(), thiet_lap(), dat()
 
-### Community 64 - "FDVKAnimProxy"
+### Community 64 - "math"
 Cohesion: 0.16
 Nodes (6): FDVKAnimProxy, Lift, Loco, Slot, UAnimInstance, 6. Phát trong C++
 
 ### Community 65 - "Quy trình"
-Cohesion: 0.08
-Nodes (25): 10. Chữa váy cắt đùi khi quỳ, 11. Đồ thị anim C++ (`DVKAnimInstance.h/.cpp`), 12. Kiểm và giao, 13. Chuỗi 4 đòn từ GLB (`a10_glb_light.py`, `a10_light.py`), 14. Duỗi thẳng tay, 15. Cú lao có lực bằng thân, không chỉ bằng tay, 16. Lướt né 8 hướng (`a10_dash.py`, `DVKDash.cpp`), 1. Đọc clip nguồn (+17 more)
+Cohesion: 0.12
+Nodes (17): 10. Chữa váy cắt đùi khi quỳ, 11. Đồ thị anim C++ (`DVKAnimInstance.h/.cpp`), 12. Kiểm và giao, 13. Chuỗi 4 đòn từ GLB (`a10_glb_light.py`, `a10_light.py`), 14. Duỗi thẳng tay, 15. Cú lao có lực bằng thân, không chỉ bằng tay, 16. Lướt né 8 hướng (`a10_dash.py`, `DVKDash.cpp`), 1. Đọc clip nguồn (+9 more)
 
-### Community 66 - "Màu và vật liệu nhân vật theo concept"
+### Community 66 - "UDVKMiniMap"
 Cohesion: 0.12
 Nodes (17): 1. Đọc concept thành bảng số, 2. Vẽ mask bằng script, 3. Render kiểm và so concept, 4. Da, mắt, lông mi, 5. Vật liệu trong UE, 6. So trong ánh sáng game rồi hậu kỳ, Bẫy, Chưa giải quyết (+9 more)
 
-### Community 67 - "py"
-Cohesion: 0.15
-Nodes (12): cho(), dong(), luu(), test(), bake(), busy(), create(), structure() (+4 more)
+### Community 67 - "2_spp.py"
+Cohesion: 0.10
+Nodes (23): A03: thông số đã chạy trong lần 02, cho(), dong(), luu(), test(), cho(), chon(), co_kenh() (+15 more)
 
 ### Community 68 - "ab.sh"
 Cohesion: 0.13
@@ -630,48 +625,48 @@ Cohesion: 0.32
 Nodes (14): chinh(), gio(), khoi(), m_castle(), m_field(), m_foliage(), m_ground(), m_hair() (+6 more)
 
 ### Community 70 - ".BindTestKeys"
-Cohesion: 0.16
-Nodes (4): Điều khiển, ADVKKnight::OnLegend(), ADVKKnight::PawnClientRestart(), Quy trình
+Cohesion: 0.14
+Nodes (5): Điều khiển, ADVKKnight::OnLegend(), ADVKKnight::PawnClientRestart(), ADVKKnight::UpperNext(), Quy trình
 
-### Community 71 - "FDVKNode_FloorLift"
+### Community 71 - "2_spp.py"
 Cohesion: 0.12
 Nodes (9): FDVKNode_FloorLift, bTuck, bTuckReady, Idle, LocoWeight, Rest, Source, Tuck (+1 more)
 
-### Community 72 - "FDVKMove"
+### Community 72 - "DVKAudio.cpp"
 Cohesion: 0.12
-Nodes (14): FDVKMove, BlendIn, BlendOut, ChainBlend, ChainTime, Clip, LandTime, LeaveTime (+6 more)
+Nodes (3): FDVKAudio::FDVKAudio(), IsWhoosh(), UStaticMeshComponent
 
 ### Community 73 - "DVKWeaponFX_Kiem.cpp"
 Cohesion: 0.24
 Nodes (9): DVKWeaponFX_Kiem(), Kiem(), KiemLua(), Chém mạnh, Kiếm một tay: nhịp và mốc đòn, Mức lực đòn 4, Lửa trên kiếm: số đã chốt, Nguyên văn lựa chọn (+1 more)
 
-### Community 74 - "FStroke"
-Cohesion: 0.12
-Nodes (13): FPast, B, P, T, FStroke, bDone, C, D (+5 more)
+### Community 74 - "DVKTestDriver.cpp"
+Cohesion: 0.10
+Nodes (7): ADVKKnight, APlayerController, ADVKTestDriver::Feet(), ADVKTestDriver::GroundCheck(), ADVKTestDriver::SaveFiles(), ADVKTestDriver::SlashLen(), UAnimMontage
 
 ### Community 75 - "Tóc bằng hair card, dựng và kiểm bằng script"
 Cohesion: 0.12
 Nodes (16): Bẫy, Chưa giải quyết, Công thức dùng lại, Cổng kiểm, Dùng khi nào, Giãn màu ra nền để mip không viền đen (`a13_textures.py`), Kiểm normal map là DirectX hay OpenGL (`a13_textures.py`), Nguồn (+8 more)
 
-### Community 76 - "2_spp.py"
-Cohesion: 0.27
-Nodes (11): cho(), chon(), co_kenh(), dat_anh(), dong(), lop(), luu(), mo() (+3 more)
+### Community 76 - "bpy"
+Cohesion: 0.05
+Nodes (7): co_(), f(), khac(), mat_co_dau(), cau(), them(), tru()
 
-### Community 78 - "DVKKnight.h"
+### Community 78 - "DVKWeather.h"
 Cohesion: 0.12
-Nodes (7): ADVKGameMode::ADVKGameMode(), UAnimSequence, UCameraComponent, UInputAction, UInputMappingContext, USoundBase, Tóm tắt
+Nodes (13): FDVKWeatherKind, Key, Label, V, UAudioComponent, UDirectionalLightComponent, UExponentialHeightFogComponent, UMaterialInstanceDynamic (+5 more)
 
-### Community 79 - "coreminimal"
-Cohesion: 0.33
-Nodes (6): AActor, FDVKFireFrame, FDVKFireView, FSceneView, UMeshComponent, UTexture2D
+### Community 79 - "FAuraLayer"
+Cohesion: 0.25
+Nodes (8): FAuraLayer, H, Hep, Life, N, Nong, Ra, Tex
 
-### Community 81 - "FBuf"
-Cohesion: 0.13
-Nodes (10): FBuf, C, I, UV, UW, V, Fade(), FDVKHeavyFX::Puff() (+2 more)
+### Community 81 - ".Frame"
+Cohesion: 0.17
+Nodes (3): LightBeat(), ToFrame(), FDVKHeavyFX::Push()
 
 ### Community 82 - "FDVKElementStrike"
-Cohesion: 0.10
-Nodes (18): EDVKStrikeShape, Lance, Path, Ring, FDVKElementStrike, Arc, Back, Force (+10 more)
+Cohesion: 0.11
+Nodes (17): EDVKStrikeShape, Lance, Path, Ring, FDVKElementStrike, Arc, Back, Force (+9 more)
 
 ### Community 84 - "Phần 2: combo nhiều đòn từ clip nhiều góc máy (dự án giáo)"
 Cohesion: 0.13
@@ -686,7 +681,7 @@ Cohesion: 0.13
 Nodes (15): Bẫy, Cảnh báo giả, Cấu hình, Cổng kiểm, Development và Shipping, Dùng khi nào, Game văng do card đồ họa: cách tách nguyên nhân, Gửi máy khác (+7 more)
 
 ### Community 87 - "FDVKFireSim::FOut"
-Cohesion: 0.19
+Cohesion: 0.18
 Nodes (3): FDVKFireSim::FOut, Cam, Px
 
 ### Community 88 - "FDVKFireFrame"
@@ -705,53 +700,49 @@ Nodes (14): Bảng thử: rừng có gió, Bẫy, Chưa giải quyết, Công th
 Cohesion: 0.16
 Nodes (7): canh_khac(), choi(), giet(), MSYS_NO_PATHCONV, PYTHONDONTWRITEBYTECODE, PYTHONIOENCODING, game.sh script
 
-### Community 92 - "b5_canh.py"
+### Community 92 - "Trạng thái và việc tiếp theo"
 Cohesion: 0.35
 Nodes (10): anh_sang(), chinh(), dat_vat(), dia_hinh(), luoi(), mo_map(), rot(), sinh() (+2 more)
 
-### Community 94 - "DVKKnightSetup.h"
-Cohesion: 0.17
-Nodes (8): FDVKAccessory, Bone, bVisible, Mesh, Relative, UAnimMontage, USkeletalMesh, UStaticMesh
-
-### Community 95 - ".FinishSlash"
-Cohesion: 0.11
-Nodes (7): ADVKKnight::LeaveDash(), ADVKKnight::TickDash(), ADVKKnight::TryDash(), ADVKKnight::OnSlash(), ADVKKnight::OnSlashWatchdog(), A15 / 03 / 2026-12-23, Vấn đề còn lại
+### Community 94 - "Ghép animation: từ clip nguồn tới clip chạy trong game"
+Cohesion: 0.25
+Nodes (8): Chưa giải quyết, Công thức dùng lại, Cổng kiểm, Dùng khi nào, Ghép animation: từ clip nguồn tới clip chạy trong game, Nguồn, Tóm tắt, Đã thử và bỏ
 
 ### Community 96 - "FDVKCue"
 Cohesion: 0.15
 Nodes (12): FDVKCue, bLegs, Clip, Group, Peak, Start, Volume, FDVKZone (+4 more)
 
-### Community 98 - "Các bước"
+### Community 98 - "audit_blender.py"
 Cohesion: 0.15
 Nodes (12): 1. Bộ khung `DVKHeavyFX.h/.cpp`, 2. Cảm giác nặng, 3. Vệt chém và vòng cung, 4. Hạt: tia lửa, tàn lửa, bụi chân, 5. Âm thanh, 6. Kiểm, Các bước, Dòng thời gian (giây trong clip) (+4 more)
 
-### Community 99 - "b3_luoi.py"
-Cohesion: 0.27
-Nodes (8): chinh(), dau_cua(), gan_vat_lieu(), mot(), nanite(), nhap_lod(), ban_kinh(), co_man_hinh()
+### Community 99 - "dvk_ue.py"
+Cohesion: 0.26
+Nodes (9): chinh(), dau_cua(), gan_vat_lieu(), mot(), nanite(), nhap_lod(), nhap_lod0(), ban_kinh() (+1 more)
 
 ### Community 100 - "hang.sh script"
 Cohesion: 0.21
 Nodes (7): lay(), hang.sh script, khoa.sh script, re_map.sh script, cua_so(), MSYS_NO_PATHCONV, ue_canh.sh script
 
 ### Community 101 - "DVKEditorTools.h"
-Cohesion: 0.23
+Cohesion: 0.18
 Nodes (4): UAnimMontage, UAnimSequence, UDVKEditorTools, USkeleton
 
 ### Community 102 - "docs/README.md"
 Cohesion: 0.15
-Nodes (8): Ba việc hay làm, Bản chơi được, Bản đồ thư mục, Chủ dự án muốn làm việc thế nào, Luật an toàn, Đảo Vọng Kiếm: tài liệu bàn giao, Đọc gì trước, Đảo Vọng Kiếm
+Nodes (7): Bên trong mỗi nhóm, Bảng đường dẫn, Cấu trúc và bảng đường dẫn cũ sang mới, Không đưa vào git, Mặc định và cờ, Đưa một thay đổi từ model, anim vào game, Đảo Vọng Kiếm
 
 ### Community 103 - "DVKFire"
-Cohesion: 0.13
-Nodes (11): Vì sao chia như vậy, DaoVongKiem, DVKFire, DVKFXCore, Chưa giải quyết, Quy tắc chung cho mọi agent (23-12-2026), Biến để thử, Các tệp (+3 more)
+Cohesion: 0.09
+Nodes (16): Vì sao chia như vậy, DaoVongKiem, DVKFire, DVKFXCore, Chưa giải quyết, Chuỗi đánh thường mới AS_Light1..4 (25-12-2026), Kiếm nung, aura và tay duỗi thẳng (25-12-2026), Lửa kiểu 7 vào game (25-12-2026) (+8 more)
 
 ### Community 104 - "FDVKFireSim::FCam"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (8): FDVKFireSim::FCam, Cx, Cy, F, O, X, Y, Z
 
-### Community 105 - "FLayer"
-Cohesion: 0.17
-Nodes (12): FLayer, Bay, H, Hep, Life, Mode, N, Nong (+4 more)
+### Community 105 - "Cài đặt trên máy mới"
+Cohesion: 0.29
+Nodes (7): 1. Phần mềm, 2. Kéo về, 3. Tệp nặng không tải mặc định, 4. Khai báo máy, 5. Chạy thử, Cài đặt trên máy mới, Lưu ý an toàn
 
 ### Community 106 - "Kiểm animation A10, 2026-12-23 21:09:48"
 Cohesion: 0.17
@@ -765,9 +756,9 @@ Nodes (11): Bảng đầy đủ, Chưa đo được, Chạy lại, Cảnh báo, 
 Cohesion: 0.17
 Nodes (11): Bảng đầy đủ, Chưa đo được, Chạy lại, Cảnh báo, Kiểm animation A10, 2026-12-23 20:53:39, Lỗi, Ngưỡng và lý do, So với mốc (+3 more)
 
-### Community 109 - "FPuff"
-Cohesion: 0.05
-Nodes (34): FBuf, C, N, T, UV, V, FDart, Dir (+26 more)
+### Community 109 - "FDVKStrike"
+Cohesion: 0.06
+Nodes (28): FBuf, C, N, T, UV, V, FDart, Dir (+20 more)
 
 ### Community 111 - "Kiến trúc mã"
 Cohesion: 0.20
@@ -785,7 +776,7 @@ Nodes (11): Bake trong Painter hay Blender, Bẫy, Chưa giải quyết, Công t
 Cohesion: 0.45
 Nodes (9): con(), ket(), lay(), log(), luoi(), may(), nhip(), rot() (+1 more)
 
-### Community 115 - "Trạng thái và việc tiếp theo"
+### Community 115 - "Quy trình"
 Cohesion: 0.20
 Nodes (10): Chưa thử, Làm tiếp theo thứ tự này, Lỗi đã biết, Nhật ký chi tiết, Sao lưu, Thẻ chưa đạt, Trạng thái và việc tiếp theo, Tóm tắt (+2 more)
 
@@ -809,29 +800,29 @@ Nodes (9): Bảy mục Lỗi trong lượt tự chạy của người làm, Chư
 Cohesion: 0.20
 Nodes (10): Bẫy, Chưa giải quyết, Cổng kiểm (số của bản 16), Dùng khi nào, Mô phỏng váy và khăn trên chuỗi xương, Nguồn, Quy trình, Tham số đáng chỉnh (+2 more)
 
-### Community 122 - "b11_net_tron.py"
+### Community 122 - "b5_canh.py"
 Cohesion: 0.36
 Nodes (8): anh(), chung(), log(), ma(), moi(), noi(), nut(), xong()
 
-### Community 123 - "DVKPhepLon.cpp"
-Cohesion: 0.15
-Nodes (16): LocBk(), LocDang(), LocTam(), SsLon(), UDVKPhep::AuraAt(), UDVKPhep::ComboBig(), UDVKPhep::Crackle(), UDVKPhep::DrawBig() (+8 more)
+### Community 123 - "json"
+Cohesion: 0.10
+Nodes (25): FLocDang, Al, Dist, H, K, R0, Rt, Side (+17 more)
 
 ### Community 124 - "b8_heavy_fx.py"
 Cohesion: 0.31
 Nodes (7): log(), luu(), mat_na(), moi(), nhan(), noi(), nut()
 
-### Community 125 - "unreal"
-Cohesion: 0.20
-Nodes (11): tick(), anh(), chung(), log(), ma(), moi(), noi(), nut() (+3 more)
+### Community 125 - "b9_net_chem.py"
+Cohesion: 0.36
+Nodes (8): anh(), chung(), log(), ma(), moi(), noi(), nut(), xong()
 
 ### Community 127 - "Quy trình chạy"
-Cohesion: 0.10
-Nodes (18): 1. Sửa C++, 2. Nhập tài nguyên và dựng map, 3. Thử tự động, 4. Đóng gói, 5. Thử và đo bản đóng gói, 6. Báo cáo và trạng thái thẻ, Khóa UE, Máy cần có (+10 more)
+Cohesion: 0.12
+Nodes (15): 1. Sửa C++, 2. Nhập tài nguyên và dựng map, 3. Thử tự động, 4. Đóng gói, 5. Thử và đo bản đóng gói, 6. Báo cáo và trạng thái thẻ, Khóa UE, Máy cần có (+7 more)
 
-### Community 128 - "ADVKBuNhin"
-Cohesion: 0.08
-Nodes (20): ADVKBuNhin, AirMix, AirT, bAir, CatchC, CatchR, Caught, Charge (+12 more)
+### Community 128 - "Các bước"
+Cohesion: 0.07
+Nodes (21): ADVKBuNhin, AirMix, AirT, bAir, CatchC, CatchR, Caught, Charge (+13 more)
 
 ### Community 129 - "Đảo Vọng Kiếm, hướng dẫn thực hiện"
 Cohesion: 0.22
@@ -949,17 +940,21 @@ Nodes (8): Báo cáo cuối của mỗi track, Chủ sở hữu, File đặt v�
 Cohesion: 0.22
 Nodes (9): 1. Vẽ lửa trên trang, 2. Lưỡi nung và aura, 3. Bật lửa bằng phím: cháy dần từ mũi xuống, Chưa giải quyết, Cách vẽ, Lửa kiểu 7 trong game, Lửa trên vũ khí, Tóm tắt (+1 more)
 
-### Community 160 - "FDraw"
+### Community 159 - "FDVKThuSoLieu"
+Cohesion: 0.09
+Nodes (7): UDVKPhep::BeginPlay(), UDVKPhep::SelfTest(), UDVKPhep::SelfTestBig(), UDVKPhep::SelfTestCombo(), Get(), Ss(), UDVKPhep::Release()
+
+### Community 160 - "DVKWeather.h"
 Cohesion: 0.40
 Nodes (4): FDraw, First, Num, Tex
 
-### Community 161 - "FDVKFireVert"
+### Community 161 - "FDVKWeatherFrame"
 Cohesion: 0.25
 Nodes (6): FDVKFireVert, A, B, Back, Depth, P
 
-### Community 162 - "FAuraLayer"
-Cohesion: 0.25
-Nodes (8): FAuraLayer, H, Hep, Life, N, Nong, Ra, Tex
+### Community 162 - "kiem_fbx.py"
+Cohesion: 0.47
+Nodes (3): d(), ev(), g()
 
 ### Community 163 - "FHeat"
 Cohesion: 0.25
@@ -997,6 +992,10 @@ Nodes (7): A09 · Gán trọng số cho da, giáp, xích và vải, Khi không �
 Cohesion: 0.25
 Nodes (7): A25 · Kiểm tra hồi quy và phân loại lỗi, Khi không đạt, Kết thúc phiên, Phải bàn giao, Thực hiện, Điều kiện đạt, Đầu vào
 
+### Community 172 - "FPoint"
+Cohesion: 0.29
+Nodes (4): FPoint, B, T, U
+
 ### Community 173 - "Harness: cách chạy một dự án"
 Cohesion: 0.25
 Nodes (7): Harness: cách chạy một dự án, Kết thúc phiên, Luật cứng, Mẫu giao việc cho agent con, Thứ tự giai đoạn, Vòng lặp cho mỗi việc, Đổi một thứ thì phải đổi theo
@@ -1006,8 +1005,8 @@ Cohesion: 0.25
 Nodes (7): Backlog Đảo Vọng Kiếm, dừng lúc 00:16 ngày 24-12-2026, Các thẻ chưa đạt, Cách chạy tiếp, Cập nhật 00:58 ngày 24-12-2026: chủ dự án yêu cầu DỪNG U4, U5, U6, Dừng lúc 01:31 ngày 24-12-2026 để chủ dự án chơi thử, Khẩn cấp, làm theo thứ tự, Đã quyết, không làm lại
 
 ### Community 176 - "b7_am_thanh.py"
-Cohesion: 0.39
-Nodes (5): Đảo Vọng Kiếm, bản {BUILD}, chinh(), gioi_han(), suy_giam(), tao()
+Cohesion: 0.36
+Nodes (6): Đảo Vọng Kiếm, bản {BUILD}, chinh(), gioi_han(), nhap_wav(), suy_giam(), tao()
 
 ### Community 177 - "thu_tuy_chinh.py"
 Cohesion: 0.43
@@ -1017,33 +1016,37 @@ Nodes (4): bam(), c(), do(), lap()
 Cohesion: 0.25
 Nodes (7): Bàn giao mỗi track, Giai đoạn 2: môi trường (từ 2026-12-23), Luật chung, Ngân sách (bản mock đo khoảng 93 FPS ở 1920x1080), Phân chia, Quyết định của chủ dự án, 23-12-2026, Texture
 
-### Community 179 - "u2_nhap.py"
-Cohesion: 0.50
-Nodes (6): chinh(), mv(), dat(), log(), nhap(), ui()
+### Community 179 - "unreal"
+Cohesion: 0.17
+Nodes (17): tick(), bom(), clip(), ket(), log(), man(), may_dx(), nhip() (+9 more)
 
 ### Community 180 - "Sét lan trên vũ khí"
 Cohesion: 0.25
 Nodes (8): Bẫy, Chưa làm trong game, Công thức dùng lại, Quy trình, Sét lan trên vũ khí, Trong đòn đánh (`Source/combo_08_fx.py`), Tóm tắt, Đã thử và bỏ
 
+### Community 181 - "Công thức dùng lại"
+Cohesion: 0.29
+Nodes (7): Bake AO nhiều món vào một atlas (`a19_build.py`), Công thức dùng lại, Khung render trùng khung ảnh concept (`a07_06_render.py`), Lưu phép đóng gói UV để LOD dùng lại (`a07_02_build.py`), Noise 3D liền qua đường nối UV (`a07_04_texture.py`), Thiết lập bake normal DirectX (`a07_03_bake.py`), Tìm và lật khối bị lộn mặt (`mock_accessories_01_build.py`)
+
 ### Community 183 - "Tài sản: hình ảnh, chuyển động, âm thanh"
 Cohesion: 0.29
 Nodes (7): Animation, Bản quyền cần kiểm trước khi công khai, Cảnh, Nhân vật, Texture nhân vật, Tài sản: hình ảnh, chuyển động, âm thanh, Âm thanh
 
-### Community 184 - "Bẫy đã gặp"
-Cohesion: 0.29
-Nodes (7): Bẫy đã gặp, Cảnh báo giả khi kiểm bản đóng gói, Hình ảnh, Làm việc với nhiều agent, Tốc độ, Unreal, Đòn đánh và hiệu ứng
+### Community 184 - "FBase"
+Cohesion: 0.18
+Nodes (10): FBase, Dome, FogColor, FogDensity, FogFall, FogGlow, FogSun, Sky (+2 more)
 
-### Community 185 - "Cài đặt trên máy mới"
-Cohesion: 0.29
-Nodes (7): 1. Phần mềm, 2. Kéo về, 3. Tệp nặng không tải mặc định, 4. Khai báo máy, 5. Chạy thử, Cài đặt trên máy mới, Lưu ý an toàn
+### Community 185 - "Chuỗi đòn mới và lướt né"
+Cohesion: 0.22
+Nodes (9): Chuỗi đòn mới và lướt né, Dựng lại chuỗi đòn, Dựng lại lướt né, Giấy phép, Hai dự án tạm, Mở thử, Sao lưu của phần này, Việc còn dở (+1 more)
 
-### Community 186 - "DVKPhep.h"
+### Community 186 - "Âm thanh tổng hợp bằng mã và gắn vào UE"
 Cohesion: 0.15
 Nodes (10): ADVKKnight, UAnimSequence, UAudioComponent, UMaterialInstanceDynamic, UMaterialInterface, UPointLightComponent, UProceduralMeshComponent, USoundBase (+2 more)
 
-### Community 187 - "FPoint"
-Cohesion: 0.29
-Nodes (4): FPoint, B, T, U
+### Community 187 - "FSpark"
+Cohesion: 0.33
+Nodes (6): FSpark, Age, Life, P, V, W
 
 ### Community 188 - "kit/README.md"
 Cohesion: 0.29
@@ -1073,7 +1076,7 @@ Nodes (6): A21, lần 03: số đo cuối của U3 (cháy trắng ở đồng c�
 Cohesion: 0.29
 Nodes (5): DVK, DVK_BLENDER, DVK_SP_MCP, DVK_UE, moi_truong.sh script
 
-### Community 198 - "Nhập bộ hoàn thiện vào UE 5.9"
+### Community 198 - "chup_trang.mjs"
 Cohesion: 0.29
 Nodes (6): Chạy khi editor khác đang mở, Kiểm sau khi nhập, Nhập bộ hoàn thiện vào UE 5.9, Thời gian đo được, Thứ tự chạy, Trạng thái ngày 23-12-2026, 23 giờ
 
@@ -1081,15 +1084,11 @@ Nodes (6): Chạy khi editor khác đang mở, Kiểm sau khi nhập, Nhập b�
 Cohesion: 0.33
 Nodes (4): MSYS_NO_PATHCONV, chay_kiem.sh script, GIU, chay_loat.sh script
 
-### Community 200 - "Cấu trúc và bảng đường dẫn cũ sang mới"
-Cohesion: 0.33
-Nodes (6): Bên trong mỗi nhóm, Bảng đường dẫn, Cấu trúc và bảng đường dẫn cũ sang mới, Không đưa vào git, Mặc định và cờ, Đưa một thay đổi từ model, anim vào game
+### Community 200 - "FAtlas"
+Cohesion: 0.50
+Nodes (3): FAtlas, Name, Wh
 
-### Community 201 - "ADVKKnight::BeginPlay"
-Cohesion: 0.33
-Nodes (3): ADVKKnight::BeginPlay(), ADVKKnight::OnRunStart(), ADVKKnight::OnRunStop()
-
-### Community 202 - ".OptionsVisible"
+### Community 202 - "EViec"
 Cohesion: 0.53
 Nodes (4): ADVKKnight::OnInvertPadX(), ADVKKnight::OnInvertPadY(), ADVKKnight::OnMouseFaster(), ADVKKnight::OnMouseSlower()
 
@@ -1101,9 +1100,9 @@ Nodes (4): FStep, Enter, Name, Run
 Cohesion: 0.33
 Nodes (5): A06 / 01 / 2026-12-23, Bước kế, Khăn chia nhỏ, Ngoại lệ, Vấn đề còn lại
 
-### Community 205 - "tex.py"
-Cohesion: 0.11
-Nodes (4): ev(), attr(), dao(), ras()
+### Community 205 - "ev"
+Cohesion: 0.33
+Nodes (3): ev(), attr(), ras()
 
 ### Community 206 - "A22 / 01 / 2026-12-23"
 Cohesion: 0.33
@@ -1113,15 +1112,11 @@ Nodes (5): A22 / 01 / 2026-12-23, Bước kế, Danh sách mốc phát âm, Thay
 Cohesion: 0.40
 Nodes (5): MSYS_NO_PATHCONV, PYTHONDONTWRITEBYTECODE, PYTHONIOENCODING, thu_editor.sh script, tra()
 
-### Community 208 - "Chuỗi đánh thường mới AS_Light1..4 (25-12-2026)"
-Cohesion: 0.33
-Nodes (5): Chuỗi đánh thường mới AS_Light1..4 (25-12-2026), Kiếm nung, aura và tay duỗi thẳng (25-12-2026), Lửa kiểu 7 vào game (25-12-2026), Lửa đã chốt trên mockup (25-12-2026), CHƯA đưa vào game, Đòn 4 đâm mạnh hơn (25-12-2026)
-
 ### Community 209 - "Giai đoạn 2: hoàn thiện nhân vật (từ 2026-12-23 18:00)"
 Cohesion: 0.33
 Nodes (5): Bộ texture cuối (tên slot = tên bộ), Giai đoạn 2: hoàn thiện nhân vật (từ 2026-12-23 18:00), Luật chung, Nền chung đã khóa, Phân chia
 
-### Community 210 - "Phần chung: nét chém, nhịp, tiếng, cách quay"
+### Community 210 - "EHinh"
 Cohesion: 0.33
 Nodes (6): Biến console, Các tệp, Cờ dòng lệnh, Phần chung: nét chém, nhịp, tiếng, cách quay, Quay phim và làm lại mockup, Vật liệu và tiếng của hiệu ứng
 
@@ -1129,7 +1124,7 @@ Nodes (6): Biến console, Các tệp, Cờ dòng lệnh, Phần chung: nét ch�
 Cohesion: 0.33
 Nodes (6): Chưa giải quyết, Cách chốt với người dùng, Hai loại tiếng, hai cách làm, Quy tắc nguồn, Tiếng lửa cho vũ khí, Đã bị chê, đừng lặp lại
 
-### Community 212 - "FRender"
+### Community 212 - "Đảo Vọng Kiếm: tài liệu bàn giao"
 Cohesion: 0.40
 Nodes (3): FRender, F, Tex
 
@@ -1169,7 +1164,7 @@ Nodes (4): DVK_Q, DVK_Q_RA, MOC, phim.sh script
 Cohesion: 0.40
 Nodes (4): A19 / 01 / 2026-12-23, lượt 2 (đặt lại theo địa hình và thành đã chốt), Bước kế, Thay đổi ở lượt 2, Vấn đề còn lại
 
-### Community 222 - "Knowledge-base: làm game 3D bằng agent, từ concept tới bản đóng gói"
+### Community 222 - "FDVKAnimProxy"
 Cohesion: 0.40
 Nodes (5): Chọn tệp theo việc, Knowledge-base: làm game 3D bằng agent, từ concept tới bản đóng gói, Thêm bài học mới, Tra theo dấu hiệu, Độ tin cậy
 
@@ -1201,17 +1196,13 @@ Nodes (4): chay(), dang_mo(), MSYS_NO_PATHCONV, dung_va_thu.sh script
 Cohesion: 0.60
 Nodes (4): chay(), dang_mo(), MSYS_NO_PATHCONV, dung_va_thu_tex.sh script
 
-### Community 232 - "FDVKStrike"
+### Community 232 - "tao_am_thoi_tiet.py"
 Cohesion: 0.15
 Nodes (12): FDVKStrike, Beat, bStomp, Clip, Cut, End, Hold, Id (+4 more)
 
 ### Community 233 - "chay_b7.sh"
 Cohesion: 0.50
 Nodes (3): MSYS_NO_PATHCONV, PYTHONDONTWRITEBYTECODE, chay_b7.sh script
-
-### Community 235 - "FAtlas"
-Cohesion: 0.50
-Nodes (3): FAtlas, Name, Wh
 
 ### Community 236 - "Năng lực công cụ, đo ngày 2026-12-23"
 Cohesion: 0.50
@@ -1220,6 +1211,10 @@ Nodes (3): Năng lực công cụ, đo ngày 2026-12-23, Phần mềm còn thi�
 ### Community 237 - "A01 / 01 / 2026-12-23"
 Cohesion: 0.50
 Nodes (3): A01 / 01 / 2026-12-23, Bước kế, Vấn đề còn lại
+
+### Community 238 - ".Draw"
+Cohesion: 0.15
+Nodes (4): FDVKHeavyFX::FDVKHeavyFX(), Fade(), FDVKHeavyFX::Puff(), FDVKHeavyFX::Strip()
 
 ### Community 239 - "A04 / 01 / 2026-12-23"
 Cohesion: 0.50
@@ -1289,89 +1284,69 @@ Nodes (3): Save-Shot(), Send-Caps(), Test-Top()
 Cohesion: 0.50
 Nodes (3): RX, RY, hoi_quy.sh script
 
-### Community 260 - "p2_nhap.py"
+### Community 260 - ".FinishSlash"
 Cohesion: 0.39
 Nodes (10): chinh(), cuc(), met(), dat(), log(), nhap(), nut(), tay() (+2 more)
 
-### Community 303 - "FDVKWeaponFX"
+### Community 278 - "Quy trình"
+Cohesion: 0.22
+Nodes (9): 1. Tổng hợp: `python tao_am.py [tên lọc]`, 2. Kiểm tệp và tính âm lượng: `python kiem_am.py`, 3. Mốc phát theo clip: `do_clip.py` rồi `tao_su_kien.py`, 4. Bản đồ mặt đất: `tao_mat_dat.py`, 5. Nhập UE: `pipeline/ue_final/b7_am_thanh.py`, 7. Ghi âm trong game rồi đo, 8. Lớp tiếng cho hiệu ứng chém (thử nghiệm), Quy trình (+1 more)
+
+### Community 303 - "FPoint"
 Cohesion: 0.18
 Nodes (9): FDVKWeaponFX, AnimDir, Bone, Element, Name, Root, Sounds, Strikes (+1 more)
 
-### Community 304 - "Điều phối nhiều agent trên một máy"
-Cohesion: 0.18
-Nodes (11): Bẫy, Chưa giải quyết, Cổng kiểm, Dùng khi nào, Khung tốt, Lời giao đã gây lỗi, Mẫu lời giao việc, Nguồn (+3 more)
+### Community 304 - "tao_fx.py"
+Cohesion: 0.22
+Nodes (7): bao(), dap(), gam(), tan(), xe(), no(), uych()
 
-### Community 306 - "FBolt"
+### Community 306 - "b11_net_tron.py"
 Cohesion: 0.20
 Nodes (8): FBolt, Age, bHit, End, Hand, Normal, On, Seed
 
-### Community 308 - "FChunk"
+### Community 307 - "collections"
+Cohesion: 0.04
+Nodes (5): dao(), isl(), dao(), ras(), nhom()
+
+### Community 308 - "DVKAnimInstance.cpp"
 Cohesion: 0.22
 Nodes (9): FChunk, Age, An, Ax, Floor, P, S, V (+1 more)
 
-### Community 309 - "FLocDang"
-Cohesion: 0.22
-Nodes (9): FLocDang, Al, Dist, H, K, R0, Rt, Side (+1 more)
-
-### Community 310 - "Quy trình"
-Cohesion: 0.22
-Nodes (9): 1. Đọc video, 2. Nhận dáng 2D, 3. Soi chỗ khuất bằng agent độc lập, 4. Nâng lên 3D, 5. Áp vào nhân vật, 6. Tạo lực, 7. Vải, 8. Cho xem (+1 more)
-
-### Community 311 - "DVKTestDriver.h"
-Cohesion: 0.43
-Nodes (3): ADVKKnight, APlayerController, UAnimMontage
-
-### Community 312 - "Môi trường dựng hoàn toàn bằng script"
-Cohesion: 0.25
-Nodes (8): Bẫy, Chưa giải quyết, Cổng kiểm, Dùng khi nào, Môi trường dựng hoàn toàn bằng script, Nguồn, Tóm tắt, Đã thử và bỏ
-
-### Community 313 - "p0_bu_nhin.py"
-Cohesion: 0.36
-Nodes (3): cau(), them(), tru()
-
-### Community 315 - "FDVKBeat"
+### Community 310 - "Đảo Vọng Kiếm: tài liệu bàn giao"
 Cohesion: 0.29
-Nodes (7): FDVKBeat, HoldFor, HoldRate, Swing, Wind, WindFrom, WindTo
+Nodes (7): Ba việc hay làm, Bản chơi được, Bản đồ thư mục, Chủ dự án muốn làm việc thế nào, Luật an toàn, Đảo Vọng Kiếm: tài liệu bàn giao, Đọc gì trước
 
-### Community 316 - "Công thức dùng lại"
+### Community 313 - "Bẫy đã gặp"
 Cohesion: 0.29
-Nodes (7): Bám vật xuống lưới địa hình thật (`a19_snap.py`), Công thức dùng lại, Dùng lại UCX của bản khối thô mà không chạy nó (`a17_03_build.py`), Ma trận xoay UE sang Blender (`a17_05_check.py`), Nghiêng vật theo hướng bất kỳ rồi quy về pitch, roll của UE (`a19_place.py`), Nhiễu và kéo địa hình về cao độ đường (`a16_lib.py`), Trộn lớp đất theo độ cao (`models/moi-truong/fbx/Island/READY.txt`)
+Nodes (7): Bẫy đã gặp, Cảnh báo giả khi kiểm bản đóng gói, Hình ảnh, Làm việc với nhiều agent, Tốc độ, Unreal, Đòn đánh và hiệu ứng
 
-### Community 318 - "DVKAudio.h"
-Cohesion: 0.33
-Nodes (5): ADVKKnight, FDVKAudioLog, UAnimMontage, UAudioComponent, USoundBase
+### Community 314 - "DVKGameMode.cpp"
+Cohesion: 0.13
+Nodes (3): ADVKGameMode, ADVKGameMode::ADVKGameMode(), ADVKGameMode::StartPlay()
 
-### Community 321 - "Công thức dùng lại"
-Cohesion: 0.40
-Nodes (5): Công thức dùng lại, Cặp mặt cắt nhau trên lưới đã biến dạng (`tmp/vong/xuyen.py`), Hai tay bắt chéo (`tmp/vong/cheo.py`), Tách xoắn cổ tay khỏi gập (`tmp/vong/cotay.py`), Đọc đường cong khóa ở Blender 5 (`tmp/vong/noi.py`)
-
-### Community 322 - "Công thức dùng lại"
-Cohesion: 0.40
-Nodes (5): Chỉ phục vụ tệp trong thư mục báo cáo, Công thức dùng lại, khoa.sh, bản đầy đủ đang chạy, Khóa trong khóa: nhiều lượt chung một lần giữ, Xếp hàng có điều kiện: tệp chặn, cửa sổ game, C++ sửa dở
-
-### Community 323 - "Thêm hiệu ứng cho một vũ khí mới"
-Cohesion: 0.40
-Nodes (5): Các bước, Cần có trước, Giới hạn hiện tại, Kiểm sau khi sửa lõi, Thêm hiệu ứng cho một vũ khí mới
+### Community 315 - "Nhập bộ hoàn thiện vào UE 5.9"
+Cohesion: 0.17
+Nodes (12): FDVKBeat, HoldFor, HoldRate, Swing, Wind, WindFrom, WindTo, Các bước (+4 more)
 
 ## Knowledge Gaps
-- **708 isolated node(s):** `Idle`, `Walk`, `Run`, `WalkSpeed`, `RunSpeed` (+703 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2499 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **82 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **766 isolated node(s):** `WalkSpeed`, `RunSpeed`, `LookSensitivity`, `PadLookRate`, `MouseScale` (+761 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2616 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **71 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Quy trình` connect `Công thức dùng lại` to `FDVKAnimProxy`?**
-  _High betweenness centrality (0.204) - this node is a cross-community bridge._
-- **Are the 23 inferred relationships involving `ADVKKnight` (e.g. with `.NativeUpdateAnimation()` and `.Notify()`) actually correct?**
-  _`ADVKKnight` has 23 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Idle`, `Walk`, `Run` to the rest of the system?**
-  _708 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Quy trình` connect `Quy trình` to `ADVKTestDriver::BeginPlay`, `math`?**
+  _High betweenness centrality (0.237) - this node is a cross-community bridge._
+- **Are the 24 inferred relationships involving `ADVKKnight` (e.g. with `.NativeUpdateAnimation()` and `.Notify()`) actually correct?**
+  _`ADVKKnight` has 24 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `WalkSpeed`, `RunSpeed`, `LookSensitivity` to the rest of the system?**
+  _766 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ADVKKnight` be split into smaller, more focused modules?**
-  _Cohesion score 0.017079889807162536 - nodes in this community are weakly interconnected._
-- **Why does `mode()` connect `tao_am.py` to `numpy`, `Công thức dùng lại`?**
-  _High betweenness centrality (0.202) - this node is a cross-community bridge._
+  _Cohesion score 0.016660002665600426 - nodes in this community are weakly interconnected._
+- **Why does `6. Phát trong C++` connect `math` to `Quy trình`?**
+  _High betweenness centrality (0.235) - this node is a cross-community bridge._
 - **Should `FDVKHeavyFX` be split into smaller, more focused modules?**
   _Cohesion score 0.031469825990373936 - nodes in this community are weakly interconnected._
-- **Why does `1. Tổng hợp: `python tao_am.py [tên lọc]`` connect `Công thức dùng lại` to `tao_am.py`?**
-  _High betweenness centrality (0.199) - this node is a cross-community bridge._
+- **Why does `mode()` connect `tao_am.py` to `numpy`, `Quy trình`?**
+  _High betweenness centrality (0.234) - this node is a cross-community bridge._

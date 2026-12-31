@@ -1,0 +1,97 @@
+{
+ "vat": 1284,
+ "theo_tep": {
+  "phong": 559,
+  "rieng": 63,
+  "sanh": 321,
+  "tran": 253,
+  "treo": 16,
+  "xac_nha": 38
+ },
+ "vo": 46,
+ "loai_luoi": 206,
+ "tam_giac_luoi": 2837222,
+ "tam_giac_canh": 6291204,
+ "luoi_qua_80k": [
+  "SM_NhaVua"
+ ],
+ "xac": 106,
+ "treo": 16,
+ "co_tran": true,
+ "dem_huong": {
+  "đồ sát tường": 157,
+  "ghế gần bàn": 13,
+  "ghế nguyện": 5
+ },
+ "nang_nhat": [
+  [
+   450736,
+   "SM_LauDai_Vun",
+   197
+  ],
+  [
+   259512,
+   "SM_Xac_B",
+   11
+  ],
+  [
+   224748,
+   "SM_Xac_D",
+   9
+  ],
+  [
+   191394,
+   "SM_Xac_A",
+   9
+  ],
+  [
+   170128,
+   "SM_Xac_N",
+   8
+  ],
+  [
+   170128,
+   "SM_Xac_K",
+   8
+  ],
+  [
+   163056,
+   "SM_Xac_M",
+   8
+  ],
+  [
+   149832,
+   "SM_Xac_C",
+   6
+  ]
+ ],
+ "loi": {
+  "di_qua_dong_do": 1,
+  "vu_khi_xuyen_xac": 2,
+  "luoi_qua_80k": 1
+ },
+ "chi_tiet": {
+  "di_qua_dong_do": [
+   [
+    0.325,
+    "SM_LauDai_Dong_C [ngoai] u -25.50 v 13.00 y -0.15 đi thử ld_014>ld_015 cách 0.01 m"
+   ]
+  ],
+  "vu_khi_xuyen_xac": [
+   [
+    0.087,
+    "SM_LauDai_CoRoi_7 [sanh] u 3.60 v 13.90 y 0.00 với SM_Xac_E u 3.40 v 13.20 9%"
+   ],
+   [
+    0.069,
+    "SM_LauDai_CoRoi_7 [sanh] u 3.60 v 13.90 y 0.00 với SM_Xac_N u 2.60 v 14.90 7%"
+   ]
+  ],
+  "luoi_qua_80k": [
+   [
+    89406,
+    "SM_NhaVua"
+   ]
+  ]
+ }
+}

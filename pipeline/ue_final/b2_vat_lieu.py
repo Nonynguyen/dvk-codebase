@@ -7,10 +7,10 @@ for _m in ('dvk_bang', 'dvk_ue'): sys.modules.pop(_m, None)
 sys.dont_write_bytecode = True
 import unreal, dvk_bang as B
 from dvk_ue import *
-import l09_vat_lieu_ue as L9, l10_khong_khi_ue as L10
+import l09_vat_lieu_ue as L9, l10_khong_khi_ue as L10, d03_vat_lieu_ue as D3
 
 N = Nhom('b2_vat_lieu')
-VER = 'm1|' + B.md5(os.path.abspath(__file__), B.THU_MUC+'/dvk_ue.py', B.L3.__file__, L9.__file__, L10.__file__)     # sửa script thì vật liệu gốc tự dựng lại
+VER = 'm1|' + B.md5(os.path.abspath(__file__), B.THU_MUC+'/dvk_ue.py', B.L3.__file__, L9.__file__, L10.__file__, D3.__file__)     # sửa script thì vật liệu gốc tự dựng lại
 MSM, BM = unreal.MaterialShadingModel, unreal.BlendMode
 def khoi(ten):
     """None nếu bản hiện có còn mới."""
@@ -180,7 +180,7 @@ def instance(ten, goc, tx, so, tc):
 
 def chinh():
     EAL.make_directory(MATDIR)
-    for f in (m_surface, m_skin, m_hair, m_castle, lambda: m_nature('M_NatureRock', 'T_Rock', False), lambda: m_nature('M_NatureBark', 'T_Bark', True), m_ground, m_foliage, m_field, m_water, mi_may, lambda: B.L3.m_lang(khoi, VER, mau_dinh), lambda: B.L3.m_lang_pho(khoi, VER, mau_dinh), lambda: L9.m_fauna(khoi, VER), lambda: L10.m_tan_tro(khoi, VER)):
+    for f in (m_surface, m_skin, m_hair, m_castle, lambda: m_nature('M_NatureRock', 'T_Rock', False), lambda: m_nature('M_NatureBark', 'T_Bark', True), m_ground, m_foliage, m_field, m_water, mi_may, lambda: B.L3.m_lang(khoi, VER, mau_dinh), lambda: D3.m_lau_dai(khoi, VER, mau_dinh), lambda: B.L3.m_lang_pho(khoi, VER, mau_dinh), lambda: L9.m_fauna(khoi, VER), lambda: L10.m_tan_tro(khoi, VER)):
         try: f()
         except Exception as e: N.loi(getattr(f, '__name__', ''), type(e).__name__, e, traceback.format_exc())
     for ten, a in B.tat_ca_mi().items(): instance(ten, *a)

@@ -175,6 +175,17 @@ $d = @("so lan lay mau: $lan", "tien trinh: $($pids.Keys -join ', ')", "cong: $(
 
 ## Game văng do card đồ họa: cách tách nguyên nhân
 
+**Cập nhật 01-01-2027, đã có cách tránh:** `r.Lumen.DiffuseIndirect.AsyncCompute=0` trong `DefaultEngine.ini`. Cả 3 báo cáo ngày 25-12 và 2 báo cáo đầu của ngày 01-01 chứa cùng một shader (hash `1436734275071385212`, tìm trong tệp `.nv-gpudmp`): đọc địa chỉ 0 ngay sau khi mở map, lúc Lumen chạy async song song với tính bóng Nanite. Vậy không do lâu đài hay lửa.
+
+| Bản, cửa sổ thật | Lần mở | Văng |
+|---|---|---|
+| `dvk_laudai_0101c_deve`, chưa tắt | 8 | 4 |
+| `dvk_laudai_0101d_deve`, đã tắt | 7 | 0 |
+
+Giá phải trả: P14 từ 90 xuống 82 hình/giây (đo liền nhau, mỗi bản một lượt). Có báo cáo gần giống trên diễn đàn Unreal cho bản 5.8 (chủ đề 2857439, 2874052, 2836649); Epic chưa trả lời. Khi lên engine hoặc driver mới thì thử bật lại. Lượt thử ẩn (`-RenderOffscreen`) chưa lần nào gặp lỗi này, nên phải thử bằng cửa sổ thật.
+
+Phần dưới là ghi chép ngày 25-12.
+
 Ngày 25-12-2026 bản Shipping `dvk_20261225_1557_ship` văng 2 lần (`GPUCrash`, 16:01 và 16:05). Windows ghi `nvlddmkm` mã 153 cùng lúc. **Nguyên nhân chưa tìm ra.**
 
 1. Tìm báo cáo ở `%LOCALAPPDATA%\DaoVongKiem\Saved\Crashes` (Shipping) và sự kiện `nvlddmkm` trong Event Viewer, mục System. Shipping không có log nên đây là hai nguồn duy nhất.

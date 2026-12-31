@@ -122,6 +122,11 @@ TSharedRef<SWidget> SDVKLegend::MakePanel(bool bPad)
 		Rows.Insert({ { { bPad ? TEXT("RB") : TEXT("Q"), { bPad ? EKeys::Gamepad_RightShoulder : EKeys::Q } } }, TEXT("Lốc xoáy") }, At);
 		Rows.Insert({ { { bPad ? TEXT("LT") : TEXT("E"), { bPad ? EKeys::Gamepad_LeftTrigger : EKeys::E } } }, TEXT("Sét lớn") }, At + 1);
 	}
+	if (Knight && !Knight->HasSpear() && !bPad)
+	{
+		const int32 At = Rows.IndexOfByPredicate([](const FRow& R) { return R.Chips[0].Keys.Contains(EKeys::R); });
+		Rows.Insert({ { { TEXT("P"), { EKeys::P } } }, bMagic ? TEXT("Về chế độ kiếm") : TEXT("Sang chế độ phép") }, FMath::Max(At, 0));
+	}
 	for (FRow R : Rows)
 	{
 		if (bMagic)

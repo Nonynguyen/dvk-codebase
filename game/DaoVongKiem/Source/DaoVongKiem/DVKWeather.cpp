@@ -5,6 +5,7 @@
 #include "Components/AudioComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
+#include "Components/LocalLightComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -147,6 +148,11 @@ void UDVKWeather::Grab()
 		}
 	}
 	if (Sun) { Base.Sun = Sun->Intensity; }
+	for (TActorIterator<AActor> It(W); It; ++It)
+	{
+		if (!It->ActorHasTag(TEXT("DVKSangTroi"))) { continue; }
+		if (ULocalLightComponent* L = It->FindComponentByClass<ULocalLightComponent>()) { SkyHoles.Add(L); SkyHoleBase.Add(L->Intensity); }
+	}
 	if (Sky) { Base.Sky = Sky->Intensity; Base.SkyColor = FLinearColor(Sky->LightColor); }
 	if (Fog) { Base.FogDensity = Fog->FogDensity; Base.FogFall = Fog->FogHeightFalloff; Base.FogGlow = Fog->VolumetricFogEmissive; Base.FogColor = Fog->FogInscatteringLuminance; Base.FogSun = Fog->DirectionalInscatteringLuminance; }
 	if (Dome) { for (int32 I = 0; I < 4; ++I) { Dome->GetVectorParameterValue(FHashedMaterialParameterInfo(DomeNames[I]), Base.Dome[I]); } }
@@ -200,10 +206,59 @@ void UDVKWeather::Strike()
 	UE_LOG(LogDVK, Display, TEXT("Thoi tiet: set danh, giay %.2f"), GetWorld()->GetTimeSeconds());
 }
 
+void UDVKWeather::FindMovers()
+{
+	bMovers = true;
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+	{
+		if (It->ActorHasTag(TEXT("DVKDungDua"))) { Swinging.Add(*It); SwingBase.Add(It->GetActorQuat()); }
+		if (It->ActorHasTag(TEXT("DVKLua")))
+		{
+			if (ULocalLightComponent* L = It->FindComponentByClass<ULocalLightComponent>()) { Braziers.Add(L); BrazierBase.Add(L->Intensity); }
+		}
+	}
+	UE_LOG(LogDVK, Display, TEXT("Lau dai: %d xac dung dua, %d den lua"), Swinging.Num(), Braziers.Num());
+}
+
+void UDVKWeather::Swing()
+{
+	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	if (!Cam) { return; }
+	const FVector From = Cam->GetCameraLocation();
+	const double T = GetWorld()->GetTimeSeconds();
+	const float Amp = 1.6f + 6.f * V[FKind::Wind]; // độ; trời lặng vẫn đung đưa nhẹ
+	for (int32 I = 0; I < Swinging.Num(); ++I)
+	{
+		AActor* A = Swinging[I];
+		if (!A || FVector::DistSquared(From, A->GetActorLocation()) > FMath::Square(9000.0)) { continue; }
+		const double P = I * 2.39; // con lắc dài khoảng 3 m: chu kỳ khoảng 3,5 s
+		const float X = Amp * (FMath::Sin(T * 1.79 + P) * (0.65f + 0.35f * FMath::Sin(T * 0.23 + P)) + 0.5f * V[FKind::Wind]);
+		const float Y = 0.45f * Amp * FMath::Sin(T * 1.71 + P * 1.7);
+		const float Twist = 7.f * FMath::Sin(T * 0.41 + P);
+		A->SetActorRotation(FRotator(X, 0.f, Y).Quaternion() * FRotator(0.f, Twist, 0.f).Quaternion() * SwingBase[I]);
+	}
+}
+
+void UDVKWeather::Flicker()
+{
+	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	if (!Cam) { return; }
+	const FVector Look = Cam->GetCameraLocation();
+	const double T = GetWorld()->GetTimeSeconds();
+	for (int32 I = 0; I < Braziers.Num(); ++I)
+	{
+		ULocalLightComponent* L = Braziers[I];
+		if (!L || FVector::DistSquared(Look, L->GetComponentLocation()) > FMath::Square(4500.0)) { continue; }
+		const float P = I * 17.3f;
+		L->SetIntensity(BrazierBase[I] * (1.f + 0.16f * FMath::PerlinNoise1D((float)FMath::Fmod(T * 2.3, 256.0) + P) + 0.14f * FMath::PerlinNoise1D((float)FMath::Fmod(T * 7.9, 256.0) + P * 1.7f)));
+	}
+}
+
 void UDVKWeather::Light()
 {
 	const float Cloud = V[FKind::Cloud], Mist = V[FKind::Fog] * (1.f - 0.85f * CoverNow);
 	if (Sun) { Sun->SetIntensity(Base.Sun * (1.f - Cloud)); }
+	for (int32 I = 0; I < SkyHoles.Num(); ++I) { if (SkyHoles[I]) { SkyHoles[I]->SetIntensity(SkyHoleBase[I] * (1.f - 0.5f * Cloud + 1.2f * Flash)); } }
 	if (Sky)
 	{
 		Sky->SetIntensity(FMath::Lerp(Base.Sky, 5.2f, Cloud));
@@ -278,6 +333,9 @@ void UDVKWeather::Sound(float Dt)
 void UDVKWeather::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	if (!bMovers) { FindMovers(); } // không chờ đổi thời tiết như Grab
+	Swing();
+	Flicker();
 	if (!bAwake) { return; }
 	Clock = FMath::Fmod(Clock + Dt, 600.f);
 	bool bMoving = false;

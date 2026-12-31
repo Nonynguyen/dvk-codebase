@@ -70,6 +70,19 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UExponentialHeightFogComponent> Fog;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Dome;
 	UPROPERTY(Transient) TObjectPtr<UDirectionalLightComponent> FlashLight;
+	// Đèn giả ánh trời lọt vào lâu đài (nhãn DVKSangTroi, d11_anh_sang_ue.py): tối đi khi mây mưa, lóe theo chớp.
+	UPROPERTY(Transient) TArray<TObjectPtr<class ULocalLightComponent>> SkyHoles;
+	TArray<float> SkyHoleBase;
+	// Xác treo (nhãn DVKDungDua, b5_canh.py): đung đưa quanh đầu dây, tức gốc của actor. Xa hơn 90 m thì đứng yên.
+	UPROPERTY(Transient) TArray<TObjectPtr<AActor>> Swinging;
+	TArray<FQuat> SwingBase;
+	void Swing();
+	bool bMovers = false;
+	void FindMovers();
+	// Đèn chậu than (nhãn DVKLua, d11_anh_sang_ue.py): bập bùng. Xa hơn 45 m thì giữ nguyên.
+	UPROPERTY(Transient) TArray<TObjectPtr<class ULocalLightComponent>> Braziers;
+	TArray<float> BrazierBase;
+	void Flicker();
 	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> Leaves;
 	TArray<float> LeafSway;
 

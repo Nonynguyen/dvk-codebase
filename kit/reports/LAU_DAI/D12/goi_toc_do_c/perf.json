@@ -1,0 +1,48 @@
+{
+ "P14": {
+  "build_id": "dvk_laudai_0101c_deve",
+  "luc": "2027-01-01 01:15:40",
+  "do_phan_giai": "1920x1080",
+  "muc": "Epic",
+  "gpu_ranh_truoc_luot": true,
+  "nen_truoc": "3 %, 1681 MiB, 1710 MHz, 57\r CPU 2%, RAM trong 20.4 GB ",
+  "nen_sau": "5 %, 1681 MiB, 1920 MHz, 64\r CPU 3%, RAM trong 21.6 GB ",
+  "frames": 3145,
+  "duration_seconds": 35.0062,
+  "mean_fps": 89.841,
+  "p95_ms": 12.5257,
+  "max_ms": 14.1458,
+  "sample_30s": true,
+  "target_met": true,
+  "chi_tiet": {
+   "du": true,
+   "khung_dau": 1308,
+   "khung_cuoi": 4453,
+   "GameThreadTime": 2.38,
+   "RenderThreadTime": 10.96,
+   "RHIThreadTime": 2.34,
+   "GPUTime": 10.46,
+   "RHI/DrawCalls": 380.0,
+   "RHI/PrimitivesDrawn": 1359272.0,
+   "GPUMem/LocalUsedMB": 3998.21,
+   "MemoryFreeMB": 20283.66,
+   "PhysicalUsedMB": 1817.54,
+   "gpu_nhom_ms": {
+    "GPU/TemporalSuperResolution": 1.27,
+    "GPU/ShadowDepths": 1.11,
+    "GPU/ShadowProjection": 0.81,
+    "GPU/Basepass": 0.8,
+    "GPU/NaniteBasePass": 0.79,
+    "GPU/VolumetricFog": 0.67,
+    "GPU/LumenReflections": 0.63,
+    "GPU/NaniteVisBuffer": 0.52,
+    "GPU/RenderVelocities": 0.52,
+    "GPU/Unaccounted": 0.51,
+    "GPU/RenderDeferredLighting": 0.34,
+    "GPU/Lights": 0.29,
+    "GPU/Postprocessing": 0.29,
+    "GPU/SubsurfaceScattering": 0.26
+   }
+  }
+ }
+}
