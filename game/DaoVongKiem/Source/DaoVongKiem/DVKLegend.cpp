@@ -104,8 +104,24 @@ TSharedRef<SWidget> SDVKLegend::MakePanel(bool bPad)
 {
 	const TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
 	const ADVKKnight* Knight = Player.IsValid() ? Cast<ADVKKnight>(Player->GetPawn()) : nullptr;
-	for (const FRow& R : Knight && Knight->HasSpear() ? RowsSpear(bPad) : RowsSword(bPad))
+	const bool bMagic = Knight && Knight->HasMagic();
+	TArray<FRow> Rows = Knight && Knight->HasSpear() ? RowsSpear(bPad) : RowsSword(bPad);
+	if (bMagic)
 	{
+		const int32 At = Rows.IndexOfByPredicate([](const FRow& R) { return R.Chips[0].Keys.Contains(EKeys::RightMouseButton) || R.Chips[0].Keys.Contains(EKeys::Gamepad_FaceButton_Top); }) + 1;
+		Rows.Insert({ { { bPad ? TEXT("RB") : TEXT("Q"), { bPad ? EKeys::Gamepad_RightShoulder : EKeys::Q } } }, TEXT("Lốc xoáy") }, At);
+		Rows.Insert({ { { bPad ? TEXT("LT") : TEXT("E"), { bPad ? EKeys::Gamepad_LeftTrigger : EKeys::E } } }, TEXT("Sét lớn") }, At + 1);
+	}
+	for (FRow R : Rows)
+	{
+		if (bMagic)
+		{
+			const FKey Key = R.Chips[0].Keys.Num() ? R.Chips[0].Keys[0] : EKeys::Invalid;
+			if (Key == EKeys::LeftMouseButton || Key == EKeys::Gamepad_FaceButton_Left) { R.Label = TEXT("Giữ: bắn gió, 3 phát/giây"); }
+			else if (Key == EKeys::RightMouseButton || Key == EKeys::Gamepad_FaceButton_Top) { R.Label = TEXT("Giữ: bắn sét"); }
+			else if (R.Chips.Num() > 1 && R.Chips[1].Keys.Contains(EKeys::LeftControl)) { R.Chips.RemoveAt(0); }
+			else if (Key == EKeys::F || Key == EKeys::CapsLock || Key == EKeys::Gamepad_DPad_Down) { continue; }
+		}
 		const TSharedRef<SHorizontalBox> Chips = SNew(SHorizontalBox);
 		for (const FChip& C : R.Chips)
 		{

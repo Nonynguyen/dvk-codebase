@@ -30,9 +30,9 @@ void FDVKNode_Locomotion::Update_AnyThread(const FAnimationUpdateContext& Contex
 		const float Stride = FMath::Lerp(WalkClipSpeed / WalkRate, RunClipSpeed / RunRate, A);
 		Rate = FMath::Max(Speed / FMath::Max(Stride, 1.f), 0.35f * WalkRate);
 	}
-	const float Next = Phase + Dt * Rate;
+	const float Next = Phase + Dt * (bReverse ? -Rate : Rate);
 	constexpr float Early = 0.06f; // đếm sớm 40 đến 50 ms: đo trong game thấy tiếng bước ra sau lúc gót chạm 47 ms (đi), 59 ms (chạy)
-	StepCount += FMath::FloorToInt((Next + Early) * 2.f) - FMath::FloorToInt((Phase + Early) * 2.f); // trái ở pha 0, phải ở 0,5
+	StepCount += FMath::Abs(FMath::FloorToInt((Next + Early) * 2.f) - FMath::FloorToInt((Phase + Early) * 2.f)); // trái ở pha 0, phải ở 0,5
 	Phase = FMath::Frac(Next);
 	if (MoveAlpha <= 0.f) { Phase = 0.f; }
 }
@@ -88,6 +88,8 @@ void FDVKNode_Locomotion::ApplyUpper(FPoseContext& Output) const
 	const int32 N = Output.Pose.GetNumBones();
 	TArray<float, TInlineAllocator<200>> W; W.SetNumZeroed(N);
 	TArray<FQuat, TInlineAllocator<200>> Base, Over, Res; Base.SetNum(N); Over.SetNum(N); Res.SetNum(N);
+	// Lưới nhìn về +Y: ngẩng quanh X, quay ngang quanh Z.
+	const FQuat Aim = FQuat(FVector::UpVector, FMath::DegreesToRadians(UpperYaw)) * FQuat(FVector::ForwardVector, FMath::DegreesToRadians(UpperPitch));
 	for (const FCompactPoseBoneIndex I : Output.Pose.ForEachBoneIndex())
 	{
 		const int32 K = I.GetInt();
@@ -100,9 +102,9 @@ void FDVKNode_Locomotion::ApplyUpper(FPoseContext& Output) const
 		W[K] = I == Spine ? 1.f / 3.f : (!bRoot && W[P] > 0.f ? FMath::Min(1.f, W[P] + 1.f / 3.f) : 0.f);
 		Base[K] = bRoot ? L.GetRotation() : Base[P] * L.GetRotation();
 		Over[K] = bRoot ? T.GetRotation() : Over[P] * T.GetRotation();
-		const float A = W[K] * UpperWeight;
+		const float A = FMath::Max(W[K], UpperFull) * UpperWeight;
 		if (A <= 0.f || bRoot) { Res[K] = bRoot ? L.GetRotation() : Res[P] * L.GetRotation(); continue; }
-		Res[K] = FQuat::Slerp(Base[K], Over[K], A);
+		Res[K] = FQuat::Slerp(Base[K], FQuat::Slerp(FQuat::Identity, Aim, W[K]) * Over[K], A);
 		L.SetRotation((Res[P].Inverse() * Res[K]).GetNormalized());
 		L.SetTranslation(FMath::Lerp(L.GetTranslation(), T.GetTranslation(), A));
 	}
@@ -181,6 +183,10 @@ void FDVKAnimProxy::Sync(UAnimInstance* InAnimInstance)
 	Loco.Upper = A->Upper;
 	Loco.UpperTime = A->UpperTime;
 	Loco.UpperWeight = A->UpperWeight;
+	Loco.UpperYaw = A->UpperYaw;
+	Loco.UpperPitch = A->UpperPitch;
+	Loco.UpperFull = A->UpperFull;
+	Loco.bReverse = A->bReverse;
 	Lift.Idle = A->Idle;
 	Lift.bTuck = A->bTuck;
 	Lift.LocoWeight = (1.f - FMath::Clamp(A->GetSlotMontageGlobalWeight(TEXT("DefaultSlot")), 0.f, 1.f)) * (1.f - A->UpperWeight);
@@ -223,7 +229,7 @@ void UDVKAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	const float Target = Pawn ? Pawn->GetVelocity().Size2D() : 0.f;
 	SmoothedSpeed = bHoldIdle ? 0.f : FMath::FInterpTo(SmoothedSpeed, Target, DeltaSeconds, 12.f);
 	if (Target < 1.f && SmoothedSpeed < 3.f) { SmoothedSpeed = 0.f; }
-	if (Upper)
+	if (Upper && !bUpperDriven)
 	{
 		const float Len = Upper->GetPlayLength(), Before = UpperTime;
 		UpperTime += DeltaSeconds;

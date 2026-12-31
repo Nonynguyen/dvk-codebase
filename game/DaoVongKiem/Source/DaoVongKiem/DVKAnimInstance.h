@@ -30,6 +30,9 @@ struct FDVKNode_Locomotion : public FAnimNode_Base
 	UAnimSequence* Upper = nullptr;
 	float UpperTime = 0.f;
 	float UpperWeight = 0.f;
+	/** Mode phép: xoay thân trên theo tâm ngắm (độ), dùng cả chân của clip khi đứng yên, phát ngược vòng bước khi chạy lùi. */
+	float UpperYaw = 0.f, UpperPitch = 0.f, UpperFull = 0.f;
+	bool bReverse = false;
 
 	virtual void Update_AnyThread(const FAnimationUpdateContext& Context) override;
 	virtual void Evaluate_AnyThread(FPoseContext& Output) override;
@@ -109,6 +112,9 @@ public:
 
 	UPROPERTY(Transient) TObjectPtr<UAnimSequence> Upper;
 	float UpperTime = 0.f, UpperWeight = 0.f, UpperIn = 0.1f, UpperOut = 0.167f, UpperPeak = -1.f;
+	float UpperYaw = 0.f, UpperPitch = 0.f, UpperFull = 0.f;
+	bool bReverse = false;
+	bool bUpperDriven = false; // UDVKPhep tự đặt Upper, UpperTime, UpperWeight
 	bool bHoldIdle = false;
 	bool bTuck = true; // ép tay cầm kiếm; bản cầm giáo tắt
 	int32 StepCount = 0;
