@@ -322,6 +322,17 @@ Số đạt là số đo trên bản editor `-game`, trừ khi ghi khác.
 - **Động vật bám mặt:** đặt đường đi theo khối thô rồi thay nhà chi tiết làm chuột nhô lên đồ vật và rơi 27 cm. Tia hạ xuống phải từ chối mặt cao hơn đường đi quá 8 cm.
 - Bài đi thử nên đếm cả lỗi của động vật (xuyên tường, hở sàn), không chỉ của người chơi.
 
+## Bài học từ lâu đài đổ nát (01-01-2027)
+
+- **Đổi chế độ nhân vật giữa trận: thay cả nhân vật, đừng tháo lắp từng phần.** Phím P tạo nhân vật mới bằng `SpawnActorDeferred`, đặt chế độ, `Possess`, rồi hủy nhân vật cũ (`SwapMode` trong `DVKKnight.cpp`). Mọi thứ khởi tạo theo đúng đường lúc mở game nên không sót trạng thái cũ. Phải tự lo năm việc:
+  - Làm ở khung sau (`SetTimerForNextTick`), vì phím đang được chính nhân vật cũ xử lý.
+  - Gỡ `InputMappingContext` cũ, nếu không phím cũ vẫn nuốt phím mới.
+  - Đặt `bIgnoreAllPressedKeysUntilRelease = false`, nếu không người đang giữ W phải nhả ra bấm lại.
+  - Trả lại góc nhìn sau `Possess`, vì lệnh này xoay camera về hướng nhân vật.
+  - Dọn vật phụ do chế độ cũ sinh ra (bù nhìn, giao diện) khi bị hủy.
+- **Phím soát map** (V: chạy 3 hoặc 6 lần) đặt trong `#if !UE_BUILD_SHIPPING`. Nhân cả gia tốc và lực hãm, không chỉ tốc độ tối đa.
+- **Bài thử bấm phím thật** (`-DVKMode=doi`) kiểm được cả việc gán phím; bật tính năng bằng cờ dòng lệnh thì không.
+
 ## Nguồn
 
 - Mã: `<UE>\Source\DaoVongKiem\` gồm `DVKKnight.cpp`, `DVKKnight.h`, `DVKKnightSetup.h`, `DVKSpringArm.h`, `DVKLegend.cpp`, `DVKTestDriver.cpp`, `DVKGameMode.cpp`, `DVKWorldActors.cpp`, `DVKDash.cpp`, `DVKHeavyFX.cpp`.

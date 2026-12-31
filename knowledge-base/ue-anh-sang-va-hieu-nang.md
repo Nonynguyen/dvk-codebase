@@ -237,6 +237,20 @@ gpu_ranh() { local s=0 i; for i in 1 2 3 4 5; do s=$((s+$(nvidia-smi --query-gpu
 - Ẩn lưới theo tiền tố tên (`nhom` với `cull` trong `trong_game.py`) và tắt sương cho câu trả lời nhanh trước khi phải tráo map.
 - 40 con vật bằng C++ tốn khoảng 0,12 ms mỗi khung.
 
+## Bài học từ lâu đài đổ nát (01-01-2027)
+
+Đo 1080p, RTX 3080, chạy từ editor với `-game`, máy rảnh; trung bình mỗi khung.
+
+| Điểm | Trước khi gộp mã phép | Bản cuối, đủ đồ đã sơn |
+|---|---|---|
+| P06 rừng | 8,3 ms | 8,9 ms |
+| P14 | 7,6 ms | 8,5 ms |
+| Sảnh ngai | 8,4 ms | 8,8 ms |
+
+- Bảng trên đo **trước khi** tắt Lumen async. Tắt đi thì chậm thêm khoảng 1 ms (P14 bản gói: 90 xuống 82 hình/giây). Chưa đo lại trong lâu đài.
+- Tòa nhà nhiều phòng không nặng bằng rừng: chỗ chậm nhất vẫn là P06.
+- **Chùm nắng qua lỗ mái** cần cả ba: lỗ thủng thật trên lưới, sương thể tích, và phơi sáng riêng trong nhà. Chưa thử bỏ từng thứ **(suy ra)**.
+
 ## Nguồn
 
 - Báo cáo: `kit/reports/U1/01/report.md`, `A21\03\report.md`, `A24\01\perf.json`, `A24\01\do_1080p.txt`.

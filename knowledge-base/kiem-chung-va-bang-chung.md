@@ -252,6 +252,14 @@ Từ `pipeline/dong_goi/kiem_log.py`.
 - **Đo lại mốc cùng lúc với bản mới.** Số đo cách nhau vài giờ không so thẳng được; xem bảng ở `ue-anh-sang-va-hieu-nang.md`.
 - **Số 0 lỗi phải đi kèm lượng việc đã làm:** quãng đường, số điểm, số vật đã kiểm.
 
+## Bài học từ lâu đài đổ nát (01-01-2027)
+
+- **Máy bận làm số đo lệch tới 4 ms.** Đo khi Painter và Blender còn chạy đã khiến bản mới bị nghi oan. Tìm tiến trình bằng tên đầy đủ (`Adobe Substance 3D`); chuỗi `painter` không khớp vì tên bị cắt.
+- **Máy thử tự chụp ảnh cũng làm sai số đo.** Chuỗi đòn đo ra chậm 0,2 giây mỗi đòn; thật ra mỗi ảnh 1080p làm khựng 0,25 giây. Chụp ở 640x360 thì hai bản bằng nhau.
+- **Bài thử báo không đạt thì chạy nó trên bản cũ trước khi đi sửa.** Ba mục không đạt đều có sẵn từ trước, hai mục do luật kiểm đã cũ (đòi chuỗi 5 đòn, coi thư mục mới là đồ lạ).
+- **Nhân vật đứng yên trong bài thử có thể do vật cản**, không phải lỗi di chuyển. Mở ảnh ra xem trước khi sửa mã.
+- **Lỗi lúc có lúc không: đo tỉ lệ trước, rồi mới thử cách sửa.** Văng 4 trên 8 lần thì 6 lần sạch liên tiếp có ý nghĩa (cơ hội do may 1/64). Chưa biết tỉ lệ thì "chạy được 3 lần" chưa nói lên gì.
+
 ## Nguồn
 
 - Thẻ, mẫu, công cụ: `kit/AGENTS.md`, `kit/templates/report.md`, `kit/tools/next_task.py`, `kit/tools/frame_stats.py`

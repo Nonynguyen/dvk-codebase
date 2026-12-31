@@ -207,6 +207,17 @@ Thêm 21 công trình, trong đó bảy nơi vào được và bốn nơi lên c
 - **Trong nhà tối đen** vì phơi sáng tính theo ngoài trời. Đặt `PostProcessVolume` riêng cho từng nhà kín.
 - Người chơi không tự tìm được làng cách điểm đầu 262 m dù có đường lát. Có đường mới thì cần chỉ dẫn: bản đồ, biển chỉ đường hoặc mốc nhìn thấy từ xa.
 
+## Bài học từ lâu đài đổ nát (01-01-2027)
+
+Thêm một lâu đài năm tầng, 19 phòng, hai tháp thang và một bãi chiến trường vào map đang chơi được. Kết quả: đi 701 m, kẹt 0, rơi 0, 1.284 vật.
+
+- **Bố cục, va chạm, phần nhìn là ba lớp riêng.** `bo_cuc.py` giữ phòng, cửa, thang, chỗ vỡ. `d02_khoi_tho.py` sinh va chạm và lộ trình đi thử. Lưới chi tiết cùng tên chỉ thay phần nhìn. Phá tường, thêm đá vỡ bao nhiêu lần cũng không làm hỏng bài đi thử.
+- **Mọi lưới vỏ chung một gốc, không xoay.** Ghép hàng chục mảnh tường, sàn, mái mà không phải tính vị trí từng mảnh.
+- **Kiểm vị trí ngoài Unreal** (`pipeline/lau-dai/kiem.py`): rải điểm mẫu lên mặt lưới rồi tìm vật lơ lửng, chìm, xuyên tường, chắn cửa, nằm trên lỗ sàn, quay sai hướng. Lưới đọc bằng Blender một lần rồi nhớ lại, nên sửa xong là kiểm được ngay. Giới hạn: khe dưới 3 cm không thấy.
+- **Blender và Unreal ngược dấu trục Y của lưới.** Quên đổi dấu thì phép kiểm báo sai với vật không đối xứng.
+- **Đổ nát phải có nguyên nhân.** Chọn trước hướng đạn đá bay tới, rồi mới đặt lỗ thủng, đống đổ, muội và chỗ nắng lọt vào. Rải ngẫu nhiên trông như bãi rác.
+- **Xác treo:** đo đầu dây tới mặt cây ở cả ba mức LOD (`do_treo.py`), vì cành ở LOD xa lệch so với LOD gần.
+
 ## Nguồn
 Gốc: ``
 - Hợp đồng: `pipeline\MOCK_CONTRACT.md`, `pipeline\PHASE2_ENV_CONTRACT.md`. Tuyến: `kit\reference\route.csv`, bản đồ `kit\reference\images\map.png`.

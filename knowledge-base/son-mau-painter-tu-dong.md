@@ -278,6 +278,19 @@ Làm lại 15 đồ nhìn gần, gom thành bốn bộ 2048. Mất khoảng 50 p
 - Kéo smart material từ kệ vào lớp qua Qt không được nhận.
 - Giữ nguyên tên, pivot, UCX, hộp bao thì thay vào map không phải đặt lại. Đi thử lại vẫn kẹt 0.
 
+## Bài học từ lâu đài đổ nát (01-01-2027)
+
+22 dự án Painter: 17 bộ đồ vật (44 lưới) và 5 bộ nhân vật. Script `d13_*`, `d14_*`; cách dùng ở đầu `d13_bo.py`.
+
+- **Tách khung khỏi dữ liệu.** Một khung chạy chung, mỗi bộ chỉ khai bảng: lưới nào, vùng nào, lớp nào. Thêm bộ mới không phải sửa khung.
+- **Mặt nạ phải là hàm của tọa độ, không dùng số ngẫu nhiên theo thứ tự đỉnh.** Lưới thấp và lưới cao có số đỉnh khác nhau; dùng thứ tự đỉnh là vết xước lệch nhau.
+- **Mọi xác lính chung một UV gốc.** Áo, giáp gắn vào người mẫu trước khi tạo dáng, nên đổi dáng không phải vẽ lại.
+- **Nhập lưới và ảnh cùng lúc.** UV mới với ảnh cũ cho ra màu loang lổ. Game chỉ dùng lưới mới khi mọi ảnh của nó đã có (`bo.json`).
+- **Tóc và lông cháy trắng trong game** dù trong Painter trông đúng: hạ sáng ảnh, và chạy lại `d14_mat_na.py <bộ> sau` sau mỗi lần xuất.
+- **Painter văng giữa chừng (3 lần) chỉ hỏng dự án đang mở.** Mỗi bộ một tệp `.spp`, dựng lại được bằng script, nên chỉ mất công một bộ.
+- **Chốt mức kỹ trước.** Đồ nhỏ, đứng xa thì gom một bộ và làm vừa đủ; dồn công cho thứ người chơi đứng sát (ngai, vua, bàn thờ).
+- Tệp `.spp` nặng 130 đến 145 MB mỗi bộ và có chứa tên tài khoản Windows. Không đưa lên git; chép riêng ra ổ khác.
+
 ## Nguồn
 
 - Script chính: `pipeline/sp91.py`, `pipeline/sp91_layers.py`, `pipeline/a11_layers.py`, `pipeline/a11_maps.py`, `pipeline/a20/2_spp.py`, `pipeline/a03/4_painter.py`, `pipeline/a11/kiem_bake.py`.
