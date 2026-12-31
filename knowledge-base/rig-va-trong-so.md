@@ -223,6 +223,11 @@ Ngưỡng mắt xích, về nghỉ, roll, thể tích khớp là đề xuất, �
 - Vải giãn tới 357% (váy) và 243% (khăn) ở 1% cạnh xấu nhất. Trong UE nhìn chấp nhận được.
 - Mặc định retargeting mode sau khi nhập là Animation hay không: script ghi "đã là Animation", nhưng nên luôn đọc lại **(chưa kiểm trên dự án khác)**.
 
+## Bài học từ lâu đài đổ nát (01-01-2027)
+
+- **Tay đặt lên tay ghế: tìm góc bằng máy, đừng chỉnh mắt.** Nhìn từ trước thì đúng, nhìn từ bên thì cẳng tay chìm vào ghế. Cho script thử các góc vai và khuỷu, chấm theo phần da nằm dưới mặt đệm, chọn bộ có 0%. Lấy độ cao mặt đệm từ lưới ghế (`MAT_TAY_VIN` trong `d06_nguoi.py`), không gõ tay.
+- **Chụp ít nhất bốn góc sát chỗ tiếp xúc** trước khi báo xong: hai bên, trên xuống, và từ dưới lên.
+
 ## Nguồn
 - Script: `models/nhan-vat/script/a08_rig.py`, `a09_weights.py`, `a09_hide.py`, `a09_test.py`, `a09_export.py`, `a09_hair.py`, `a09_secondary.py` (đều dưới `models/nhan-vat/script/`).
 - Tệp rig: `models/nhan-vat/blender/Knight_Rig.blend`. FBX trong game: `models/nhan-vat/fbx/V3/SK_NuHiepSi.fbx`; bản đã khóa tam giác giao cho bake (`models/nhan-vat/fbx/V3_tam_giac/SK_NuHiepSi.fbx`) trùng sha256.

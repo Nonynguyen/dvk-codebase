@@ -237,6 +237,13 @@ Ngày 25-12-2026 bản Shipping `dvk_20261225_1557_ship` văng 2 lần (`GPUCras
 - Cách chạy: chép `kit/reference/thu_lang.csv` vào `Build/<mã bản>/kit/reference/`. Chỗ này nằm ngoài `Windows/` nên không lọt vào bản gửi đi.
 - Tài nguyên nạp bằng đường dẫn chuỗi (ảnh mini map) đặt trong thư mục có `DirectoriesToAlwaysCook`, như `/Game/DVK/V2/FX`.
 
+## Bài học từ lâu đài đổ nát (01-01-2027)
+
+- **Sửa C++ xong phải biên dịch editor trước khi đóng gói.** `dong_goi.sh` chờ DLL khớp mã nguồn; có lần nó đứng im 27 phút. Giờ nó in `DANG CHO`. Việc chạy nền quá gấp đôi thời gian thường lệ thì mở log ra xem.
+- **Thêm thư mục nạp bằng chuỗi thì thêm vào `DirectoriesToAlwaysCook` ngay.** Chế độ phép (`/Game/DVK/Phep`) suýt mất hết hình và tiếng trong bản gói.
+- **Mang tệp lộ trình theo bản gói khi thử đi bộ:** chép `kit/reference/*.csv` vào cạnh `Windows/`, rồi kiểm `quang=` khác 0.
+- **Thử mở bằng cửa sổ thật nhiều lần**, không chỉ chạy ẩn. Lỗi treo card chưa từng hiện ở lượt chạy ẩn.
+
 ## Nguồn
 
 - Script: `<DA>\pipeline\dong_goi\` gồm `dong_goi.sh`, `cau_hinh.py`, `ubt_game.bat`, `uat.bat`, `ban_ke.py`, `game.sh`, `chay_thu.sh`, `kiem_log.py`, `kiem_plugin.py`, `kiem_dieu_khien.py`, `nghe_cong.ps1`, `cua_so.ps1`, `mo_game.sh`, `thu_editor.sh`, `gom_ban_giao.py`, `HUONG_DAN_CHOI.txt`.

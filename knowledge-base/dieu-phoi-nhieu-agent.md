@@ -307,6 +307,13 @@ Một phiên làm làng, một phiên làm thời tiết, cùng một thư mục
 - `khoa.sh` cho hai phiên cùng tên khóa vào một lúc. Mỗi phiên dùng một tên khóa.
 - **Trang tiến trình bắt buộc có ảnh mới đóng được bước** (`tien_do.py xong` từ chối nếu thiếu) giúp người dùng tự xem mà không phải hỏi.
 
+## Bài học từ lâu đài đổ nát (01-01-2027)
+
+- **Chia agent theo tệp, không theo phòng.** Một người đồ vật (`d13_*`), một người nhân vật (`d14_*`); chung khung, không chung tệp. Painter vẫn một cửa sổ, có khóa riêng.
+- **Mỗi lúc một việc nặng.** Máy bị màn hình xanh khi đang chạy dài; nguyên nhân chưa rõ, nghi RAM. Sau đó Painter, Blender, Unreal chạy lần lượt.
+- **Tắt máy đột ngột làm hỏng tệp đang ghi.** Mất một `.spp` và tệp tiến độ. Tệp trạng thái phải ghi ra tệp tạm, `fsync`, rồi đổi tên.
+- **Người dùng vắng mặt thì trang tiến trình phải tự cập nhật.** Dặn agent "nhớ ghi" là chưa đủ; cho một tiến trình đọc kết quả rồi ghi thay.
+
 ## Nguồn
 
 - Hợp đồng: `pipeline/MOCK_CONTRACT.md`, `pipeline/PHASE2_CONTRACT.md`, `pipeline/PHASE2_ENV_CONTRACT.md`

@@ -32,6 +32,7 @@ Mỗi tệp có cùng khung: tóm tắt, quy trình, mã dùng lại, **đã th�
 | Đóng gói, gửi máy khác | [ue-dong-goi.md](ue-dong-goi.md) |
 | Âm thanh tự tổng hợp; đổi bản thu thành vòng lặp | [am-thanh-tong-hop.md](am-thanh-tong-hop.md) |
 | Thêm làng, nhà vào được, động vật, mini map vào map đã có | Mục "Bài học từ làng chợ cháy" trong [moi-truong-theo-script.md](moi-truong-theo-script.md), [ue-gameplay-cpp.md](ue-gameplay-cpp.md) |
+| Dựng công trình lớn nhiều tầng, đổ nát, có nội thất và chiến trường | Mục "Bài học từ lâu đài đổ nát" trong [moi-truong-theo-script.md](moi-truong-theo-script.md), [son-mau-painter-tu-dong.md](son-mau-painter-tu-dong.md) |
 
 ## Tra theo dấu hiệu
 
@@ -82,6 +83,12 @@ Mỗi tệp có cùng khung: tóm tắt, quy trình, mã dùng lại, **đã th�
 | Đồ vẽ bằng Painter trông bẩn gấp đôi | Vật liệu gốc còn bật cháy, muội, rêu | son-mau-painter-tu-dong |
 | Ảnh chụp không có HUD | `HighResShot`; đổi sang `Shot showui` | ue-gameplay-cpp |
 | Đã bảo dừng mà map vẫn bị ghi | Còn chỗ xếp hàng khóa | dieu-phoi-nhieu-agent |
+| Game văng ngay sau khi mở map, `nvlddmkm` 153 | Lumen async treo card NVIDIA; tắt `r.Lumen.DiffuseIndirect.AsyncCompute` | ue-dong-goi |
+| Đóng gói đứng im, log trống | C++ mới hơn DLL editor | ue-dong-goi |
+| Đòn đánh trong bài thử chậm hơn bản cũ | Máy thử chụp ảnh giữa đòn | kiem-chung-va-bang-chung |
+| Đổi nhân vật xong phím không ăn | Bảng phím cũ chưa gỡ, hoặc phím đang giữ bị bỏ qua | ue-gameplay-cpp |
+| Tay chìm vào ghế khi nhìn từ bên | Chỉnh góc bằng mắt; cho máy tìm góc | rig-va-trong-so |
+| Màu loang lổ sau khi nhập lưới | UV mới đi với ảnh cũ | son-mau-painter-tu-dong |
 
 ## Độ tin cậy
 
