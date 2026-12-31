@@ -11,6 +11,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInterface.h"
 #include "PhysicalMaterials/PhysicalMaterial.h"
 #include "Sound/SoundBase.h"
 
@@ -18,6 +19,7 @@ struct FDVKCue { const TCHAR* Clip; const TCHAR* Group; float Start; float Peak;
 struct FDVKZone { float X, Y; float Bed[4]; const TCHAR* Ground; };
 #include "DVKAudioTable.inl"
 #include "DVKGroundMap.inl"
+#include "DVKLangGround.inl"
 
 namespace
 {
@@ -178,6 +180,7 @@ FName FDVKAudio::Surface(const FVector& Foot, FString& Why) const
 	FHitResult H;
 	FCollisionQueryParams P(SCENE_QUERY_STAT(DVKStep), true, K);
 	P.bReturnPhysicalMaterial = true;
+	P.bReturnFaceIndex = true;
 	if (!K->GetWorld()->LineTraceSingleByChannel(H, Foot + FVector(0, 0, 40.f), Foot - FVector(0, 0, 40.f), ECC_Visibility, P)) { Why = TEXT("khong_cham"); return GroundAt(Foot); }
 	const UStaticMeshComponent* C = Cast<UStaticMeshComponent>(H.GetComponent());
 	const FString N = C && C->GetStaticMesh() ? C->GetStaticMesh()->GetName() : FString();
@@ -190,7 +193,22 @@ FName FDVKAudio::Surface(const FVector& Foot, FString& Why) const
 	default: break;
 	}
 	// Chưa gán Physical Material: đảo theo lớp vật liệu nhìn thấy, rễ và gốc cây là đất, còn lại (thành, đá) là đá.
-	if (N.Contains(TEXT("Terrain"))) { return GroundAt(Foot); }
+	if (N.StartsWith(TEXT("SM_Lang")))
+	{
+		// Nhà làng: theo vật liệu của mặt đang đứng.
+		int32 Section = 0;
+		const UMaterialInterface* M = C->GetMaterialFromCollisionFaceIndex(H.FaceIndex, Section);
+		const FString V = M ? M->GetName() : FString();
+		Why += TEXT("/") + V;
+		if (V.Contains(TEXT("VanGo")) || V.Contains(TEXT("GoDam")) || V.Contains(TEXT("GoChay")) || N.Contains(TEXT("CauTau"))) { return TEXT("buoc_go"); }
+		if (V.Contains(TEXT("BunTro")) || V.Contains(TEXT("Rom"))) { return TEXT("buoc_dat"); }
+		return V.Contains(TEXT("DaLat")) ? FName(TEXT("buoc_lat")) : FName(TEXT("buoc_da"));
+	}
+	if (N.Contains(TEXT("Terrain")))
+	{
+		for (const auto& S : GDVKPaved) { if (FMath::Square(Foot.X - S[0]) + FMath::Square(Foot.Y - S[1]) < FMath::Square(S[2])) { Why += TEXT("/pho"); return TEXT("buoc_lat"); } }
+		return GroundAt(Foot);
+	}
 	return N.Contains(TEXT("Root")) || N.Contains(TEXT("Tree")) || N.Contains(TEXT("Moss")) ? FName(TEXT("buoc_dat")) : FName(TEXT("buoc_da"));
 }
 

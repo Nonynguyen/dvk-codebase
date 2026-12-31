@@ -1,0 +1,48 @@
+{
+ "ma": "cautau",
+ "ten": "SM_Lang_CauTau",
+ "tam_giac": 10408,
+ "manh": 206,
+ "manh_bo_vi_lo_lung": 0,
+ "bo_theo_loai": {},
+ "bo": [],
+ "don_o_diem_ngam": 0,
+ "tam_giac_theo_loai": {
+  "san": 3664,
+  "coc": 3240,
+  "dam": 1800,
+  "xa": 684,
+  "cheo": 540,
+  "dai": 480
+ },
+ "ucx": 19,
+ "slot": [
+  "GoDam",
+  "VanGo",
+  "Sat"
+ ],
+ "hop_bao": [
+  [
+   0.0,
+   -1.85,
+   -7.201
+  ],
+  [
+   31.983,
+   1.85,
+   0.901
+  ]
+ ],
+ "hop_bao_ucx": [
+  [
+   0.0,
+   -1.66,
+   -7.2
+  ],
+  [
+   32.0,
+   1.66,
+   0.9
+  ]
+ ]
+}

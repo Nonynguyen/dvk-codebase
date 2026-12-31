@@ -1,0 +1,557 @@
+{
+ "ThungRuou": {
+  "bo": "Go",
+  "ten": "SM_LangDo_ThungRuou",
+  "tam_giac_cu": 1848,
+  "tam_giac": 1848,
+  "han": 8000,
+  "lech_hop_bao_cm": 0.001,
+  "lech_bao_loi_cm": 0.001,
+  "ucx": 1,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroGo"
+  ],
+  "uv": [
+   0.0012,
+   0.9988
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.22,
+    0.8
+   ]
+  ],
+  "dat": true
+ },
+ "ThungGo": {
+  "bo": "Go",
+  "ten": "SM_LangDo_ThungGo",
+  "tam_giac_cu": 1256,
+  "tam_giac": 1256,
+  "han": 8000,
+  "lech_hop_bao_cm": 0.0,
+  "lech_bao_loi_cm": 0.0,
+  "ucx": 1,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroGo"
+  ],
+  "uv": [
+   0.0012,
+   0.9955
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.21,
+    0.79
+   ]
+  ],
+  "dat": true
+ },
+ "Ban": {
+  "bo": "Go",
+  "ten": "SM_LangDo_Ban",
+  "tam_giac_cu": 572,
+  "tam_giac": 572,
+  "han": 8000,
+  "lech_hop_bao_cm": 0.0,
+  "lech_bao_loi_cm": 0.0,
+  "ucx": 1,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroGo"
+  ],
+  "uv": [
+   0.0012,
+   0.9787
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.24,
+    0.71
+   ]
+  ],
+  "dat": true
+ },
+ "GheDau": {
+  "bo": "Go",
+  "ten": "SM_LangDo_GheDau",
+  "tam_giac_cu": 180,
+  "tam_giac": 292,
+  "han": 1500,
+  "lech_hop_bao_cm": 0.004,
+  "lech_bao_loi_cm": 0.168,
+  "ucx": 0,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroGo"
+  ],
+  "uv": [
+   0.0277,
+   0.9877
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.52,
+    0.69
+   ]
+  ],
+  "dat": true
+ },
+ "GheNguyen": {
+  "bo": "Go",
+  "ten": "SM_LangDo_GheNguyen",
+  "tam_giac_cu": 544,
+  "tam_giac": 544,
+  "han": 8000,
+  "lech_hop_bao_cm": 0.0,
+  "lech_bao_loi_cm": 0.0,
+  "ucx": 2,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroGo"
+  ],
+  "uv": [
+   0.0012,
+   0.991
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.21,
+    0.75
+   ]
+  ],
+  "dat": true
+ },
+ "De": {
+  "bo": "KimLoaiGom",
+  "ten": "SM_LangDo_De",
+  "tam_giac_cu": 520,
+  "tam_giac": 872,
+  "han": 8000,
+  "lech_hop_bao_cm": 0.005,
+  "lech_bao_loi_cm": 0.432,
+  "ucx": 2,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroKimLoaiGom"
+  ],
+  "uv": [
+   0.0018,
+   0.9924
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.42,
+    0.72
+   ]
+  ],
+  "dat": true
+ },
+ "NoiGang": {
+  "bo": "KimLoaiGom",
+  "ten": "SM_LangDo_NoiGang",
+  "tam_giac_cu": 604,
+  "tam_giac": 964,
+  "han": 1500,
+  "lech_hop_bao_cm": 0.004,
+  "lech_bao_loi_cm": 0.097,
+  "ucx": 0,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroKimLoaiGom"
+  ],
+  "uv": [
+   0.0143,
+   0.9911
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.34,
+    0.78
+   ]
+  ],
+  "dat": true
+ },
+ "ChumNuoc": {
+  "bo": "KimLoaiGom",
+  "ten": "SM_LangDo_ChumNuoc",
+  "tam_giac_cu": 780,
+  "tam_giac": 2672,
+  "han": 8000,
+  "lech_hop_bao_cm": 0.004,
+  "lech_bao_loi_cm": 0.393,
+  "ucx": 1,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroKimLoaiGom"
+  ],
+  "uv": [
+   0.0012,
+   0.9885
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.38,
+    0.73
+   ]
+  ],
+  "dat": true
+ },
+ "BinhGom": {
+  "bo": "KimLoaiGom",
+  "ten": "SM_LangDo_BinhGom",
+  "tam_giac_cu": 746,
+  "tam_giac": 1266,
+  "han": 1500,
+  "lech_hop_bao_cm": 0.004,
+  "lech_bao_loi_cm": 0.178,
+  "ucx": 0,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroKimLoaiGom"
+  ],
+  "uv": [
+   0.0649,
+   0.9854
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.55,
+    0.57
+   ]
+  ],
+  "dat": true
+ },
+ "BanTho": {
+  "bo": "KimLoaiGom",
+  "ten": "SM_LangDo_BanTho",
+  "tam_giac_cu": 776,
+  "tam_giac": 776,
+  "han": 8000,
+  "lech_hop_bao_cm": 0.0,
+  "lech_bao_loi_cm": 0.0,
+  "ucx": 1,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroKimLoaiGom"
+  ],
+  "uv": [
+   0.0012,
+   0.994
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.25,
+    0.76
+   ]
+  ],
+  "dat": true
+ },
+ "BaoTai": {
+  "bo": "VaiDa",
+  "ten": "SM_LangDo_BaoTai",
+  "tam_giac_cu": 404,
+  "tam_giac": 1192,
+  "han": 1500,
+  "lech_hop_bao_cm": 0.004,
+  "lech_bao_loi_cm": 0.619,
+  "ucx": 0,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroVaiDa"
+  ],
+  "uv": [
+   0.0012,
+   0.9696
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.46,
+    0.71
+   ]
+  ],
+  "dat": false
+ },
+ "YenNgua": {
+  "bo": "VaiDa",
+  "ten": "SM_LangDo_YenNgua",
+  "tam_giac_cu": 1408,
+  "tam_giac": 1408,
+  "han": 1500,
+  "lech_hop_bao_cm": 0.005,
+  "lech_bao_loi_cm": 0.006,
+  "ucx": 0,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroVaiDa"
+  ],
+  "uv": [
+   0.0012,
+   0.9919
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.24,
+    0.79
+   ]
+  ],
+  "dat": true
+ },
+ "KhienVo": {
+  "bo": "VaiDa",
+  "ten": "SM_LangDo_KhienVo",
+  "tam_giac_cu": 1080,
+  "tam_giac": 1064,
+  "han": 1500,
+  "lech_hop_bao_cm": 0.005,
+  "lech_bao_loi_cm": 0.005,
+  "ucx": 0,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroVaiDa"
+  ],
+  "uv": [
+   0.0012,
+   0.9921
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.29,
+    0.76
+   ]
+  ],
+  "dat": true
+ },
+ "BienHieu": {
+  "bo": "VaiDa",
+  "ten": "SM_LangDo_BienHieu",
+  "tam_giac_cu": 1372,
+  "tam_giac": 1372,
+  "han": 1500,
+  "lech_hop_bao_cm": 0.0,
+  "lech_bao_loi_cm": 0.0,
+  "ucx": 0,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroVaiDa"
+  ],
+  "uv": [
+   0.0014,
+   0.9894
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.2,
+    0.78
+   ]
+  ],
+  "dat": true
+ },
+ "Thuyen": {
+  "bo": "Thuyen",
+  "ten": "SM_Lang_Thuyen",
+  "tam_giac_cu": 6488,
+  "tam_giac": 6488,
+  "han": 8000,
+  "lech_hop_bao_cm": 0.0,
+  "lech_bao_loi_cm": 0.0,
+  "ucx": 12,
+  "ucx_trung": true,
+  "slot": [
+   "M_LangHeroThuyen"
+  ],
+  "uv": [
+   0.0012,
+   0.9948
+  ],
+  "mau_dinh": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.2,
+    0.78
+   ]
+  ],
+  "dat": true
+ }
+}

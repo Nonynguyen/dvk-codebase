@@ -1,0 +1,42 @@
+{
+ "De": {
+  "tam_giac": 872,
+  "dien_tich": 1.909,
+  "mat_do_nhin": 573.2,
+  "mat_do_khuat": 133.6,
+  "manh": 8,
+  "ucx": 2
+ },
+ "NoiGang": {
+  "tam_giac": 964,
+  "dien_tich": 0.806,
+  "mat_do_nhin": 584.6,
+  "mat_do_khuat": 521.2,
+  "manh": 5,
+  "ucx": 0
+ },
+ "ChumNuoc": {
+  "tam_giac": 2672,
+  "dien_tich": 3.565,
+  "mat_do_nhin": 581.5,
+  "mat_do_khuat": 229.2,
+  "manh": 2,
+  "ucx": 1
+ },
+ "BinhGom": {
+  "tam_giac": 1266,
+  "dien_tich": 0.661,
+  "mat_do_nhin": 582.3,
+  "mat_do_khuat": 243.4,
+  "manh": 2,
+  "ucx": 0
+ },
+ "BanTho": {
+  "tam_giac": 776,
+  "dien_tich": 11.626,
+  "mat_do_nhin": 568.7,
+  "mat_do_khuat": 181.1,
+  "manh": 6,
+  "ucx": 1
+ }
+}
