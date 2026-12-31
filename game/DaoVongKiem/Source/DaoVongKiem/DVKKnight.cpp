@@ -6,6 +6,7 @@
 #include "DVKWeaponFX.h"
 #include "DVKLegend.h"
 #include "DVKWeather.h"
+#include "DVKPhep.h"
 #include "Engine/GameViewportClient.h"
 #include "Misc/App.h"
 #include "DaoVongKiem.h"
@@ -144,8 +145,17 @@ void ADVKKnight::LoadVisuals()
 	const UDVKKnightSetup* S2 = Setup && Setup->SkeletalMesh ? Setup.Get() : nullptr;
 	bSpear = S2 && S2->bSpear;
 	if (bSpear) { Arm->TargetArmLength = 430.f; Arm->SocketOffset = FVector(0.f, 30.f, 0.f); } // giáo dài 2,85 m: lùi máy để thấy trọn mũi giáo và chân
+	if (!bSpear && FParse::Param(FCommandLine::Get(), TEXT("DVKPhep")))
+	{
+		Phep = NewObject<UDVKPhep>(this, TEXT("Phep"));
+		Arm->SetUsingAbsoluteRotation(true); // người xoay về hướng ngắm sau khi cần máy đã tính: không được kéo góc nhìn theo
+		Arm->TargetArmLength = 320.f;
+		Arm->SocketOffset = FVector(0.f, 62.f, 14.f); // lệch vai nhiều hơn để người không che tâm ngắm
+	}
 	if (S2 && S2->WalkSpeed > 0.f) { WalkSpeed = S2->WalkSpeed; }
 	if (S2 && S2->RunSpeed > 0.f) { RunSpeed = S2->RunSpeed; }
+	UAnimSequence* RunPhep = Phep ? TryLoad<UAnimSequence>(TEXT("/Game/DVK/Phep/AS_P_Run.AS_P_Run")) : nullptr;
+	if (RunPhep) { RunSpeed = 570.f; }
 	UE_LOG(LogDVK, Display, TEXT("Bo nhan vat: %s, di %.0f chay %.0f cm/s"), S2 ? *S2->GetPathName() : TEXT("mock"), WalkSpeed, RunSpeed);
 	if (USkeletalMesh* SK = S2 ? S2->SkeletalMesh.Get() : TryLoad<USkeletalMesh>(P_Mesh))
 	{
@@ -161,7 +171,8 @@ void ADVKKnight::LoadVisuals()
 			AI->Run  = S2 ? S2->Run.Get()  : TryLoad<UAnimSequence>(TEXT("/Game/DVK/Anim/AS_Run.AS_Run"));
 			AI->WalkClipSpeed = S2 ? S2->WalkClipSpeed : 0.f;
 			AI->RunClipSpeed = S2 ? S2->RunClipSpeed : 0.f;
-			AI->bTuck = !bSpear;
+			AI->bTuck = !bSpear && !Phep;
+			if (RunPhep) { AI->Run = RunPhep; AI->RunClipSpeed = 584.2f; } // anims/phep/fbx/AS_P_Run.json
 			AI->WalkSpeed = WalkSpeed;
 			AI->RunSpeed = RunSpeed;
 		}
@@ -209,6 +220,7 @@ void ADVKKnight::LoadVisuals()
 		Sword->SetRelativeLocation(FVector(-38.f, 12.f, 95.f));
 	}
 
+	if (Phep) { Sword->SetVisibility(false); }
 	if (UStaticMesh* H = S2 && S2->Hair ? S2->Hair.Get() : TryLoad<UStaticMesh>(P_Hair))
 	{
 		Hair->SetStaticMesh(H);
@@ -260,7 +272,7 @@ void ADVKKnight::BeginPlay()
 	LoadOptions();
 	RefreshSpeed();
 	if (bRealMesh && Setup && Setup->SkeletalMesh) { LoadDash(); }
-	if (bRealMesh && GetNetMode() != NM_DedicatedServer) { Audio = MakeShared<FDVKAudio>(this); if (!bSpear) { HeavyFX = FDVKHeavyFX::Make(this, DVKWeaponFX_Kiem()); } }
+	if (bRealMesh && GetNetMode() != NM_DedicatedServer) { Audio = MakeShared<FDVKAudio>(this); if (Phep) { Phep->RegisterComponent(); } else if (!bSpear) { HeavyFX = FDVKHeavyFX::Make(this, DVKWeaponFX_Kiem()); } }
 	if (UAnimInstance* AI = GetMesh()->GetAnimInstance())
 	{
 		UE_LOG(LogDVK, Display, TEXT("AnimInstance %s, kiem gan vao '%s' scale %s"), *AI->GetClass()->GetName(), *Sword->GetAttachSocketName().ToString(), *Sword->GetComponentScale().ToString());
@@ -303,7 +315,7 @@ void ADVKKnight::BuildInput()
 	IMC->MapKey(IA_Slash, EKeys::LeftMouseButton);
 	IMC->MapKey(IA_Heavy, EKeys::RightMouseButton);
 	IMC->MapKey(IA_Jump, EKeys::SpaceBar);
-	IMC->MapKey(IA_Dash, EKeys::Q);
+	if (!FParse::Param(FCommandLine::Get(), TEXT("DVKPhep"))) { IMC->MapKey(IA_Dash, EKeys::Q); } // mode phép: Q là lốc xoáy
 	IMC->MapKey(IA_Dash, EKeys::LeftControl);
 	IMC->MapKey(IA_Quit, EKeys::Escape);
 	IMC->MapKey(IA_Plant, EKeys::F);
@@ -360,6 +372,8 @@ void ADVKKnight::SetupPlayerInputComponent(UInputComponent* PIC)
 		E->BindAction(IA_Run, ETriggerEvent::Canceled, this, &ADVKKnight::OnRunStop);
 		E->BindAction(IA_Slash, ETriggerEvent::Started, this, &ADVKKnight::OnSlash);
 		E->BindAction(IA_Heavy, ETriggerEvent::Started, this, &ADVKKnight::OnHeavy);
+		E->BindAction(IA_Slash, ETriggerEvent::Completed, this, &ADVKKnight::OnSlashOff);
+		E->BindAction(IA_Heavy, ETriggerEvent::Completed, this, &ADVKKnight::OnHeavyOff);
 		E->BindAction(IA_LookPad, ETriggerEvent::Triggered, this, &ADVKKnight::OnLookPad);
 		E->BindAction(IA_Plant, ETriggerEvent::Started, this, &ADVKKnight::OnPlant);
 		E->BindAction(IA_Fire, ETriggerEvent::Started, this, &ADVKKnight::OnFire);
@@ -382,6 +396,11 @@ void ADVKKnight::SetupPlayerInputComponent(UInputComponent* PIC)
 		}
 		PIC->BindKey(EKeys::Gamepad_DPad_Up, IE_Pressed, this, &ADVKKnight::OnInvertPadY);
 		PIC->BindKey(EKeys::Gamepad_DPad_Right, IE_Pressed, this, &ADVKKnight::OnInvertPadX);
+		if (FParse::Param(FCommandLine::Get(), TEXT("DVKPhep")))
+		{
+			for (const FKey& K : { EKeys::Q, EKeys::Gamepad_RightShoulder }) { PIC->BindKey(K, IE_Pressed, this, &ADVKKnight::OnLoc); }
+			for (const FKey& K : { EKeys::E, EKeys::Gamepad_LeftTrigger }) { PIC->BindKey(K, IE_Pressed, this, &ADVKKnight::OnSetLon); }
+		}
 		BindTestKeys(PIC);
 	}
 	else
@@ -484,7 +503,7 @@ void ADVKKnight::OnPlant()
 	UAnimInstance* AI = GetMesh()->GetAnimInstance();
 	auto Clip = [](const TCHAR* N) { return LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/DVK/V2/Anim/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet); };
 	const bool bRest = bSpear && Setup && Setup->SpearRest.Num() == 3;
-	if (!AI || (bSpear && !bRest)) { return; }
+	if (!AI || Phep || (bSpear && !bRest)) { return; }
 	if (PlantState == 2)
 	{
 		if (UAnimSequence* S = bRest ? Setup->SpearRest[2].Get() : Clip(TEXT("AS_PlantToIdle")))
@@ -754,8 +773,15 @@ void ADVKKnight::OnMoveStop()
 	bWantStop = !bSlashing && MovedTime > 0.35f && AI && !AI->Upper;
 }
 
+void ADVKKnight::OnSlashOff() { if (Phep) { Phep->Hold(UDVKPhep::Gio, false); } }
+void ADVKKnight::OnHeavyOff() { if (Phep) { Phep->Hold(UDVKPhep::Set, false); } }
+
+void ADVKKnight::OnLoc() { if (Phep) { Phep->Spell(UDVKPhep::Loc); } }
+void ADVKKnight::OnSetLon() { if (Phep) { Phep->Spell(UDVKPhep::SetLon); } }
+
 void ADVKKnight::OnHeavy()
 {
+	if (Phep) { Phep->Hold(UDVKPhep::Set, true); return; }
 	const UDVKAnimInstance* AI = Cast<UDVKAnimInstance>(GetMesh()->GetAnimInstance());
 	if (bSpear && ComboIdx >= 0) { bHeavyQueued = true; return; }
 	if (bSlashing || !Setup || !Setup->SlashHeavy.Clip || !AI || AI->Upper) { return; }
@@ -805,6 +831,7 @@ void ADVKKnight::OnJump()
 
 void ADVKKnight::OnSlash()
 {
+	if (Phep) { Phep->Hold(UDVKPhep::Gio, true); return; }
 	++SlashRequests;
 	if (DashIdx >= 0) { bDashSlash = true; return; }
 	if (bSlashing) { bComboQueued = bComboQueued || ComboIdx >= 0 || (bSpear && Drive == &Setup->SlashHeavy); return; }

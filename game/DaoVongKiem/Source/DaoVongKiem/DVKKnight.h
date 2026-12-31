@@ -32,6 +32,7 @@ public:
 	/** Tùy chỉnh của người chơi, lưu trong GameUserSettings.ini mục [DVK]. */
 	float MouseScale = 1.f;      // 0,1 đến 4 lần
 	bool HasSpear() const { return bSpear; }
+	bool HasMagic() const { return Phep != nullptr; }
 	bool bInvertPadY = false;
 	bool bInvertPadX = false;
 	int32 GetComboIndex() const { return ComboIdx; }
@@ -72,6 +73,10 @@ private:
 	void OnRunStop();
 	void OnSlash();
 	void OnHeavy();
+	void OnSlashOff();
+	void OnHeavyOff();
+	void OnLoc();
+	void OnSetLon();
 	void OnLookPad(const FInputActionValue& V);
 	/** F hoặc D-pad xuống: đứng chống kiếm; bấm lần nữa để nhấc lên. */
 	void OnPlant();
@@ -136,6 +141,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UAnimMontage> SlashMoveMontage;
 	UPROPERTY(Transient) TObjectPtr<UAnimMontage> ActiveSlash;
 	UPROPERTY(Transient) TObjectPtr<UDVKKnightSetup> Setup;
+	UPROPERTY(Transient) TObjectPtr<class UDVKPhep> Phep; // mode phép, -DVKPhep
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Accessories;
 
 	UPROPERTY(Transient) TArray<TObjectPtr<UAnimSequence>> TestClips;
