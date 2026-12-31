@@ -13,10 +13,15 @@ Toàn bộ cách chơi viết bằng C++, không có Blueprint logic. Mã ở `g
 | `DVKWeaponFX`, `DVKWeaponFX_Kiem` | Hồ sơ hiệu ứng của từng vũ khí: mốc đòn, nhịp, nguyên tố, tiếng |
 | Module `DVKFXCore` | Phần chung: đường lưỡi từ clip, giao diện nguyên tố |
 | Module `DVKFire` | Lửa: mô phỏng hạt và lượt vẽ sau Tonemap. Tài liệu: [vfx/](../vfx/README.md) |
+| `DVKWeather` | Thời tiết: sáu kiểu, chuyển dần đèn, sương, vòm trời, gió cỏ, tiếng, sét 10 giây một lần. Tài liệu: [vfx/weather](../vfx/weather/docs/README.md) |
+| Module `DVKWeather` | Hai lượt vẽ của thời tiết: làm ướt GBuffer sau base pass; mưa, nước bắn, tia chớp sau Tonemap (`Shaders/DVKWeather.usf`) |
 | `DVKKnightSetup.h` | Kiểu dữ liệu của `DA_KnightSetup`: lưới, clip, tốc độ, phụ kiện |
 | `DVKAnimInstance` | Đồ thị animation viết bằng C++ |
 | `DVKSpringArm.h` | Cần camera: co ngay khi gặp vật cản, dãn từ từ khi hết |
 | `DVKLegend` | Bảng phím trên màn hình (Slate) |
+| `DVKMiniMap` | Mini map xoay theo camera, phím M; ảnh nền do `pipeline/lang/ban_do.py` vẽ |
+| `DVKFauna` | Quạ, mòng biển, chuột, dơi của làng |
+| `DVKLangTest` | Bài thử `-DVKMode=lang`: đi hết làng |
 | `DVKAudio` | Âm nền theo vùng, bước chân theo mặt đất, tiếng của động tác |
 | `DVKWorldActors` | `ADVKInstances` (rải cây, cỏ, đá, vũ khí) và tường vô hình |
 | `DVKTestDriver` | Máy thử tự động, không chạy trong bản Shipping |
@@ -51,13 +56,16 @@ Log đúng khi vào game: `Bo nhan vat: /Game/DVK/V2/Character/DA_KnightSetup...
 | Lướt né 8 hướng | Q hoặc Ctrl trái | B |
 | Chống kiếm, nhấc kiếm | F | D-pad xuống |
 | Quay chậm (100, 50, 20%) | T | View |
+| Đổi chế độ kiếm, phép | P | |
+| Đổi thời tiết | R | D-pad trái |
+| Mini map: nhỏ, cả đảo, tắt | M | |
 | Ẩn, hiện bảng phím | H | Menu |
 | Tốc độ chuột | - và + | |
 | Đảo camera lên xuống | | D-pad lên |
 | Đảo camera trái phải | | D-pad phải |
 | Thoát | Esc | |
 
-Phím 1 đến 0 phát từng clip để xem, có ở bản editor và Development, không có ở Shipping.
+Phím 1 đến 0 phát từng clip để xem, có ở bản editor và Development, không có ở Shipping. Phím V đổi tốc độ chạy 1, 3, 6 lần để soát map (hoặc mở game với `-DVKChayNhanh=6`), cũng không có ở Shipping.
 
 Thêm nút mới: khai trong `BuildInput()` và `SetupPlayerInputComponent()`, rồi thêm dòng vào `DVKLegend.cpp` và `pipeline/dong_goi/HUONG_DAN_CHOI.txt`.
 

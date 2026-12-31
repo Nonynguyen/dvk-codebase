@@ -33,3 +33,22 @@ graphify-out/*
 pipeline/a12/log/
 pipeline/a12/fps/log/
 pipeline/**/sao_luu/
+# Trang tien trinh lang: anh va tieng sinh lai duoc
+pipeline/lang/tien_do/anh/*
+!pipeline/lang/tien_do/anh/duong_*.jpg
+pipeline/lang/tien_do/am/
+pipeline/lang/tien_do/tien_do.json
+# Anh chup, log cua bao cao lang
+kit/reports/LANG/**/*.png
+kit/reports/LANG/**/*.jpg
+kit/reports/LANG/**/*.log
+kit/reports/LANG/**/test_log.txt
+
+# Trang tien trinh lau dai, anh va log bao cao: sinh lai duoc
+pipeline/lau-dai/tien_do/anh/
+pipeline/lau-dai/tien_do/tien_do.json
+kit/reports/LAU_DAI/**/*.png
+kit/reports/LAU_DAI/**/*.jpg
+kit/reports/LAU_DAI/**/*.log
+# So do tho tung khung cua ban dong goi, do lai duoc
+kit/reports/LAU_DAI/**/goi_*/**/*.csv

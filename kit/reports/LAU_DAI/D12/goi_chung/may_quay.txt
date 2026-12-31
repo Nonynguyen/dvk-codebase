@@ -1,0 +1,7 @@
+khung doc duoc 4268
+so lan ha may 4
+t=16.32..20.48 s | ha sau nhat -17.4 cm | can: doi van toc lon nhat 0.25 cm/khung, doi chieu 7 lan | may that (gom ca nhun nguoi): 3.25 cm/khung luc 17.52 | khung dai nhat 27 ms GIAT
+t=21.72..25.91 s | ha sau nhat -17.6 cm | can: doi van toc lon nhat 0.07 cm/khung, doi chieu 7 lan | may that (gom ca nhun nguoi): 3.25 cm/khung luc 23.65 | khung dai nhat 13 ms GIAT
+t=26.91..29.49 s | ha sau nhat -98.7 cm | can: doi van toc lon nhat 0.27 cm/khung, doi chieu 1 lan | may that (gom ca nhun nguoi): 0.20 cm/khung luc 27.39 | khung dai nhat 11 ms em
+t=29.86..31.94 s | ha sau nhat -22.2 cm | can: doi van toc lon nhat 0.11 cm/khung, doi chieu 3 lan | may that (gom ca nhun nguoi): 0.08 cm/khung luc 29.99 | khung dai nhat 13 ms em
+KHONG DAT

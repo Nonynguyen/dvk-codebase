@@ -22,6 +22,7 @@ Mỗi tệp có cùng khung: tóm tắt, quy trình, mã dùng lại, **đã th�
 | Váy, khăn bay theo đòn, bớt ăn vào tay chân | [vai-mo-phong-tren-xuong.md](vai-mo-phong-tren-xuong.md) |
 | Đưa thêm một bộ vũ khí vào game đã có | [ue-gameplay-cpp.md](ue-gameplay-cpp.md), [ue-nhap-va-dung-map.md](ue-nhap-va-dung-map.md), mục có chữ "giáo" |
 | Hiệu ứng chém, lửa, kiếm nung, mockup cho người dùng chọn | Thư mục riêng: [vfx/README](../vfx/README.md) |
+| Mưa, mặt ướt, sương, sét phủ lên map có sẵn | [mua-va-mat-uot](../vfx/weather/knowledge-base/mua-va-mat-uot.md) |
 | Tóc hair card, bím tết | [toc-hair-card.md](toc-hair-card.md) |
 | Vũ khí, phụ kiện từ ảnh concept | [dao-cu-tu-concept.md](dao-cu-tu-concept.md) |
 | Đảo, rừng, phế thành, rải vật | [moi-truong-theo-script.md](moi-truong-theo-script.md) |
@@ -29,7 +30,8 @@ Mỗi tệp có cùng khung: tóm tắt, quy trình, mã dùng lại, **đã th�
 | Nhân vật, camera, tay cầm bằng C++ | [ue-gameplay-cpp.md](ue-gameplay-cpp.md) |
 | Ánh sáng, FPS, hình mờ, tự chỉnh theo máy | [ue-anh-sang-va-hieu-nang.md](ue-anh-sang-va-hieu-nang.md) |
 | Đóng gói, gửi máy khác | [ue-dong-goi.md](ue-dong-goi.md) |
-| Âm thanh tự tổng hợp | [am-thanh-tong-hop.md](am-thanh-tong-hop.md) |
+| Âm thanh tự tổng hợp; đổi bản thu thành vòng lặp | [am-thanh-tong-hop.md](am-thanh-tong-hop.md) |
+| Thêm làng, nhà vào được, động vật, mini map vào map đã có | Mục "Bài học từ làng chợ cháy" trong [moi-truong-theo-script.md](moi-truong-theo-script.md), [ue-gameplay-cpp.md](ue-gameplay-cpp.md) |
 
 ## Tra theo dấu hiệu
 
@@ -65,11 +67,20 @@ Mỗi tệp có cùng khung: tóm tắt, quy trình, mã dùng lại, **đã th�
 | Lửa hoặc vệt chém lệch kiếm lúc vung nhanh | Ảnh trễ một khung so với log | vfx/chung |
 | Lửa trông giả | Vẽ bằng nhiễu; dùng flipbook và bộ đệm nhiệt | vfx/fire |
 | Cú chém đầu không có hiệu ứng | Chưa nạp trước vật liệu, khung bao rỗng | vfx/chung |
+| Mưa như dính vào màn hình | Giọt bắn đặt theo điểm ảnh, hoặc không chạm đất dưới tán cây | vfx/weather |
+| Vành trong suốt quanh nhân vật khi mặt đất ướt | Đo độ phẳng trúng người; phản chiếu dò theo màn hình | vfx/weather |
+| Đã sửa mà người dùng vẫn thấy lỗi cũ | Họ mở bản đóng gói cũ; xem đường dẫn tiến trình | vfx/weather |
 | Tay đâm vẫn cong dù đã kéo dài | Mới vươn 88–91%; đích IK là chuôi kiếm | ghep-animation |
 | Clip mới mà quãng tiến cũ, chân trượt | Quên chép mục trong `anim_info.json` | ghep-animation |
 | Chân trượt lúc khựng đòn | Chỉ giảm tốc montage, chưa giảm capsule | ue-gameplay-cpp |
 | Biên dịch không ghi được DLL | Cửa sổ game đang mở | dieu-phoi-nhieu-agent |
 | Phim 60 hình/giây lệch tiếng | Ghi âm tất định chỉ đúng ở 30 | am-thanh-tong-hop |
+| Cả map chậm đi sau khi thêm nội dung | Mốc đo đã cũ; đo lại map cũ trên bản mã hiện tại | ue-anh-sang-va-hieu-nang |
+| Bài thử bản đóng gói báo 0 lỗi quá nhanh | Không đọc được CSV, quãng đường bằng 0 | ue-dong-goi |
+| Texture không ai sửa vẫn hiện trong git | Chữ ký nhập tính theo ngày giờ tệp | ue-nhap-va-dung-map |
+| Kẹt ở bậc cuối cầu thang | Lỗ sàn hẹp hơn đầu nhân vật | moi-truong-theo-script |
+| Đồ vẽ bằng Painter trông bẩn gấp đôi | Vật liệu gốc còn bật cháy, muội, rêu | son-mau-painter-tu-dong |
+| Ảnh chụp không có HUD | `HighResShot`; đổi sang `Shot showui` | ue-gameplay-cpp |
 | Đã bảo dừng mà map vẫn bị ghi | Còn chỗ xếp hàng khóa | dieu-phoi-nhieu-agent |
 
 ## Độ tin cậy

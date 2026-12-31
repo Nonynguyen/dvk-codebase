@@ -2,12 +2,17 @@
 
 Cập nhật 25-12-2026. Đã tách hiệu ứng thành phần chung, lửa và hồ sơ vũ khí: [vfx/](../vfx/README.md). Bản đóng gói 16:17 dựng từ mã trước khi tách; hình và nhịp như nhau. Các mục khác **chờ lệnh**.
 
+## Mới ngày 31-12-2026
+
+- **Làng chợ cháy, chiến trường, cầu tàu, động vật, mini map (phím M)** đã vào map V2 và bản đóng gói `dvk_lang_bando_deve`: [lang/README.md](lang/README.md).
+- **Thời tiết (phím R):** [vfx/weather](../vfx/weather/docs/README.md).
+
 ## Tóm tắt
 
 - Thẻ đạt: **13 trên 26** (A01 đến A10, A14, A15, A16). Nguồn: `kit/state/status.json`.
 - Các thẻ còn lại phần lớn đã có sản phẩm trong game, nhưng thiếu ảnh, số đo hoặc báo cáo để chốt.
 - Bản đang giao: Shipping `dvk_20261225_1617_ship`, có chuỗi 4 đòn, lướt né, lửa và tiếng. Đã mở cửa sổ thật, bật lửa và chém trọn một lượt, 0 cổng mạng. Bản Development 15:48 dựng từ mã trước khi đổi cách chọn mức đồ họa. Số đo tốc độ bên dưới vẫn thuộc bản 24-12.
-- **Lỗi mở:** bản Shipping 15:57 văng 2 lần vì lỗi card (`nvlddmkm` 153). Bản 16:17 chưa văng, nhưng nguyên nhân chưa rõ. Số liệu: `knowledge-base/ue-dong-goi.md`.
+- **Lỗi mở:** bản Shipping 15:57 văng 2 lần vì lỗi card (`nvlddmkm` 153). Từ 01-01-2027 đã có cách tránh (tắt Lumen async), mở 7 lần không văng; bản Shipping đang giao chưa có. Số liệu: `knowledge-base/ue-dong-goi.md`.
 - Từ 25-12, chạy từ editor có: chuỗi 4 đòn và lướt né (mặc định), hiệu ứng chém với lửa kiểu 7 cho chuỗi thường (bật sẵn, tắt bằng `-DVKKhongFX`; chém mạnh vẫn sau cờ `-DVKHeavyFX`).
 
 ## Đã đo được

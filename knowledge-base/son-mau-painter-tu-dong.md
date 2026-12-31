@@ -268,6 +268,16 @@ def nhap(tep, thu_muc, ten, options=None, fbx=True):
 - Không thấy lần thử nào với cọ vẽ, anchor point, nhóm lớp, hay xuất kênh Height và Emissive **(suy ra)**.
 - Các `.spp` môi trường và kiếm được dựng **từ** texture làm bằng script, không phải nguồn tạo ra texture đó.
 
+## Bài học từ làng chợ cháy (31-12-2026)
+Làm lại 15 đồ nhìn gần, gom thành bốn bộ 2048. Mất khoảng 50 phút kể cả dựng lưới. Script `models/moi-truong/script/l13_*`.
+
+- **Chỉ đưa vào Painter thứ người chơi đứng sát.** Tường, mái, nền giữ texture lặp 1.024 điểm ảnh mỗi mét, nét hơn một bộ riêng trải trên cả căn nhà.
+- **Gom theo chất liệu và cỡ.** Thuyền hơn 90 m² phải tách riêng, nếu không món khác bị nhòe. Dù vậy thuyền chỉ còn 234 điểm ảnh mỗi mét, đứng sát vẫn mờ.
+- **Chia việc:** numpy lo màu nền và ảnh vùng (chỗ cháy, dấu nung, vết dao); Painter lo mòn cạnh, bẩn khe, bụi, gỉ, rêu dựa trên curvature và AO đã bake.
+- **Khi nối vào Unreal, tắt lớp cháy, muội, rêu của vật liệu gốc** (`BurnAmount`, `ThanHinh`, `SootAmount`, `MossAmount` = 0), vì ảnh đã có sẵn; để nguyên là bẩn hai lần.
+- Kéo smart material từ kệ vào lớp qua Qt không được nhận.
+- Giữ nguyên tên, pivot, UCX, hộp bao thì thay vào map không phải đặt lại. Đi thử lại vẫn kẹt 0.
+
 ## Nguồn
 
 - Script chính: `pipeline/sp91.py`, `pipeline/sp91_layers.py`, `pipeline/a11_layers.py`, `pipeline/a11_maps.py`, `pipeline/a20/2_spp.py`, `pipeline/a03/4_painter.py`, `pipeline/a11/kiem_bake.py`.

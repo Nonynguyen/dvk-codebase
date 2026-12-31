@@ -223,6 +223,20 @@ gpu_ranh() { local s=0 i; for i in 1 2 3 4 5; do s=$((s+$(nvidia-smi --query-gpu
 - Phần tự vừa máy chưa thử ở 1080p, 4K, máy yếu, và chưa xem độ nét có dao động nhìn thấy được không. Lượt so độ nét 62,5–100% ở 1440p (`do_net.sh`) bị ngắt giữa chừng.
 - Phơi sáng mới đo khi đứng yên từng hướng, chưa đo lúc quay liên tục.
 
+## Bài học từ làng chợ cháy (31-12-2026)
+Đo 1080p, RTX 3080, chạy từ editor với `-game`, 32 giây mỗi điểm.
+
+| Điểm | Map cũ, đầu đêm | Map cũ, đo lại cuối đêm | Có làng, cuối đêm |
+|---|---|---|---|
+| P06 rừng | 9,3 ms | 12,2 ms | 12,2 ms |
+| P10 | 8,3 ms | 10,9 ms | 11,0 ms |
+| Chợ | 8,0 ms | 10,5 ms | 10,8 ms |
+
+- **So với mốc đo từ trước đã dẫn tới nghi oan cho làng.** Đo lại map cũ trên đúng bản mã hiện tại mới thấy làng chỉ tốn 0 đến 0,3 ms.
+- Phần chậm thêm 2 đến 3 ms ở mọi điểm **chưa rõ nguyên nhân**: mã mới, vật liệu dựng lại hoặc trạng thái máy.
+- Ẩn lưới theo tiền tố tên (`nhom` với `cull` trong `trong_game.py`) và tắt sương cho câu trả lời nhanh trước khi phải tráo map.
+- 40 con vật bằng C++ tốn khoảng 0,12 ms mỗi khung.
+
 ## Nguồn
 
 - Báo cáo: `kit/reports/U1/01/report.md`, `A21\03\report.md`, `A24\01\perf.json`, `A24\01\do_1080p.txt`.

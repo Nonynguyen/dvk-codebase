@@ -30,8 +30,8 @@ def goi(ds):
     bo = ('+DirectoriesToAlwaysCook', '+DirectoriesToNeverCook', '+MapsToCook', 'BuildConfiguration', 'bSkipEditorContent', '+IniSectionDenylist')
     ds = [d for d in ds if d.split('=')[0] not in bo]
     return ds+['BuildConfiguration=PPBC_Development', '+MapsToCook=(FilePath="%s")' % MAP,
-        # C++ nap ba thu muc nay bang duong dan chuoi (DVKKnight.cpp, DVKAudio.cpp), map khong tham chieu nen phai ep cook
-        '+DirectoriesToAlwaysCook=(Path="/Game/DVK/V2/Character")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/Giao")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/V2/Anim")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/V2/Audio")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/V2/FX")',
+        # C++ nap cac thu muc nay bang duong dan chuoi (DVKKnight.cpp, DVKAudio.cpp, DVKPhep.cpp), map khong tham chieu nen phai ep cook
+        '+DirectoriesToAlwaysCook=(Path="/Game/DVK/V2/Character")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/Giao")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/V2/Anim")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/V2/Audio")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/V2/FX")', '+DirectoriesToAlwaysCook=(Path="/Game/DVK/Phep")',
         '+DirectoriesToNeverCook=(Path="/Game/DVK/Test")',
         # trong LV_DaoVongKiem_V2.umap con chuoi /Game/DVK/Maps/LV_DaoVongKiem; chan de map khoi tho cu khong keo theo 56 goi mock
         '+DirectoriesToNeverCook=(Path="/Game/DVK/Maps")', '+DirectoriesToNeverCook=(Path="/ToolsetRegistry")', 'bSkipEditorContent=True',

@@ -5,6 +5,7 @@
 #include "DVKHeavyFX.h"
 #include "DVKWeaponFX.h"
 #include "DVKLegend.h"
+#include "DVKWeather.h"
 #include "DVKPhep.h"
 #include "Engine/GameViewportClient.h"
 #include "Misc/App.h"
@@ -144,7 +145,7 @@ void ADVKKnight::LoadVisuals()
 	const UDVKKnightSetup* S2 = Setup && Setup->SkeletalMesh ? Setup.Get() : nullptr;
 	bSpear = S2 && S2->bSpear;
 	if (bSpear) { Arm->TargetArmLength = 430.f; Arm->SocketOffset = FVector(0.f, 30.f, 0.f); } // giáo dài 2,85 m: lùi máy để thấy trọn mũi giáo và chân
-	if (!bSpear && FParse::Param(FCommandLine::Get(), TEXT("DVKPhep")))
+	if (!bSpear && WantsMagic())
 	{
 		Phep = NewObject<UDVKPhep>(this, TEXT("Phep"));
 		Arm->SetUsingAbsoluteRotation(true); // người xoay về hướng ngắm sau khi cần máy đã tính: không được kéo góc nhìn theo
@@ -297,6 +298,7 @@ void ADVKKnight::BuildInput()
 	IA_Fire  = MakeIA(TEXT("IA_Fire"), EInputActionValueType::Boolean);
 	IA_Slow  = MakeIA(TEXT("IA_Slow"), EInputActionValueType::Boolean);
 	IA_Legend = MakeIA(TEXT("IA_Legend"), EInputActionValueType::Boolean);
+	IA_Weather = MakeIA(TEXT("IA_Weather"), EInputActionValueType::Boolean);
 	IA_Slow->bTriggerWhenPaused = IA_Legend->bTriggerWhenPaused = true;
 	IA_Quit  = MakeIA(TEXT("IA_Quit"), EInputActionValueType::Boolean);
 
@@ -313,13 +315,14 @@ void ADVKKnight::BuildInput()
 	IMC->MapKey(IA_Slash, EKeys::LeftMouseButton);
 	IMC->MapKey(IA_Heavy, EKeys::RightMouseButton);
 	IMC->MapKey(IA_Jump, EKeys::SpaceBar);
-	if (!FParse::Param(FCommandLine::Get(), TEXT("DVKPhep"))) { IMC->MapKey(IA_Dash, EKeys::Q); } // mode phép: Q là lốc xoáy
+	if (!WantsMagic()) { IMC->MapKey(IA_Dash, EKeys::Q); } // mode phép: Q là lốc xoáy
 	IMC->MapKey(IA_Dash, EKeys::LeftControl);
 	IMC->MapKey(IA_Quit, EKeys::Escape);
 	IMC->MapKey(IA_Plant, EKeys::F);
 	IMC->MapKey(IA_Slow, EKeys::T);
 	IMC->MapKey(IA_Fire, EKeys::CapsLock);
 	IMC->MapKey(IA_Legend, EKeys::H);
+	IMC->MapKey(IA_Weather, EKeys::R);
 	// Tay cầm kiểu Xbox
 	auto Dead = [this] { UInputModifierDeadZone* Z = NewObject<UInputModifierDeadZone>(IMC); Z->LowerThreshold = 0.2f; Z->UpperThreshold = 0.95f; Z->Type = EDeadZoneType::Radial; return Z; };
 	IMC->MapKey(IA_Move, EKeys::Gamepad_Left2D).Modifiers.Add(Dead());
@@ -333,6 +336,7 @@ void ADVKKnight::BuildInput()
 	IMC->MapKey(IA_Plant, EKeys::Gamepad_DPad_Down);
 	IMC->MapKey(IA_Slow, EKeys::Gamepad_Special_Left);
 	IMC->MapKey(IA_Legend, EKeys::Gamepad_Special_Right);
+	IMC->MapKey(IA_Weather, EKeys::Gamepad_DPad_Left);
 }
 
 void ADVKKnight::PawnClientRestart()
@@ -343,7 +347,9 @@ void ADVKKnight::PawnClientRestart()
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* Sub = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))
 		{
-			if (!Sub->HasMappingContext(IMC)) { Sub->AddMappingContext(IMC, 0); }
+			FModifyContextOptions Opt;
+			Opt.bIgnoreAllPressedKeysUntilRelease = MagicMode < 0; // vừa đổi chế độ thì phím đang giữ vẫn ăn
+			if (!Sub->HasMappingContext(IMC)) { Sub->AddMappingContext(IMC, 0, Opt); }
 		}
 		if (!FParse::Param(FCommandLine::Get(), TEXT("DVKTest")))
 		{
@@ -375,6 +381,7 @@ void ADVKKnight::SetupPlayerInputComponent(UInputComponent* PIC)
 		E->BindAction(IA_Fire, ETriggerEvent::Started, this, &ADVKKnight::OnFire);
 		E->BindAction(IA_Slow, ETriggerEvent::Started, this, &ADVKKnight::OnSlow);
 		E->BindAction(IA_Legend, ETriggerEvent::Started, this, &ADVKKnight::OnLegend);
+		E->BindAction(IA_Weather, ETriggerEvent::Started, this, &ADVKKnight::OnWeather);
 		E->BindAction(IA_Dash, ETriggerEvent::Started, this, &ADVKKnight::OnDash);
 		E->BindAction(IA_Jump, ETriggerEvent::Started, this, &ADVKKnight::OnJump);
 		E->BindAction(IA_Move, ETriggerEvent::Completed, this, &ADVKKnight::OnMoveStop);
@@ -391,7 +398,8 @@ void ADVKKnight::SetupPlayerInputComponent(UInputComponent* PIC)
 		}
 		PIC->BindKey(EKeys::Gamepad_DPad_Up, IE_Pressed, this, &ADVKKnight::OnInvertPadY);
 		PIC->BindKey(EKeys::Gamepad_DPad_Right, IE_Pressed, this, &ADVKKnight::OnInvertPadX);
-		if (FParse::Param(FCommandLine::Get(), TEXT("DVKPhep")))
+		if (!bSpear) { PIC->BindKey(EKeys::P, IE_Pressed, this, &ADVKKnight::OnSwapMode); }
+		if (WantsMagic())
 		{
 			for (const FKey& K : { EKeys::Q, EKeys::Gamepad_RightShoulder }) { PIC->BindKey(K, IE_Pressed, this, &ADVKKnight::OnLoc); }
 			for (const FKey& K : { EKeys::E, EKeys::Gamepad_LeftTrigger }) { PIC->BindKey(K, IE_Pressed, this, &ADVKKnight::OnSetLon); }
@@ -421,6 +429,9 @@ void ADVKKnight::BindTestKeys(UInputComponent* PIC)
 		TestClips.Add(LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/DVK/V2/Anim/%s.%s"), TestNames[I], TestNames[I]), nullptr, LOAD_NoWarn | LOAD_Quiet));
 		Bind(Keys[I], [this, I] { PlayTestClip(I); });
 	}
+	Bind(EKeys::V, [this] { SetBoost(Boost < 2.f ? 3.f : Boost < 4.f ? 6.f : 1.f); }); // 1, 3, 6 lần
+	float B0 = 1.f;
+	if (FParse::Value(FCommandLine::Get(), TEXT("DVKChayNhanh="), B0)) { SetBoost(FMath::Clamp(B0, 1.f, 10.f)); }
 #endif
 	ShowTestHelp();
 }
@@ -434,7 +445,44 @@ void ADVKKnight::OnSlow()
 	UGameplayStatics::SetGlobalTimeDilation(this, S[SlowStep]);
 }
 
+void ADVKKnight::OnWeather() { if (UDVKWeather* W = GetWorld()->GetSubsystem<UDVKWeather>()) { W->Next(); } }
+
 void ADVKKnight::OnLegend() { bHelp = !bHelp; ShowTestHelp(); }
+
+bool ADVKKnight::WantsMagic() const { return MagicMode < 0 ? FParse::Param(FCommandLine::Get(), TEXT("DVKPhep")) : MagicMode == 1; }
+
+// Đang ở trong lượt xử lý phím của chính nhân vật này, nên để khung sau mới thay.
+void ADVKKnight::OnSwapMode() { if (!bSpear) { GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &ADVKKnight::SwapMode)); } }
+
+void ADVKKnight::SwapMode()
+{
+	APlayerController* PC = Cast<APlayerController>(Controller);
+	if (!PC || IsActorBeingDestroyed()) { return; }
+	const FTransform At = GetActorTransform();
+	ADVKKnight* N = GetWorld()->SpawnActorDeferred<ADVKKnight>(GetClass(), At, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+	if (!N) { return; }
+	N->MagicMode = WantsMagic() ? 0 : 1;
+	N->bHelp = bHelp;
+	N->SlowStep = SlowStep;
+	const FRotator View = PC->GetControlRotation();
+	const FVector Vel = GetVelocity();
+	const bool bAir = GetCharacterMovement()->IsFalling();
+	const float OldBoost = Boost, Mouse = MouseScale;
+	const bool PadY = bInvertPadY, PadX = bInvertPadX;
+	if (UEnhancedInputLocalPlayerSubsystem* Sub = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer())) { Sub->RemoveMappingContext(IMC); }
+	SetActorEnableCollision(false);
+	SetActorHiddenInGame(true);
+	PC->UnPossess();
+	N->FinishSpawning(At);
+	PC->Possess(N);
+	PC->SetControlRotation(View); // Possess xoay góc nhìn về hướng người
+	N->MouseScale = Mouse; N->bInvertPadY = PadY; N->bInvertPadX = PadX;
+	if (N->Boost != OldBoost) { N->SetBoost(OldBoost); }
+	N->GetCharacterMovement()->Velocity = Vel;
+	if (bAir) { N->GetCharacterMovement()->SetMovementMode(MOVE_Falling); }
+	UE_LOG(LogDVK, Display, TEXT("Doi che do: %s"), N->HasMagic() ? TEXT("phep") : TEXT("kiem"));
+	Destroy();
+}
 
 void ADVKKnight::LoadOptions()
 {
@@ -606,13 +654,24 @@ void ADVKKnight::OnLook(const FInputActionValue& V)
 void ADVKKnight::OnRunStart() { bRunHeld = true; RefreshSpeed(); }
 void ADVKKnight::OnRunStop() { bRunHeld = false; RefreshSpeed(); }
 void ADVKKnight::OnQuit() { UKismetSystemLibrary::QuitGame(this, Cast<APlayerController>(Controller), EQuitPreference::Quit, false); }
-void ADVKKnight::RefreshSpeed() { GetCharacterMovement()->MaxWalkSpeed = bRunHeld ? RunSpeed : WalkSpeed; }
+void ADVKKnight::RefreshSpeed() { GetCharacterMovement()->MaxWalkSpeed = bRunHeld ? RunSpeed * Boost : WalkSpeed; }
+
+void ADVKKnight::SetBoost(float B)
+{
+	Boost = B;
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	Move->MaxAcceleration = 1400.f * B;
+	Move->BrakingDecelerationWalking = 1400.f * B;
+	RefreshSpeed();
+	if (GEngine) { GEngine->AddOnScreenDebugMessage(7701, 3.f, FColor::Yellow, FString::Printf(TEXT("Chay x%.0f (phim V)"), B)); }
+	UE_LOG(LogDVK, Display, TEXT("Chay x%.0f: %.0f cm/s"), B, RunSpeed * B);
+}
 
 void ADVKKnight::SetDrive(bool bOn)
 {
 	UCharacterMovementComponent* Move = GetCharacterMovement();
 	Move->GroundFriction = bOn ? 0.f : 7.f;
-	Move->BrakingDecelerationWalking = bOn ? 0.f : 1400.f;
+	Move->BrakingDecelerationWalking = bOn ? 0.f : 1400.f * Boost;
 	if (!bOn)
 	{
 		Drive = nullptr;

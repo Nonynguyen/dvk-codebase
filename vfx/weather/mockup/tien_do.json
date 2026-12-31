@@ -1,0 +1,324 @@
+{
+ "buoc": [
+  {
+   "ma": "T01",
+   "ten": "Chụp cảnh thật từ Unreal",
+   "tt": "xong",
+   "viec": [
+    {
+     "t": "Ba góc: cổng thành, rừng già, bìa rừng",
+     "tt": "xong"
+    },
+    {
+     "t": "Chiều sâu, pháp tuyến, độ nhám",
+     "tt": "xong"
+    },
+    {
+     "t": "Ánh sáng nắng, âm u, chớp",
+     "tt": "xong"
+    }
+   ],
+   "bat": 1798655157.3151882,
+   "het": 1798655747.7073581,
+   "ket": "Chụp ba góc trong một lượt Unreal, không ghi vào map"
+  },
+  {
+   "ma": "T02",
+   "ten": "Mưa và mặt ướt",
+   "tt": "xong",
+   "viec": [
+    {
+     "t": "Hạt mưa trong không gian 3D, bị vật che",
+     "tt": "xong"
+    },
+    {
+     "t": "Mặt đá, đất, áo sẫm và bóng khi ướt",
+     "tt": "xong"
+    },
+    {
+     "t": "Vũng nước: gợn, phản chiếu",
+     "tt": "xong"
+    },
+    {
+     "t": "Nước bắn khi chạm đất",
+     "tt": "xong"
+    }
+   ],
+   "bat": 1798655747.7714288,
+   "het": 1798655748.2160354,
+   "ket": "Mưa bị mái che, đất ướt dần, vũng soi cảnh"
+  },
+  {
+   "ma": "T03",
+   "ten": "Các kiểu thời tiết",
+   "tt": "xong",
+   "viec": [
+    {
+     "t": "Sáu kiểu, chuyển mượt",
+     "tt": "xong"
+    },
+    {
+     "t": "Đất ướt dần và khô dần",
+     "tt": "xong"
+    },
+    {
+     "t": "Sương, sấm chớp",
+     "tt": "xong"
+    }
+   ],
+   "bat": 1798655748.2845895,
+   "het": 1798655748.7542684,
+   "ket": "Hiện tại, mưa phùn, mưa dầm, bão, sương mù, tạnh mưa"
+  },
+  {
+   "ma": "T04",
+   "ten": "Kiểm trên trình duyệt",
+   "tt": "xong",
+   "viec": [
+    {
+     "t": "Kiểu Hiện tại giống ảnh gốc",
+     "tt": "xong"
+    },
+    {
+     "t": "Xem từng kiểu ở cả ba góc",
+     "tt": "xong"
+    },
+    {
+     "t": "Đo tốc độ khung hình",
+     "tt": "xong"
+    }
+   ],
+   "het": 1798655749.175293,
+   "ket": "Đã xem 18 cảnh, thử nút đổi thời tiết, vạch so sánh, chép thông số, cỡ điện thoại. Tiếng chưa nghe thử"
+  },
+  {
+   "ma": "T05",
+   "ten": "Bạn chọn thông số",
+   "tt": "xong",
+   "viec": [],
+   "het": 1798658373.3205054,
+   "ket": "Chủ dự án duyệt cả sáu kiểu"
+  },
+  {
+   "ma": "T06",
+   "ten": "Đưa vào Unreal",
+   "tt": "xong",
+   "viec": [
+    {
+     "t": "Làm ướt đất, đá, cây, nhân vật (sửa GBuffer, không đụng vật liệu)",
+     "tt": "xong"
+    },
+    {
+     "t": "Hạt mưa, nước bắn, tia sét",
+     "tt": "xong"
+    },
+    {
+     "t": "Bản đồ che mưa nhìn từ trên",
+     "tt": "xong"
+    },
+    {
+     "t": "Phím đổi thời tiết, đo lại tốc độ",
+     "tt": "xong"
+    }
+   ],
+   "bat": 1798656501.72216,
+   "het": 1798658374.4695373,
+   "ket": "Đã vào game: phím R, D-pad trái. Chưa nghe kiểm tiếng, chưa đóng gói bản chơi"
+  }
+ ],
+ "dang": [],
+ "so": [
+  {
+   "ten": "Kiểu Hiện tại so với ảnh gốc, gió bằng 0",
+   "gia": "lệch 0 ở cả ba góc",
+   "muc": "0",
+   "kq": "dat"
+  },
+  {
+   "ten": "Tốc độ mockup, RTX 3080, 1920x1080",
+   "gia": "185 hình/giây",
+   "muc": "từ 60",
+   "kq": "dat"
+  },
+  {
+   "ten": "Tốc độ trong game",
+   "gia": "bão 10,7 ms, hiện tại 10,7 ms ở cổng thành (1080p, RTX 3080)",
+   "muc": "không chậm hơn lúc chưa có",
+   "kq": "dat"
+  },
+  {
+   "ten": "Sét trong game",
+   "gia": "cách nhau 10,0 giây, 4 lần đánh",
+   "muc": "10 giây",
+   "kq": "dat"
+  },
+  {
+   "ten": "Đi hết vòng rồi về Hiện tại",
+   "gia": "12 giá trị đèn, sương đúng như cũ",
+   "muc": "không lệch",
+   "kq": "dat"
+  }
+ ],
+ "anh": [
+  {
+   "tep": "T01_xem.jpg",
+   "ten": "Các lớp chụp từ Unreal: nắng, âm u, chớp, độ nhám, mặt nạ",
+   "ma": "T01",
+   "luc": 1798655747.5420387
+  },
+  {
+   "tep": "T02_thanh_dam.jpg",
+   "ten": "Mockup: mưa dầm ở cổng thành",
+   "ma": "T02",
+   "luc": 1798655747.8339381
+  },
+  {
+   "tep": "T02_bia_rung_tanh.jpg",
+   "ten": "Mockup: tạnh mưa ở bìa rừng",
+   "ma": "T02",
+   "luc": 1798655747.9576814
+  },
+  {
+   "tep": "T02_rung_dam.jpg",
+   "ten": "Mockup: mưa dầm trong rừng già",
+   "ma": "T02",
+   "luc": 1798655748.088306
+  },
+  {
+   "tep": "T03_thanh_phun.jpg",
+   "ten": "Mockup: mưa phùn ở cổng thành",
+   "ma": "T03",
+   "luc": 1798655748.3548515
+  },
+  {
+   "tep": "T03_bia_rung_suong.jpg",
+   "ten": "Mockup: sương mù ở bìa rừng",
+   "ma": "T03",
+   "luc": 1798655748.4796357
+  },
+  {
+   "tep": "T03_thanh_chop.jpg",
+   "ten": "Mockup: bão, lúc chớp",
+   "ma": "T03",
+   "luc": 1798655748.606522
+  },
+  {
+   "tep": "T04_chuyen.jpg",
+   "ten": "Trang: so với gốc",
+   "ma": "T04",
+   "luc": 1798655749.0440981
+  },
+  {
+   "tep": "T05_ghep_thanh.jpg",
+   "ten": "Trong game: sáu kiểu ở cổng thành",
+   "ma": "T05",
+   "luc": 1798658373.1069057
+  },
+  {
+   "tep": "T06_ghep_phim.jpg",
+   "ten": "Trong game: bảng phím có dòng Đổi thời tiết",
+   "ma": "T06",
+   "luc": 1798658373.87346
+  },
+  {
+   "tep": "T06_ghep_l3.jpg",
+   "ten": "Trong game: trong nhà, ngoài bãi, tia sét",
+   "ma": "T06",
+   "luc": 1798658374.053612
+  },
+  {
+   "tep": "T06_dong3.jpg",
+   "ten": "Trong game: sau khi sửa viền và nước bắn",
+   "ma": "T06",
+   "luc": 1798662435.7592998
+  }
+ ],
+ "nhat_ky": [
+  {
+   "luc": 1798655157.3151882,
+   "ma": "T01",
+   "noi": "Chờ lượt Unreal để chụp ba góc",
+   "loai": ""
+  },
+  {
+   "luc": 1798655747.7073581,
+   "ma": "T01",
+   "noi": "Chụp ba góc trong một lượt Unreal, không ghi vào map",
+   "loai": "dat"
+  },
+  {
+   "luc": 1798655747.7714288,
+   "ma": "T02",
+   "noi": "Mưa, mặt ướt, vũng nước",
+   "loai": ""
+  },
+  {
+   "luc": 1798655748.2160354,
+   "ma": "T02",
+   "noi": "Mưa bị mái che, đất ướt dần, vũng soi cảnh",
+   "loai": "dat"
+  },
+  {
+   "luc": 1798655748.2845895,
+   "ma": "T03",
+   "noi": "Sáu kiểu thời tiết",
+   "loai": ""
+  },
+  {
+   "luc": 1798655748.7542684,
+   "ma": "T03",
+   "noi": "Hiện tại, mưa phùn, mưa dầm, bão, sương mù, tạnh mưa",
+   "loai": "dat"
+  },
+  {
+   "luc": 1798655749.175293,
+   "ma": "T04",
+   "noi": "Đã xem 18 cảnh, thử nút đổi thời tiết, vạch so sánh, chép thông số, cỡ điện thoại. Tiếng chưa nghe thử",
+   "loai": "dat"
+  },
+  {
+   "luc": 1798655749.2403681,
+   "ma": "T05",
+   "noi": "Chỉnh thanh kéo, bấm Chép thông số rồi gửi lại dòng đó",
+   "loai": ""
+  },
+  {
+   "luc": 1798656309.758123,
+   "ma": "T05",
+   "noi": "Theo yêu cầu: sét đánh 10 giây một lần",
+   "loai": ""
+  },
+  {
+   "luc": 1798656501.72216,
+   "ma": "T06",
+   "noi": "Đọc mã game, chuẩn bị đưa thời tiết vào Unreal",
+   "loai": ""
+  },
+  {
+   "luc": 1798658373.3205054,
+   "ma": "T05",
+   "noi": "Chủ dự án duyệt cả sáu kiểu",
+   "loai": "dat"
+  },
+  {
+   "luc": 1798658373.4177778,
+   "ma": "T06",
+   "noi": "Chốt bản trong game",
+   "loai": ""
+  },
+  {
+   "luc": 1798658374.4695373,
+   "ma": "T06",
+   "noi": "Đã vào game: phím R, D-pad trái. Chưa nghe kiểm tiếng, chưa đóng gói bản chơi",
+   "loai": "dat"
+  },
+  {
+   "luc": 1798662435.9018555,
+   "ma": "T06",
+   "noi": "Sửa theo góp ý: nước không bám màn hình, hết lớp bóng quanh nhân vật",
+   "loai": "dat"
+  }
+ ],
+ "nghi": "xong",
+ "cap_nhat": 1798662435.9018555
+}

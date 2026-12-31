@@ -8,7 +8,7 @@ for _m in ('dvk_bang', 'dvk_ue', 'dvk_sang'): sys.modules.pop(_m, None)
 sys.dont_write_bytecode = True
 import unreal, dvk_sang, dvk_bang as B
 from dvk_ue import *
-import l09_vat_lieu_ue as L9, l10_khong_khi_ue as L10
+import l09_vat_lieu_ue as L9, l10_khong_khi_ue as L10, d11_anh_sang_ue as D11, d11_khong_khi_ue as D11K
 
 N = Nhom('b5_canh'); C = B.CH['canh']; MAP = '%s/Maps/%s' % (B.UE, B.CH['ten_map'])
 LES, EAS, UES = (unreal.get_editor_subsystem(x) for x in (unreal.LevelEditorSubsystem, unreal.EditorActorSubsystem, unreal.UnrealEditorSubsystem))
@@ -49,7 +49,7 @@ def dia_hinh():
     b = sm_actor(EAL.load_asset('/Engine/BasicShapes/Plane'), (0, 0, 0), None, (30000, 30000, 1), 'Sea', 'Sea', False, nap_mi('M_Water')); b.static_mesh_component.set_cast_shadow(False); N.log('địa hình', ok, '/', len(ds))
 
 def dat_vat():
-    f = B.BO_TRI+'/lang_bo.json'; bo = {(q['asset'], q['x'], q['y']) for q in B.doc_json(f)} if os.path.exists(f) else set(); so_bo = 0      # cây có tán đâm vào nhà
+    bo = {(q['asset'], q['x'], q['y']) for n in ('lang_bo', 'laudai_go', 'laudai_co') if os.path.exists(B.BO_TRI+'/%s.json' % n) for q in B.doc_json(B.BO_TRI+'/%s.json' % n)}; so_bo = 0      # cây có tán đâm vào nhà; tường, đá cũ trong nền lâu đài
     thieu, dem, inst, rieng, ho = Counter(), Counter(), defaultdict(list), 0, []
     for trk, ds in B.ds_dat().items():
         for i, p in enumerate(ds):
@@ -58,8 +58,10 @@ def dat_vat():
             if not sm: thieu[p['asset']] += 1; continue
             z = p.get('z'); z = H(p['x'], p['y'])+(p.get('z_offset') or 0) if z is None else z      # z có sẵn đã gồm độ hạ thêm (Weapons/READY.txt)
             s = B.bo_ba(p.get('scale', 1)); r = rot(p.get('pitch', 0), p.get('yaw', 0), p.get('roll', 0)); cham = bool(p.get('collide', True)); dem[trk] += 1
-            if not trk.startswith('lang') and trk not in C['actor_rieng'] and z-H(p['x'], p['y']) > C['nguong_ho_dat_cm']: ho.append((p['asset'], round(p['x']), round(p['y']), round(z-H(p['x'], p['y']))))
-            if trk in C['actor_rieng']: sm_actor(sm, (p['x'], p['y'], z), r, s, '%s_%s_%03d' % (p['asset'], p.get('group', ''), i), dict(castle='Castle', lang='Village', lang_pho='Village').get(trk, trk)+'/'+p.get('group', ''), cham); rieng += 1
+            if not trk.startswith(('lang', 'laudai')) and trk not in C['actor_rieng'] and z-H(p['x'], p['y']) > C['nguong_ho_dat_cm']: ho.append((p['asset'], round(p['x']), round(p['y']), round(z-H(p['x'], p['y']))))
+            if trk in C['actor_rieng']:
+                a = sm_actor(sm, (p['x'], p['y'], z), r, s, '%s_%s_%03d' % (p['asset'], p.get('group', ''), i), dict(castle='Castle', lang='Village', lang_pho='Village', laudai='LauDai').get(trk, trk)+'/'+p.get('group', ''), cham); rieng += 1
+                if p['asset'].startswith('SM_Xac_Treo'): a.static_mesh_component.set_mobility(unreal.ComponentMobility.MOVABLE); a.set_editor_property('tags', ['DVKDungDua'])      # DVKWeather::Swing
             else: inst[(trk, p['asset'], cham)].append(unreal.Transform(V(p['x'], p['y'], z), r, V(*s)))
     for (trk, n, cham), xs in inst.items():
         a = sinh(unreal.DVKInstances, ten='INST_%s_%s%s' % (trk, n, '' if cham else '_nocol'), tm='Instances/'+trk); c = a.get_editor_property('instances'); c.set_static_mesh(luoi(n)); c.set_collision_profile_name('BlockAll' if cham else 'NoCollision')
@@ -72,7 +74,7 @@ def dat_vat():
         if n.startswith(tuple(C.get('bong_cung', []))): dat(c, shadow_cache_invalidation_behavior=unreal.ShadowCacheInvalidationBehavior.RIGID)      # U1: gió không làm mới bóng cây
         c.add_instances(xs, False, True)
         if c.get_instance_count() != len(xs): N.loi(n, 'có', c.get_instance_count(), 'instance, cần', len(xs))
-    if so_bo != len(bo): N.loi('lang_bo.json có', len(bo), 'vật, chỉ khớp', so_bo)
+    if so_bo != len(bo): N.loi('lang_bo.json, laudai_go.json có', len(bo), 'vật, chỉ khớp', so_bo)
     if thieu: N.loi('placements dùng mesh chưa nhập:', dict(thieu))
     if ho: N.canh(len(ho), 'vật có gốc cao hơn mặt đất quá', C['nguong_ho_dat_cm'], 'cm:', ho[:20])
     N.bc['dat'] = dict(dem); N.bc['ho_dat'] = ho; N.log('đặt', dict(dem), 'actor thành', rieng, 'nhóm instance', len(inst))
@@ -128,7 +130,7 @@ def anh_sang():
     c = sinh(unreal.CameraActor, (0, 0, 3000), ten='CamChup', tm='Test'); c.get_component_by_class(unreal.CameraComponent).set_mobility(mv)      # máy ảnh cho trong_game.py, không tự kích hoạt
 
 def chinh():
-    w = mo_map(); dia_hinh(); dat_vat(); L9.dat_fauna(sinh, luoi); tuong_bien(); anh_sang(); L10.dat_khong_khi(sinh, N, B)
+    w = mo_map(); dia_hinh(); dat_vat(); L9.dat_fauna(sinh, luoi); tuong_bien(); anh_sang(); L10.dat_khong_khi(sinh, N, B); D11.dat_anh_sang(sinh, N); D11K.dat_khong_khi_lau_dai(sinh, N, B)
     _, x, y, z = R[0]; sinh(unreal.PlayerStart, (x, y, max(z, H(x, y))+102), rot(0, math.degrees(math.atan2(R[1][2]-y, R[1][1]-x))), 'PlayerStart_P01', 'Gameplay')
     for n, x, y, z in R: sinh(unreal.TargetPoint, (x, y, z), ten=n, tm='Route')
     dat(w.get_world_settings(), default_game_mode=unreal.load_class(None, '/Script/DaoVongKiem.DVKGameMode'), kill_z=-3000.0)

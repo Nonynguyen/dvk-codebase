@@ -1,0 +1,391 @@
+{
+ "SM_LauDai_San_0": {
+  "tam_giac": 2552,
+  "ucx": 9,
+  "slot": [
+   "LangDaLat",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -24.2,
+    -1.7,
+    -0.8
+   ],
+   [
+    22.0,
+    28.0,
+    0.0
+   ]
+  ]
+ },
+ "SM_LauDai_San_1": {
+  "tam_giac": 35640,
+  "ucx": 7,
+  "slot": [
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -22.0,
+    0.0,
+    4.47
+   ],
+   [
+    22.0,
+    28.0,
+    4.8
+   ]
+  ]
+ },
+ "SM_LauDai_San_2": {
+  "tam_giac": 18920,
+  "ucx": 8,
+  "slot": [
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -22.0,
+    0.0,
+    9.27
+   ],
+   [
+    22.0,
+    28.0,
+    9.6
+   ]
+  ]
+ },
+ "SM_LauDai_San_3": {
+  "tam_giac": 18216,
+  "ucx": 27,
+  "slot": [
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -11.99,
+    0.0,
+    14.02
+   ],
+   [
+    8.0,
+    28.0,
+    14.4
+   ]
+  ]
+ },
+ "SM_LauDai_San_4": {
+  "tam_giac": 17512,
+  "ucx": 31,
+  "slot": [
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -11.99,
+    -0.0,
+    18.83
+   ],
+   [
+    8.0,
+    28.0,
+    19.2
+   ]
+  ]
+ },
+ "SM_LauDai_San_5": {
+  "tam_giac": 38984,
+  "ucx": 35,
+  "slot": [
+   "LangDaLat",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -11.99,
+    -0.0,
+    23.55
+   ],
+   [
+    7.99,
+    28.0,
+    24.0
+   ]
+  ]
+ },
+ "SM_LauDai_Mai_SW": {
+  "tam_giac": 11152,
+  "ucx": 2,
+  "slot": [
+   "LangNgoiDa",
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -22.6,
+    0.0,
+    8.96
+   ],
+   [
+    -11.4,
+    8.0,
+    14.1
+   ]
+  ]
+ },
+ "SM_LauDai_Mai_SE": {
+  "tam_giac": 10856,
+  "ucx": 2,
+  "slot": [
+   "LangNgoiDa",
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    11.4,
+    0.0,
+    8.96
+   ],
+   [
+    22.6,
+    8.0,
+    14.1
+   ]
+  ]
+ },
+ "SM_LauDai_Mai_W": {
+  "tam_giac": 21720,
+  "ucx": 2,
+  "slot": [
+   "LangNgoiDa",
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -22.0,
+    7.4,
+    13.61
+   ],
+   [
+    -8.0,
+    18.61,
+    20.51
+   ]
+  ]
+ },
+ "SM_LauDai_Mai_E": {
+  "tam_giac": 34048,
+  "ucx": 2,
+  "slot": [
+   "LangNgoiDa",
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    7.4,
+    8.0,
+    13.77
+   ],
+   [
+    22.6,
+    28.0,
+    20.48
+   ]
+  ]
+ },
+ "SM_LauDai_Thang_tt": {
+  "tam_giac": 17380,
+  "ucx": 26,
+  "slot": [
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -11.65,
+    2.21,
+    -0.2
+   ],
+   [
+    -8.35,
+    7.7,
+    25.08
+   ]
+  ]
+ },
+ "SM_LauDai_Thang_td": {
+  "tam_giac": 7260,
+  "ucx": 11,
+  "slot": [
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    8.35,
+    2.21,
+    -0.2
+   ],
+   [
+    11.65,
+    7.7,
+    10.68
+   ]
+  ]
+ },
+ "SM_LauDai_Thang_rieng": {
+  "tam_giac": 3300,
+  "ucx": 4,
+  "slot": [
+   "LangVanGo",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -16.28,
+    8.4,
+    4.61
+   ],
+   [
+    -9.4,
+    10.15,
+    10.68
+   ]
+  ]
+ },
+ "SM_LauDai_Be": {
+  "tam_giac": 4732,
+  "ucx": 2,
+  "slot": [
+   "LdDaNgai",
+   "LdRune",
+   "LdVang"
+  ],
+  "hop": [
+   [
+    -6.2,
+    18.91,
+    0.0
+   ],
+   [
+    6.2,
+    27.35,
+    2.25
+   ]
+  ]
+ },
+ "SM_LauDai_Cot": {
+  "tam_giac": 33672,
+  "ucx": 8,
+  "slot": [
+   "CastleTrim",
+   "Rock",
+   "LangGoDam"
+  ],
+  "hop": [
+   [
+    -7.53,
+    2.82,
+    0.0
+   ],
+   [
+    7.53,
+    16.38,
+    14.1
+   ]
+  ]
+ },
+ "SM_LauDai_BanCong": {
+  "tam_giac": 2068,
+  "ucx": 1,
+  "slot": [
+   "LangGoDam",
+   "LdGoCham"
+  ],
+  "hop": [
+   [
+    -7.35,
+    0.71,
+    3.02
+   ],
+   [
+    7.35,
+    4.12,
+    5.93
+   ]
+  ]
+ },
+ "SM_LauDai_SanThuong": {
+  "tam_giac": 33488,
+  "ucx": 17,
+  "slot": [
+   "LangGoDam",
+   "LangNgoiDa",
+   "LangVanGo"
+  ],
+  "hop": [
+   [
+    -12.9,
+    -0.9,
+    14.39
+   ],
+   [
+    7.0,
+    27.38,
+    31.33
+   ]
+  ]
+ },
+ "SM_LauDai_Kinh": {
+  "tam_giac": 5258,
+  "ucx": 0,
+  "slot": [
+   "LdKinh",
+   "LangSat"
+  ],
+  "hop": [
+   [
+    -5.95,
+    27.98,
+    4.0
+   ],
+   [
+    5.95,
+    28.03,
+    12.6
+   ]
+  ]
+ },
+ "SM_NgaiVang": {
+  "tam_giac": 8048,
+  "ucx": 5,
+  "slot": [
+   "LdDaNgai",
+   "LdGoCham",
+   "LdDaDo",
+   "LdVang"
+  ],
+  "hop": [
+   [
+    -1.2,
+    25.05,
+    2.25
+   ],
+   [
+    1.2,
+    27.0,
+    7.5
+   ]
+  ]
+ }
+}

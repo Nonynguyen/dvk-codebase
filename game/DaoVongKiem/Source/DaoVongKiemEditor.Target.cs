@@ -7,6 +7,6 @@ public class DaoVongKiemEditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		ExtraModuleNames.AddRange(new[] { "DaoVongKiem", "DVKFire", "DVKFXCore" });
+		ExtraModuleNames.AddRange(new[] { "DaoVongKiem", "DVKFire", "DVKWeather", "DVKFXCore" });
 	}
 }

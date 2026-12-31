@@ -1,0 +1,542 @@
+{
+ "SM_LauDai_TuongChan": {
+  "tam_giac": 73066,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -8.72,
+    -1.52,
+    23.57
+   ],
+   [
+    9.55,
+    29.53,
+    29.33
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h0": {
+  "tam_giac": 23369,
+  "ucx": 9,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -22.73,
+    -1.04,
+    -0.45
+   ],
+   [
+    -11.84,
+    0.73,
+    28.53
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h0_B": {
+  "tam_giac": 62361,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -12.68,
+    -1.06,
+    -0.45
+   ],
+   [
+    -1.81,
+    0.73,
+    28.55
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h0_C": {
+  "tam_giac": 73306,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -2.43,
+    -1.05,
+    -0.45
+   ],
+   [
+    8.94,
+    0.78,
+    23.84
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h0_D": {
+  "tam_giac": 32155,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    8.57,
+    -1.05,
+    -0.45
+   ],
+   [
+    22.73,
+    0.73,
+    14.24
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h14": {
+  "tam_giac": 17020,
+  "ucx": 3,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -7.75,
+    13.51,
+    14.07
+   ],
+   [
+    7.74,
+    14.48,
+    18.95
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h18": {
+  "tam_giac": 74412,
+  "ucx": 22,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -21.75,
+    17.37,
+    -0.45
+   ],
+   [
+    -8.26,
+    18.63,
+    25.67
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h18_B": {
+  "tam_giac": 30516,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    8.25,
+    17.52,
+    -0.45
+   ],
+   [
+    21.74,
+    18.47,
+    9.35
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h28": {
+  "tam_giac": 50422,
+  "ucx": 12,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -22.73,
+    27.27,
+    -0.45
+   ],
+   [
+    -14.84,
+    29.05,
+    34.8
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h28_B": {
+  "tam_giac": 43807,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -15.2,
+    27.18,
+    -0.45
+   ],
+   [
+    -7.81,
+    29.05,
+    32.33
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h28_C": {
+  "tam_giac": 79664,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -8.8,
+    27.22,
+    -0.45
+   ],
+   [
+    1.26,
+    28.84,
+    30.03
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h28_D": {
+  "tam_giac": 65267,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -0.16,
+    27.23,
+    -0.45
+   ],
+   [
+    8.93,
+    29.05,
+    23.84
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h28_E": {
+  "tam_giac": 53318,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    8.57,
+    27.26,
+    -0.45
+   ],
+   [
+    22.73,
+    29.04,
+    20.08
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h8": {
+  "tam_giac": 54411,
+  "ucx": 23,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -21.75,
+    7.16,
+    -0.45
+   ],
+   [
+    -8.26,
+    8.83,
+    28.55
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_h8_B": {
+  "tam_giac": 53317,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    8.05,
+    7.18,
+    -0.45
+   ],
+   [
+    21.93,
+    8.73,
+    20.09
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_v12": {
+  "tam_giac": 34112,
+  "ucx": 8,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    11.27,
+    0.29,
+    -0.45
+   ],
+   [
+    12.83,
+    8.73,
+    14.25
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_v22": {
+  "tam_giac": 41471,
+  "ucx": 3,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    21.23,
+    0.55,
+    -0.45
+   ],
+   [
+    23.05,
+    14.24,
+    14.25
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_v22_B": {
+  "tam_giac": 51747,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    21.27,
+    13.84,
+    -0.45
+   ],
+   [
+    23.06,
+    27.45,
+    14.25
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_v8": {
+  "tam_giac": 54378,
+  "ucx": 13,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    7.27,
+    0.3,
+    -0.45
+   ],
+   [
+    8.83,
+    9.24,
+    23.84
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_v8_B": {
+  "tam_giac": 49586,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    7.27,
+    8.84,
+    -0.45
+   ],
+   [
+    8.82,
+    18.23,
+    23.84
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_v8_C": {
+  "tam_giac": 43570,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    7.27,
+    17.84,
+    -0.45
+   ],
+   [
+    8.83,
+    27.45,
+    23.84
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_vm12": {
+  "tam_giac": 56872,
+  "ucx": 11,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -12.82,
+    0.29,
+    -0.45
+   ],
+   [
+    -11.26,
+    8.73,
+    28.54
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_vm22": {
+  "tam_giac": 34215,
+  "ucx": 10,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -23.04,
+    0.55,
+    -0.45
+   ],
+   [
+    -21.27,
+    14.24,
+    20.08
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_vm22_B": {
+  "tam_giac": 73717,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -23.05,
+    13.84,
+    -0.45
+   ],
+   [
+    -21.27,
+    27.45,
+    33.8
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_vm8": {
+  "tam_giac": 64754,
+  "ucx": 27,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -8.78,
+    0.29,
+    -0.45
+   ],
+   [
+    -7.18,
+    8.24,
+    28.55
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_vm8_B": {
+  "tam_giac": 55035,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -8.83,
+    7.84,
+    -0.45
+   ],
+   [
+    -7.27,
+    18.23,
+    28.54
+   ]
+  ]
+ },
+ "SM_LauDai_Tuong_vm8_C": {
+  "tam_giac": 57708,
+  "ucx": 0,
+  "slot": [
+   "Masonry",
+   "CastleTrim"
+  ],
+  "hop": [
+   [
+    -8.83,
+    17.84,
+    -0.45
+   ],
+   [
+    -7.27,
+    27.44,
+    30.26
+   ]
+  ]
+ }
+}

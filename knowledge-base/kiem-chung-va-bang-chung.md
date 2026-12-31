@@ -247,6 +247,11 @@ Từ `pipeline/dong_goi/kiem_log.py`.
 - Cấu hình FPS thắng cuộc mới đo một lượt, chưa có mốc gốc sạch đo sau nó.
 - 13/26 thẻ đạt khi dừng. Phần lớn thẻ còn lại đã có sản phẩm trong game nhưng thiếu ảnh hoặc báo cáo. Nên thu bằng chứng ngay khi làm, để dồn cuối tốn thêm lượt UE.
 
+## Bài học từ làng chợ cháy (31-12-2026)
+- **Mốc đo phải chỉ đọc.** Kế hoạch chụp ảnh chép từ kế hoạch đo mang theo khóa `ket_qua` và đã ghi đè mốc ban đầu. Cất mốc ở tên khác và cho mỗi lượt đo một tệp ra riêng.
+- **Đo lại mốc cùng lúc với bản mới.** Số đo cách nhau vài giờ không so thẳng được; xem bảng ở `ue-anh-sang-va-hieu-nang.md`.
+- **Số 0 lỗi phải đi kèm lượng việc đã làm:** quãng đường, số điểm, số vật đã kiểm.
+
 ## Nguồn
 
 - Thẻ, mẫu, công cụ: `kit/AGENTS.md`, `kit/templates/report.md`, `kit/tools/next_task.py`, `kit/tools/frame_stats.py`

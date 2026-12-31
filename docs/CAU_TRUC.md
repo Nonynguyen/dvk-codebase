@@ -13,7 +13,7 @@ Từ 30-12-2026, ba thư mục `dao-vong-kiem` (kiếm), `giao-dao-vong-kiem`, `
 ## Vì sao chia như vậy
 
 - **`Content/` ở nguyên trong codebase.** Các `.uasset` trỏ lẫn nhau: anim cần skeleton, material cần texture. Tách ra là hỏng liên kết.
-- **Vfx ở chung codebase** vì mã game không biên dịch được nếu thiếu `DVKFXCore`, `DVKFire`.
+- **Vfx ở chung codebase** vì mã game không biên dịch được nếu thiếu `DVKFXCore`, `DVKFire`, `DVKWeather`.
 - File anim trỏ tới texture và rig ở `../models` bằng đường dẫn tương đối, nên hai repo phải nằm cạnh nhau đúng tên.
 
 ## Bên trong mỗi nhóm

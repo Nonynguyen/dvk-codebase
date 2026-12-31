@@ -1,4 +1,5 @@
 // -DVKMode=lang: đi hết làng theo kit/reference/thu_lang.csv (ten,x,y,z,viec,nhin_x,nhin_y,nhin_z; cm), vào từng nhà, lên xuống điểm ngắm, ra cầu tàu rồi về.
+// -DVKLangTep=thu_laudai.csv: đi theo tệp mốc khác trong kit/reference (lâu đài).
 // -DVKLangTu=<tên mốc> -DVKLangDen=<tên mốc>: chỉ đi một đoạn. -DVKRun: chạy ở ngoài phố; trong nhà và cầu thang luôn đi bộ.
 #include "DVKTestDriver.h"
 #include "DVKKnight.h"
@@ -14,7 +15,8 @@ void ADVKTestDriver::AddLangTests()
 {
 	struct FMoc { FString Ten; FVector P, Nhin; bool bNgam; };
 	TArray<FString> Dong; TArray<FMoc> Moc;
-	FFileHelper::LoadFileToStringArray(Dong, *FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../kit/reference/thu_lang.csv")));
+	FString Tep = TEXT("thu_lang.csv"); FParse::Value(FCommandLine::Get(), TEXT("DVKLangTep="), Tep);
+	FFileHelper::LoadFileToStringArray(Dong, *FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../kit/reference") / Tep));
 	for (int32 I = 1; I < Dong.Num(); ++I)
 	{
 		TArray<FString> C; Dong[I].ParseIntoArray(C, TEXT(","), false);

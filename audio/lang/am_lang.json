@@ -1,5 +1,5 @@
 {
- "_doc": "Cùng cấu trúc với audio/audio.json. tep tính từ thư mục audio. Chủ dự án đã nghe ngày 31-12-2026: đạt, trừ bản sóng cầu tàu cũ, nay thay bằng bản thu.",
+ "_doc": "Cùng cấu trúc với audio/audio.json. tep tính từ thư mục audio. Chủ dự án đã nghe ngày 31-12-2026: đạt, trừ bản sóng cầu tàu cũ, nay thay bằng bản thu. AMB_LD_* làm sau, chưa nghe.",
  "am": [
   {
    "ten": "SFX_Lang_Qua_Keu_01",
@@ -905,6 +905,72 @@
    }
   },
   {
+   "ten": "AMB_LD_LuaChau_Loop",
+   "tep": "lang/AMB_LD_LuaChau_Loop.wav",
+   "nhom": "lua_chau",
+   "mo_ta": "Chậu than cháy lách tách",
+   "lap": true,
+   "kenh": 1,
+   "hz": 48000,
+   "bit": 16,
+   "thoi_luong_s": 24.0,
+   "dinh_that_dbtp": -4.0,
+   "lufs": -22.95,
+   "do_to_100ms": -16.65,
+   "dc": 1.39e-08,
+   "pho": {
+    "trong_tam_hz": 774,
+    "moc_85_hz": 947,
+    "pct_duoi_250": 29.5,
+    "pct_250_2000": 62.0,
+    "pct_2000_8000": 7.7,
+    "pct_tren_8000": 0.8
+   },
+   "am_luong_goi_y": 0.566,
+   "nguon": "tự tổng hợp",
+   "nguon_chi_tiet": "audio/lang/tao_am_lang.py, numpy và scipy; không dùng bản thu hay âm tải về",
+   "sha256": "16e2395757987bef1f52310192c8ce5e8e9a66c4da30068b0b0d9898f73a77ac",
+   "mep_noi": {
+    "sai_so_du_bao": 1.97,
+    "bach_phan_vi": 66.5,
+    "nguong_p99_5": 13.53,
+    "chenh_rms50_db": 0.94
+   }
+  },
+  {
+   "ten": "AMB_LD_Ruoi_Loop",
+   "tep": "lang/AMB_LD_Ruoi_Loop.wav",
+   "nhom": "ruoi",
+   "mo_ta": "Ruồi vo ve",
+   "lap": true,
+   "kenh": 1,
+   "hz": 48000,
+   "bit": 16,
+   "thoi_luong_s": 26.0,
+   "dinh_that_dbtp": -4.0,
+   "lufs": -20.21,
+   "do_to_100ms": -14.12,
+   "dc": 1.85e-08,
+   "pho": {
+    "trong_tam_hz": 549,
+    "moc_85_hz": 851,
+    "pct_duoi_250": 19.0,
+    "pct_250_2000": 80.4,
+    "pct_2000_8000": 0.5,
+    "pct_tren_8000": 0.0
+   },
+   "am_luong_goi_y": 0.164,
+   "nguon": "tự tổng hợp",
+   "nguon_chi_tiet": "audio/lang/tao_am_lang.py, numpy và scipy; không dùng bản thu hay âm tải về",
+   "sha256": "a568630c2dcb5afb09938da9cb48af028a5d79c678cbb6b8499beae7662a1b3e",
+   "mep_noi": {
+    "sai_so_du_bao": 3.17,
+    "bach_phan_vi": 83.9,
+    "nguong_p99_5": 4.76,
+    "chenh_rms50_db": 1.65
+   }
+  },
+  {
    "ten": "AMB_Lang_BienHieu_Loop",
    "tep": "lang/AMB_Lang_BienHieu_Loop.wav",
    "nhom": "bien_hieu_lap",
@@ -978,7 +1044,9 @@
   "buoc_lat": -23,
   "nen_cau_tau": -28,
   "nen_gio_nha": -33,
-  "bien_hieu_lap": -36
+  "bien_hieu_lap": -36,
+  "lua_chau": -31,
+  "ruoi": -39
  },
  "loi": []
 }

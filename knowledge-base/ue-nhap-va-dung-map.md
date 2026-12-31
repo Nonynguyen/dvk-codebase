@@ -328,6 +328,13 @@ log('bat dau, world', W); H = unreal.register_slate_post_tick_callback(nhip)
 - Một số chú thích `[CHUA THU]` còn trong script là chữ cũ. b1–b6 đã chạy thật với 0 lỗi ngày 23-12-2026.
 - Đường dẫn dự án viết cứng trong nhiều script. Mang sang dự án khác phải sửa `UE`, `PJ` và `goc_ue` trong `cau_hinh.json`.
 
+## Bài học từ làng chợ cháy (31-12-2026)
+- **Chạy bước kiểm map trong một lượt Unreal riêng.** Chạy chung lượt với bước nhập thì báo nhầm texture cỡ 32, vì texture còn đang biên dịch.
+- **Gộp nhiều bước nhập vào một lần mở editor** để đỡ thời gian khởi động: `ue_canh.sh py nhieu_nhom DVK_NHOM=b1_texture,b2_vat_lieu,b3_luoi,b5_canh`. Dừng ở nhóm lỗi đầu tiên.
+- **Thay lưới bằng cách trùng tên:** `dvk_bang.py` đọc `Village`, rồi `VillageProps`, `VillageHouse`, `VillageHero`; thư mục sau thắng. Map và tệp bố trí không phải đổi.
+- **Chữ ký nhập gồm ngày giờ và dung lượng tệp nguồn.** Chép dự án sang chỗ khác làm đổi ngày giờ, nên texture không ai sửa vẫn bị nhập lại và hiện ra trong git. Đọc `DVKSig` trong `.uasset` để biết lý do. Muốn hết hẳn thì đổi chữ ký sang mã băm (chưa làm).
+- **Chép `.umap` sang tên khác thì không mở được đúng world.** Cần thử map cũ thì cất map mới, chép map cũ vào đúng tên, đo, rồi trả lại và so mã băm.
+
 ## Nguồn
 
 - Script: `<DA>\pipeline\ue_final\` gồm `dvk_ue.py`, `dvk_bang.py`, `dvk_fbx.py`, `b1_texture.py`, `b2_vat_lieu.py`, `b2_troi.py`, `b3_luoi.py`, `b4_nhan_vat.py`, `b5_canh.py`, `b6_kiem_sau.py`, `b7_bong.py`, `kiem_truoc.py`, `ue_canh.sh`, `trong_game.py`, `quay_phim.sh`, `khoa.sh`, `chay.bat`, `cau_hinh.json`, `HUONG_DAN.md`.

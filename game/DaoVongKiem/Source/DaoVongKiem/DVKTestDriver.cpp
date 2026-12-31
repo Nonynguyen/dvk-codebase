@@ -750,6 +750,7 @@ void ADVKTestDriver::BeginPlay()
 	if (Mode == TEXT("cay")) { AddTreeTest(5); AddTreeTest(8); }
 	if (Mode == TEXT("giao")) { AddSpearTests(); }
 	if (Mode == TEXT("lang")) { AddLangTests(); }
+	if (Mode == TEXT("doi")) { AddSwapTests(); }
 	if (Mode == TEXT("clip")) { AddClip(); }
 	if (Mode == TEXT("am")) { AddAudio(); }
 	if (Mode == TEXT("fx"))

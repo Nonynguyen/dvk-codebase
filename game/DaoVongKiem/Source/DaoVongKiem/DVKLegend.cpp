@@ -1,5 +1,6 @@
 ﻿#include "DVKLegend.h"
 #include "DVKKnight.h"
+#include "DVKWeather.h"
 #include "GameFramework/InputDeviceSubsystem.h"
 #include "GameFramework/InputSettings.h"
 #include "GameFramework/PlayerController.h"
@@ -15,13 +16,18 @@
 namespace
 {
 	struct FChip { const TCHAR* Text; TArray<FKey> Keys; FLinearColor Ink = FLinearColor::White; };
-	enum class EOpt : uint8 { None, Mouse, PadY, PadX };
+	enum class EOpt : uint8 { None, Mouse, PadY, PadX, Weather };
 	struct FRow { TArray<FChip> Chips; const TCHAR* Label; EOpt Opt = EOpt::None; };
 
 	FText OptText(const APlayerController* PC, const TCHAR* Label, EOpt Opt)
 	{
 		const ADVKKnight* K = PC ? Cast<ADVKKnight>(PC->GetPawn()) : nullptr;
 		if (Opt == EOpt::None || !K) { return FText::FromString(Label); }
+		if (Opt == EOpt::Weather)
+		{
+			const UDVKWeather* W = K->GetWorld()->GetSubsystem<UDVKWeather>();
+			return FText::FromString(W ? FString::Printf(TEXT("%s: %s"), Label, W->Label()) : FString(Label));
+		}
 		if (Opt == EOpt::Mouse) { return FText::FromString(FString::Printf(TEXT("%s: %d%%"), Label, FMath::RoundToInt(K->MouseScale * 100.f))); }
 		return FText::FromString(FString::Printf(TEXT("%s: %s"), Label, (Opt == EOpt::PadY ? K->bInvertPadY : K->bInvertPadX) ? TEXT("Bật") : TEXT("Tắt")));
 	}
@@ -45,6 +51,7 @@ namespace
 			{ { { TEXT("View"), { EKeys::Gamepad_Special_Left } } }, TEXT("Quay chậm") },
 			{ { { TEXT("D-pad ↑"), { EKeys::Gamepad_DPad_Up } } }, TEXT("Đảo camera lên xuống"), EOpt::PadY },
 			{ { { TEXT("D-pad →"), { EKeys::Gamepad_DPad_Right } } }, TEXT("Đảo camera trái phải"), EOpt::PadX },
+			{ { { TEXT("D-pad ←"), { EKeys::Gamepad_DPad_Left } } }, TEXT("Đổi thời tiết"), EOpt::Weather },
 			{ { { TEXT("Menu"), { EKeys::Gamepad_Special_Right } } }, TEXT("Ẩn, hiện bảng này") } };
 		static const TArray<FRow> Kb = {
 			{ { { TEXT("W"), { EKeys::W } }, { TEXT("A"), { EKeys::A } }, { TEXT("S"), { EKeys::S } }, { TEXT("D"), { EKeys::D } } }, TEXT("Đi") },
@@ -56,6 +63,7 @@ namespace
 			{ { { TEXT("Q"), { EKeys::Q } }, { TEXT("Ctrl"), { EKeys::LeftControl } } }, TEXT("Lướt né theo WASD, 8 hướng") },
 			{ { { TEXT("F"), { EKeys::F } } }, TEXT("Chống kiếm, nhấc kiếm") },
 			{ { { TEXT("Caps Lock"), { EKeys::CapsLock } } }, TEXT("Bật, tắt lửa vũ khí") },
+			{ { { TEXT("R"), { EKeys::R } } }, TEXT("Đổi thời tiết"), EOpt::Weather },
 			{ { { TEXT("T"), { EKeys::T } } }, TEXT("Quay chậm") },
 			{ { { TEXT("-"), { EKeys::Hyphen, EKeys::Subtract } }, { TEXT("+"), { EKeys::Equals, EKeys::Add } } }, TEXT("Tốc độ chuột"), EOpt::Mouse },
 			{ { { TEXT("H"), { EKeys::H } } }, TEXT("Ẩn, hiện bảng này") },
@@ -77,6 +85,7 @@ namespace
 			{ { { TEXT("View"), { EKeys::Gamepad_Special_Left } } }, TEXT("Quay chậm") },
 			{ { { TEXT("D-pad ↑"), { EKeys::Gamepad_DPad_Up } } }, TEXT("Đảo camera lên xuống"), EOpt::PadY },
 			{ { { TEXT("D-pad →"), { EKeys::Gamepad_DPad_Right } } }, TEXT("Đảo camera trái phải"), EOpt::PadX },
+			{ { { TEXT("D-pad ←"), { EKeys::Gamepad_DPad_Left } } }, TEXT("Đổi thời tiết"), EOpt::Weather },
 			{ { { TEXT("Menu"), { EKeys::Gamepad_Special_Right } } }, TEXT("Ẩn, hiện bảng này") } };
 		static const TArray<FRow> Kb = {
 			{ { { TEXT("W"), { EKeys::W } }, { TEXT("A"), { EKeys::A } }, { TEXT("S"), { EKeys::S } }, { TEXT("D"), { EKeys::D } } }, TEXT("Đi") },
@@ -86,6 +95,7 @@ namespace
 			{ { { TEXT("Chuột phải"), { EKeys::RightMouseButton } } }, TEXT("Đánh mạnh (đòn 4), nối được giữa chuỗi") },
 			{ { { TEXT("Q"), { EKeys::Q } }, { TEXT("Ctrl"), { EKeys::LeftControl } } }, TEXT("Né theo WASD") },
 			{ { { TEXT("F"), { EKeys::F } } }, TEXT("Cắm giáo nghỉ, nhấc giáo") },
+			{ { { TEXT("R"), { EKeys::R } } }, TEXT("Đổi thời tiết"), EOpt::Weather },
 			{ { { TEXT("T"), { EKeys::T } } }, TEXT("Quay chậm") },
 			{ { { TEXT("-"), { EKeys::Hyphen, EKeys::Subtract } }, { TEXT("+"), { EKeys::Equals, EKeys::Add } } }, TEXT("Tốc độ chuột"), EOpt::Mouse },
 			{ { { TEXT("H"), { EKeys::H } } }, TEXT("Ẩn, hiện bảng này") },
@@ -111,6 +121,11 @@ TSharedRef<SWidget> SDVKLegend::MakePanel(bool bPad)
 		const int32 At = Rows.IndexOfByPredicate([](const FRow& R) { return R.Chips[0].Keys.Contains(EKeys::RightMouseButton) || R.Chips[0].Keys.Contains(EKeys::Gamepad_FaceButton_Top); }) + 1;
 		Rows.Insert({ { { bPad ? TEXT("RB") : TEXT("Q"), { bPad ? EKeys::Gamepad_RightShoulder : EKeys::Q } } }, TEXT("Lốc xoáy") }, At);
 		Rows.Insert({ { { bPad ? TEXT("LT") : TEXT("E"), { bPad ? EKeys::Gamepad_LeftTrigger : EKeys::E } } }, TEXT("Sét lớn") }, At + 1);
+	}
+	if (Knight && !Knight->HasSpear() && !bPad)
+	{
+		const int32 At = Rows.IndexOfByPredicate([](const FRow& R) { return R.Chips[0].Keys.Contains(EKeys::R); });
+		Rows.Insert({ { { TEXT("P"), { EKeys::P } } }, bMagic ? TEXT("Về chế độ kiếm") : TEXT("Sang chế độ phép") }, FMath::Max(At, 0));
 	}
 	for (FRow R : Rows)
 	{

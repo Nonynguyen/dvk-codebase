@@ -72,19 +72,40 @@ def bien_lap():
     n = giay(26.); y = np.zeros(n); r = rg('bien_lap')
     for t0, k, a in ((1.1, 1, 1), (5.9, 3, .6), (11.4, 2, .85), (14.2, 4, .45), (21.3, 1, .7)): q = T.hoan_thien(bien_hieu(k), False, -3.)[0]; i = giay(t0); y[i:i+q.size] += a*q
     return y+loc(r.standard_normal(n), 60, 400)*.0006
+def _vong(y, i, s): y[(i+np.arange(s.size)) % y.size] += s      # cộng vòng tròn: cú nổ ở cuối tràn về đầu, mép nối khít
+def lua_chau():
+    """Một kênh, 24 giây: chậu than cháy. Nền rực trầm phập phồng, củi nổ lách tách thành từng chùm, thỉnh thoảng một cú to."""
+    T_ = 24.; n = giay(T_); K = n//H; r = rg('lua_chau'); ph = np.clip(1+.22*cham(r, K, .3, 2, H)+.16*cham(r, K, 3, 9, H), .35, 2)
+    y = to_mau(r.standard_normal(n), (dai([190.], .8)+.45*dai([520.], .7)+.10*dai([2100.], .9))*ph[None, :], True); y *= .10/y.std(); to = np.exp(.75*cham(r, K, .08, .9, H)); cum = np.cumsum(to); cum /= cum[-1]
+    for k in range(int(T_*13)):
+        i = int(np.searchsorted(cum, r.random()))*H+int(r.integers(H)); lon = r.random() < .045; L = giay(.05 if lon else .022); t = np.arange(L)/SR; tat = r.uniform(.005, .010) if lon else r.uniform(.0008, .0035); f = r.uniform(900, 1700) if lon else r.uniform(1500, 5200)
+        s = loc(r.standard_normal(L), f*.55, f*1.9, 2); s = s/s.std()*np.exp(-t/tat)*np.minimum(np.arange(L)/8, 1)*np.clip((L-np.arange(L))/200, 0, 1)
+        if lon: s += .9*np.sin(2*np.pi*r.uniform(170, 260)*t)*np.exp(-t/.012)*np.minimum(np.arange(L)/40, 1)*np.clip((L-np.arange(L))/200, 0, 1)
+        _vong(y, i, min(r.lognormal(-1.45, .65), .95)*(1. if lon else .62)*s)
+    return np.tanh(y*1.1)
+def ruoi():
+    """Một kênh, 26 giây: ba con ruồi bay quanh, lúc xa lúc gần, có quãng đậu im."""
+    n = giay(26.); r = rg('ruoi'); y = np.zeros(n); t = np.arange(n)/SR
+    for f0, to in ((186, 1.), (214, .7), (167, .55)):
+        f = f0*(1+.055*cham(r, n, .15, 1.2)+.018*cham(r, n, 3, 9)); f *= round(f.sum()/SR)/(f.sum()/SR); p = 2*np.pi*np.cumsum(f)/SR      # tròn số chu kỳ: pha ở cuối trùng đầu
+        gan = 1/(1+np.exp(-3.2*(cham(r, n, .05, .35)+.15))); a = gan*(.55+.45*np.clip(.5+.5*cham(r, n, .8, 3), 0, 1.6)); q = np.zeros(n)
+        for k in range(1, 15): q += np.sin(k*p+r.uniform(0, 6.28))*np.exp(-.5*(np.log2(k*f0/430)/1.15)**2)/k**.35
+        y += to*a*(q+.10*loc(r.standard_normal(n), 600, 3500)*(1+.8*np.sin(p)))
+    return y+loc(r.standard_normal(n), 100, 900)*.002
 def ds():
     L = lambda ten, nhom, so, f, mt: [('SFX_Lang_%s_%02d' % (ten, k), nhom, False, (lambda k=k: f(k)), mt) for k in range(1, so+1)]
-    return L('Qua_Keu', 'qua_keu', 6, qua_keu, 'Quạ kêu')+L('Qua_VoCanh', 'vo_canh', 3, vo_canh, 'Chim vỗ cánh bay lên')+L('MongBien', 'mong_bien', 4, mong, 'Mòng biển kêu')+L('Chuot', 'chuot', 4, chit, 'Chuột chít')+L('BienHieu', 'bien_hieu', 4, bien_hieu, 'Xích biển hiệu cọt kẹt')+L('Buoc_Go', 'buoc_go', 5, buoc_go, 'Bước chân trên sàn gỗ')+L('Buoc_Lat', 'buoc_lat', 5, buoc_lat, 'Bước chân trên đá lát')+[('AMB_Lang_CauTau_Loop', 'nen_cau_tau', True, song_cau, 'Sóng vỗ cọc cầu tàu'), ('AMB_Lang_GioNha_Loop', 'nen_gio_nha', True, gio_nha, 'Gió lùa nhà trống'), ('AMB_Lang_BienHieu_Loop', 'bien_hieu_lap', True, bien_lap, 'Biển hiệu cọt kẹt, bản lặp')]
+    return L('Qua_Keu', 'qua_keu', 6, qua_keu, 'Quạ kêu')+L('Qua_VoCanh', 'vo_canh', 3, vo_canh, 'Chim vỗ cánh bay lên')+L('MongBien', 'mong_bien', 4, mong, 'Mòng biển kêu')+L('Chuot', 'chuot', 4, chit, 'Chuột chít')+L('BienHieu', 'bien_hieu', 4, bien_hieu, 'Xích biển hiệu cọt kẹt')+L('Buoc_Go', 'buoc_go', 5, buoc_go, 'Bước chân trên sàn gỗ')+L('Buoc_Lat', 'buoc_lat', 5, buoc_lat, 'Bước chân trên đá lát')+[('AMB_Lang_CauTau_Loop', 'nen_cau_tau', True, song_cau, 'Sóng vỗ cọc cầu tàu'), ('AMB_Lang_GioNha_Loop', 'nen_gio_nha', True, gio_nha, 'Gió lùa nhà trống'), ('AMB_LD_LuaChau_Loop', 'lua_chau', True, lua_chau, 'Chậu than cháy lách tách'), ('AMB_LD_Ruoi_Loop', 'ruoi', True, ruoi, 'Ruồi vo ve'), ('AMB_Lang_BienHieu_Loop', 'bien_hieu_lap', True, bien_lap, 'Biển hiệu cọt kẹt, bản lặp')]
 # Độ to muốn có trong game, cùng thước với DICH trong kiem_am.py; so với bước đá -23, vút kiếm -20, nền gió -31
-DICH = dict(qua_keu=-24, vo_canh=-27, mong_bien=-26, chuot=-32, bien_hieu=-30, buoc_go=-23, buoc_lat=-23, nen_cau_tau=-28, nen_gio_nha=-33, bien_hieu_lap=-36)
-KHOANG = dict(qua_keu=(900, 2600), vo_canh=(200, 2000), mong_bien=(1200, 4000), chuot=(2800, 7000), bien_hieu=(700, 4500), buoc_go=(120, 1500), buoc_lat=(300, 3500), nen_cau_tau=(150, 2500), nen_gio_nha=(100, 900), bien_hieu_lap=(700, 4500))
+DICH = dict(qua_keu=-24, vo_canh=-27, mong_bien=-26, chuot=-32, bien_hieu=-30, buoc_go=-23, buoc_lat=-23, nen_cau_tau=-28, nen_gio_nha=-33, bien_hieu_lap=-36, lua_chau=-31, ruoi=-39)
+MOT_KENH = ('bien_hieu_lap', 'lua_chau', 'ruoi')      # vòng lặp đặt tại chỗ
+KHOANG = dict(qua_keu=(900, 2600), vo_canh=(200, 2000), mong_bien=(1200, 4000), chuot=(2800, 7000), bien_hieu=(700, 4500), buoc_go=(120, 1500), buoc_lat=(300, 3500), nen_cau_tau=(150, 2500), nen_gio_nha=(100, 900), bien_hieu_lap=(700, 4500), lua_chau=(300, 3000), ruoi=(200, 1500))
 def kiem():
     import kiem_am as Q; from PIL import Image, ImageDraw, ImageFont
     X, A, loi, bt = {}, [], [], {}; BC = os.path.dirname(GOC)+'/kit/reports/LANG/L10'; os.makedirs(BC, exist_ok=True)
     for ten, nhom, lap, _, mt in ds():
         x, tt = Q.doc('lang/'+ten); X[ten] = x; m = dict(ten=ten, tep='lang/%s.wav' % ten, nhom=nhom, mo_ta=mt, lap=lap, kenh=tt[2], hz=tt[0], bit=tt[1], thoi_luong_s=round(x.shape[1]/SR, 4), dinh_that_dbtp=round(Q.db(T.dinh_that(x)), 2), lufs=round(Q.lufs(x), 2) if lap else None, do_to_100ms=round(Q.to100(x), 2), dc=float('%.2e' % np.abs(x.mean(1)).max()), pho=Q.pho(x))
         g = 10**((DICH[nhom]-(m['lufs'] if lap else m['do_to_100ms']))/20)*Q.BU['nen' if lap else 'dong']; m['am_luong_goi_y'] = round(float(min(g, 2.5)), 3); m['nguon'], m['nguon_chi_tiet'] = ('bản thu CC0', 'https://opengameart.org/content/sea-and-river-wave-sounds; cắt và nối vòng bằng audio/lang/tao_am_lang.py') if nhom == 'nen_cau_tau' else ('tự tổng hợp', 'audio/lang/tao_am_lang.py, numpy và scipy; không dùng bản thu hay âm tải về'); m['sha256'] = hashlib.sha256(open('%s/%s.wav' % (D, ten), 'rb').read()).hexdigest()
-        if tt != (48000, 16, 2 if lap and nhom != 'bien_hieu_lap' else 1): loi.append(ten+': định dạng')
+        if tt != (48000, 16, 2 if lap and nhom not in MOT_KENH else 1): loi.append(ten+': định dạng')
         if m['dinh_that_dbtp'] > -1: loi.append(ten+': đỉnh')
         if m['dc'] > 3e-4: loi.append(ten+': DC')
         if g > 2.5: loi.append(ten+': cần âm lượng %.2f' % g)
@@ -94,7 +115,7 @@ def kiem():
     for nhom in dict.fromkeys(m['nhom'] for m in A):
         t = [m['ten'] for m in A if m['nhom'] == nhom]; dai_ = min(X[a].shape[1] for a in t)
         if len(t) > 1: k = [Q.khac(X[a][:, :min(X[a].shape[1], SR)], X[b][:, :min(X[b].shape[1], SR)]) for a, b in itertools.combinations(t, 2)]; bt[nhom] = dict(tuong_quan=round(max(q[0] for q in k), 3), chenh_db=round(min(q[1] for q in k), 2)); (bt[nhom]['tuong_quan'] > .85 or bt[nhom]['chenh_db'] < 2) and loi.append('biến thể quá giống: '+nhom)
-    json.dump(dict(_doc='Cùng cấu trúc với audio/audio.json. tep tính từ thư mục audio. Chủ dự án đã nghe ngày 31-12-2026: đạt, trừ bản sóng cầu tàu cũ, nay thay bằng bản thu.', am=A, bien_the=bt, do_to_muc_tieu=DICH, loi=loi), open(D+'/am_lang.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(bt); print('LOI', loi)
+    json.dump(dict(_doc='Cùng cấu trúc với audio/audio.json. tep tính từ thư mục audio. Chủ dự án đã nghe ngày 31-12-2026: đạt, trừ bản sóng cầu tàu cũ, nay thay bằng bản thu. AMB_LD_* làm sau, chưa nghe.', am=A, bien_the=bt, do_to_muc_tieu=DICH, loi=loi), open(D+'/am_lang.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(bt); print('LOI', loi)
     chu = lambda s, d=False: ImageFont.truetype('C:/Windows/Fonts/%s.ttf' % ('segoeuib' if d else 'segoeui'), s); M = Q.bang_mau()
     for nhom in dict.fromkeys(m['nhom'] for m in A):      # mỗi loại tiếng một ảnh: dạng sóng trên, phổ dưới
         ms = [m for m in A if m['nhom'] == nhom]; W, h = 1400, 190; im = Image.new('RGB', (W, 70+h*len(ms)), (247, 248, 246)); d = ImageDraw.Draw(im); d.text((30, 16), ms[0]['mo_ta'], fill=(28, 34, 38), font=chu(28, True)); dm = max(m['thoi_luong_s'] for m in ms)

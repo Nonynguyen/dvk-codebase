@@ -195,6 +195,18 @@ Chạy trên FBX và JSON đã xuất (nhập lại), không trên .blend đang 
 - Giữ độ phủ alpha ở mip xa cho lá và cỏ đã bật (ngưỡng 0,33), chưa có ảnh so sánh.
 - Số vũ khí trong map (131) vượt mức 40-70 của đề bài; giới hạn trong `a19_check.py` đã nới lên 140 nên báo "đạt" không có nghĩa là đạt đề bài.
 
+## Bài học từ làng chợ cháy (31-12-2026)
+Thêm 21 công trình, trong đó bảy nơi vào được và bốn nơi lên cao được, vào một map đã chơi được. Kết quả: đi 1.288 m, 146 điểm, kẹt 0, rơi 0.
+
+- **Một tệp bố cục cho mọi agent** (`pipeline/lang/bo_cuc.py`: lô nhà, phố, vùng cấm, điểm ngắm). Khối thô, nhà chi tiết, đồ vật, động vật, bản đồ đều đọc nó. Đổi một lô thì chạy lại script, không sửa tay.
+- **Va chạm chốt ở khối thô.** Nhà chi tiết dùng lại đúng UCX của khối thô (lệch 0) nên thay lưới không làm hỏng bài đi thử.
+- **Script rải vật phải tránh cả nhà, không chỉ đường và cửa.** Bản đầu có một sạp nằm trong quán ăn và năm sạp lấn lòng phố.
+- **Tán cây chui vào tầng trên.** Kiểm cây theo thân là chưa đủ. Mười trên 1.153 cây phải bỏ, ghi ở `lang_bo.json`, giữ nguyên tệp cây gốc.
+- **Cầu thang lên sàn hở:** lỗ sàn phải tính cả đầu nhân vật ở các bậc cuối, không chỉ bề rộng thang. Tháp canh kẹt 10 lần tới khi nới lỗ.
+- **Phép kiểm mảnh lơ lửng có thể xóa mất chi tiết thật.** Cổng làng mất một bản lề. Xem danh sách mảnh bị bỏ, đừng chỉ xem số.
+- **Trong nhà tối đen** vì phơi sáng tính theo ngoài trời. Đặt `PostProcessVolume` riêng cho từng nhà kín.
+- Người chơi không tự tìm được làng cách điểm đầu 262 m dù có đường lát. Có đường mới thì cần chỉ dẫn: bản đồ, biển chỉ đường hoặc mốc nhìn thấy từ xa.
+
 ## Nguồn
 Gốc: ``
 - Hợp đồng: `pipeline\MOCK_CONTRACT.md`, `pipeline\PHASE2_ENV_CONTRACT.md`. Tuyến: `kit\reference\route.csv`, bản đồ `kit\reference\images\map.png`.

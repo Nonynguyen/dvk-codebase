@@ -27,7 +27,7 @@ def khoa():
     raise SystemExit('bảng tiến trình đang bị khóa')
 def luu(j):
     j['cap_nhat'] = time.time(); t = F+'.tam'
-    with open(t, 'w', encoding='utf-8') as f: json.dump(j, f, ensure_ascii=False, indent=1)
+    with open(t, 'w', encoding='utf-8') as f: json.dump(j, f, ensure_ascii=False, indent=1); f.flush(); os.fsync(f.fileno())      # máy tắt đột ngột cũng không mất bảng
     for _ in range(20):      # Windows: trang đang đọc thì thử lại
         try: os.replace(t, F); return
         except PermissionError: time.sleep(.05)

@@ -16,7 +16,7 @@
  "toc_do_cm_s": {"_doc": "Quyết định của chủ dự án 23-12-2026 (PHASE2_ENV_CONTRACT.md)", "di": 180, "chay": 320},
  "anim": {"di": "AS_Walk", "chay": "AS_Run", "dung": "AS_Idle", "chem": "AS_Slash", "chem_khi_di": "AS_SlashMove", "chem_manh": "AS_SlashHeavy", "luc": {"AS_Combo2": 1.0}, "blend_noi": {"AS_Combo1": 0.067, "AS_Combo2": 0.067, "AS_Combo3": 0.05, "AS_Combo4": 0.033, "AS_Light1": 0.05, "AS_Light2": 0.05, "AS_Light3": 0.05, "AS_Light4": 0.15}, "nhay": "AS_Jump", "chuoi": ["AS_Light1", "AS_Light2", "AS_Light3", "AS_Light4"], "dung_buoc": "AS_WalkToIdle"},
  "texture": {
-  "nhom": ["Castle", "Island", "Knight", "Skin", "Hair", "Sword", "Weapons", "Village"],
+  "nhom": ["Castle", "Island", "Knight", "Skin", "Hair", "Sword", "Weapons", "Village", "LauDai"],
   "co_mac_dinh": 2048,
   "co_rieng": {"T_Head": 4096, "T_Body": 4096, "T_Eye": 1024, "T_Skin": 2048, "T_Ivy": 1024, "T_LeavesBG": 1024},
   "_co_rieng_doc": "T_Head, T_Body, T_Eye, T_Skin: Skin/READY.txt. T_Ivy, T_LeavesBG: READY không ghi cỡ, lấy theo tệp ngày 23-12-2026.",
@@ -30,13 +30,13 @@
   "SM_Grass_": [18, 45], "SM_Fern_": [18, 45], "SM_Bush_": [18, 45],
   "SM_Field": [15, 40], "SM_KiemVong": [8, 20], "SM_Hair": [6, 14]
  },
- "nanite": {"_doc": "Theo READY: bật cho đá, tường, địa hình; tắt cho cây, cỏ, dây leo, vũ khí", "bat_nhom": {"Castle": true, "Island": true, "Weapons": false, "Village": true, "Fauna": false, "Character": false}, "tat_ten": ["SM_Ivy", "SM_Tree", "SM_Grass", "SM_Fern", "SM_Bush", "SM_Root"]},
+ "nanite": {"_doc": "Theo READY: bật cho đá, tường, địa hình; tắt cho cây, cỏ, dây leo, vũ khí", "bat_nhom": {"Castle": true, "Island": true, "Weapons": false, "Village": true, "LauDai": true, "Fauna": false, "Character": false}, "tat_ten": ["SM_Ivy", "SM_Tree", "SM_Grass", "SM_Fern", "SM_Bush", "SM_Root"]},
  "canh": {
   "cull_cm": {"_doc": "bắt đầu mờ, mất hẳn. READY Island: cỏ, bụi, dương xỉ 90-110 m", "SM_Grass_": [9000, 11000], "SM_Fern_": [9000, 11000], "SM_Bush_": [9000, 11000]},
   "khong_do_bong": ["SM_Grass_", "SM_Fern_", "SM_Bush_", "SM_Pho_"],
   "wpo_tat_xa_cm": {"SM_Grass_": 5000, "SM_Fern_": 5000, "SM_Bush_": 5000, "SM_Tree": 12000, "SM_Field": 6000},
   "bong_cung": ["SM_Tree"],
-  "actor_rieng": ["castle", "lang", "lang_pho"],
+  "actor_rieng": ["castle", "lang", "lang_pho", "laudai"],
   "nguong_ho_dat_cm": 25
  }
 }

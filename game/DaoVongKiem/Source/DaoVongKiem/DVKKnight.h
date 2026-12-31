@@ -83,6 +83,7 @@ private:
 	void OnSlow();
 	void OnFire();
 	void OnLegend();
+	void OnWeather();
 	void LoadOptions();
 	void SaveOptions() const;
 	/** Bảng phím đang ẩn thì lần bấm đầu chỉ mở bảng, để không đổi cài đặt mà không biết. */
@@ -145,6 +146,13 @@ private:
 
 	UPROPERTY(Transient) TArray<TObjectPtr<UAnimSequence>> TestClips;
 	int32 SlowStep = 0;
+	float Boost = 1.f; // phím V (không có ở Shipping): chạy nhanh để soát map
+	void SetBoost(float B);
+	int32 MagicMode = -1; // -1: theo -DVKPhep trên dòng lệnh; 0 kiếm, 1 phép: do phím P đặt
+	bool WantsMagic() const;
+	/** Phím P: thay nhân vật tại chỗ, kiếm sang phép hoặc ngược lại. */
+	void OnSwapMode();
+	void SwapMode();
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Heavy;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Jump;
 	UPROPERTY(Transient) TObjectPtr<UAnimMontage> StopMontage;
@@ -160,6 +168,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Slow;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Fire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Legend;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Weather;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Dash;
 	UPROPERTY(Transient) TArray<FDVKMove> DashMoves; // 0 tới, mỗi bước +45 độ sang phải
 	UPROPERTY(Transient) TArray<TObjectPtr<USoundBase>> DashSounds;
